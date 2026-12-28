@@ -44,7 +44,7 @@ const sections = [
         <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
           {[{ id: '', nom: 'Tous les moteurs', energie: '', puissanceCh: 0, debut: undefined, fin: undefined }, ...m.moteurs].map((x) => (
             <label data-debut={x.debut} data-fin={x.fin} class="flex min-h-12 cursor-pointer items-center gap-3 rounded-ui border-2 border-line bg-surface px-3 py-1.5 has-checked:border-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink [&[hidden]]:hidden">
-              <input type="radio" name="moteur" value={x.id} checked={x.id === ''} class="size-5 accent-primary outline-none" />
+              <input type="radio" name="moteur" value={x.id} checked={x.id === ''} class="size-5 shrink-0 accent-primary outline-none" />
               <span>
                 <span class="block font-bold leading-tight">{x.nom}</span>
                 {x.id && <span class="block text-sm text-muted">{x.energie}, {x.puissanceCh} ch{x.debut ? `, ${x.debut} à ${x.fin}` : ''}</span>}
