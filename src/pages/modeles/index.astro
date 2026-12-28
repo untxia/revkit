@@ -1,6 +1,8 @@
 ---
 import Page from '../../layouts/Page.astro';
 import ListeModeles from '../../components/ListeModeles.astro';
+
+export const prerender = true;
 ---
 <Page titre="Tous les modèles | RevKit" description="Les modèles disponibles sur RevKit, avec leurs motorisations et leurs vidéos.">
   <div class="cadre pt-10">

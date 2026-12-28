@@ -4,6 +4,8 @@ import Page from '../../layouts/Page.astro';
 import Video from '../../components/Video.astro';
 import { nomModele } from '../../lib/recherche';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return (await getCollection('modeles')).map((entree) => ({ params: { slug: entree.id }, props: { entree } }));
 }

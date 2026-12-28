@@ -12,5 +12,12 @@ export default defineConfig({
     { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
   ],
   // Teste la version construite : lancer npm run build avant.
-  webServer: { command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true },
+  webServer: [
+    { command: 'node tests/e2e/faux-claude.mjs', url: 'http://localhost:4399', reuseExistingServer: true },
+    {
+      command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true,
+      // Faux serveur Claude, pas de base ni d'autre service : aucun appel payant.
+      env: { ANTHROPIC_API_KEY: 'test', ANTHROPIC_BASE_URL: 'http://localhost:4399', DATABASE_URL: '', YOUTUBE_API_KEY: '', PLAQUE_API_TOKEN: '' },
+    },
+  ],
 });

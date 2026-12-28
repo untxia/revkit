@@ -5,6 +5,8 @@ import Disque from '../components/Disque.astro';
 import ListeModeles from '../components/ListeModeles.astro';
 import Recherche from '../components/Recherche';
 
+export const prerender = true;
+
 const vehicules = (await getCollection('modeles')).map(({ id, data: m }) => ({
   slug: id, marque: m.marque, modele: m.modele, generation: m.generation, debut: m.debut, fin: m.fin, moteurs: m.moteurs,
 }));
