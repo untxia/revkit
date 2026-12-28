@@ -1,48 +1,62 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
-import { ANTHROPIC_API_KEY, DATABASE_URL, PLAQUE_API_TOKEN, YOUTUBE_API_KEY } from 'astro:env/server';
-import Anthropic from '@anthropic-ai/sdk';
-import { repondre, type Evenement } from '../../lib/assistant/agent';
-import { ouvrirMemoire } from '../../lib/assistant/base';
-import { Demande, creerLimite } from '../../lib/assistant/demande';
+import { YOUTUBE_API_KEY } from 'astro:env/server';
+import { z } from 'astro/zod';
+import { chercherVideos } from '../../lib/assistant/internet';
+import { creerLimite } from '../../lib/assistant/limite';
+import { SAVOIR_VIDE, repondre } from '../../lib/assistant/repondre';
+import { lireJson, lireModeles, memoire, refus } from '../../lib/assistant/serveur';
+import { IDS_THEMES, theme } from '../../lib/assistant/themes';
 
 export const prerender = false;
 
-const autoriser = creerLimite(20, 60 * 60 * 1000);
-const refus = (status: number, erreur: string) => Response.json({ erreur }, { status });
+const Theme = z.enum(IDS_THEMES);
+const Demande = z.object({
+  question: z.string().trim().min(1).max(300),
+  /** Bouton choisi. */
+  slug: z.string().max(80).optional(),
+  theme: Theme.optional(),
+  /** Question mal comprise que ce bouton vient préciser. */
+  precise: z.uuid().optional(),
+  contexte: z.object({ slug: z.string().max(80).optional(), moteurs: z.array(z.string().max(40)).max(20).optional(), theme: Theme.optional() }).default({}),
+});
+const autoriser = creerLimite(60, 10 * 60 * 1000);
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
-  if (!ANTHROPIC_API_KEY) return refus(503, 'L’assistant n’est pas encore activé sur ce site.');
-  // Un autre site ne peut pas envoyer ce type sans l'accord du navigateur.
-  if (!request.headers.get('content-type')?.startsWith('application/json')) return refus(415, 'Format non pris en charge.');
-  const lu = Demande.safeParse(await request.json().catch(() => null));
-  if (!lu.success) return refus(400, 'Message vide, trop long, ou conversation trop longue.');
-  if (!autoriser(clientAddress)) return refus(429, 'Trop de questions pour le moment. Réessayez dans une heure.');
+  const lu = Demande.safeParse(await lireJson(request));
+  if (!lu.success) return refus(400, 'Question vide ou trop longue.');
+  if (!autoriser(clientAddress)) return refus(429, 'Trop de questions pour le moment. Réessayez dans dix minutes.');
+  const d = lu.data;
+  const modeles = await lireModeles();
+  const m = memoire();
 
-  const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
-  const modeles = (await getCollection('modeles')).map((e) => ({ ...e.data, slug: e.id }));
-  const arret = new AbortController();
-  const encodeur = new TextEncoder();
+  // Une panne de la mémoire n'empêche jamais de répondre.
+  const sansPanne = async <T>(action: () => Promise<T>, defaut: T) => {
+    try { return await action(); } catch (e) { console.error('Assistant :', (e as Error).message); return defaut; }
+  };
 
-  const corps = new ReadableStream<Uint8Array>({
-    async start(sortie) {
-      const envoyer = (e: Evenement) => sortie.enqueue(encodeur.encode(`${JSON.stringify(e)}\n`));
-      try {
-        const evenements = repondre({
-          client, modeles, messages: lu.data.messages, signal: arret.signal, memoire: ouvrirMemoire(DATABASE_URL),
-          cles: { youtube: YOUTUBE_API_KEY, plaque: PLAQUE_API_TOKEN },
-        });
-        for await (const e of evenements) envoyer(e);
-      } catch (e) {
-        if (arret.signal.aborted) return;
-        // Jamais le contenu des messages dans le journal : il peut contenir une plaque.
-        console.error('Assistant :', e instanceof Anthropic.APIError ? `API ${e.status} ${e.type ?? ''}` : (e as Error).name);
-        envoyer({ t: 'erreur', v: e instanceof Anthropic.RateLimitError ? 'L’assistant est très demandé. Réessayez dans une minute.' : 'L’assistant ne répond pas pour le moment. Réessayez plus tard.' });
-      }
-      sortie.close();
-    },
-    // La personne a fermé la page : on arrête de payer la réponse.
-    cancel: () => arret.abort(),
-  });
-  return new Response(corps, { headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' } });
+  let savoir = await sansPanne(() => m.savoir(), SAVOIR_VIDE);
+  let r = repondre(d, modeles, savoir);
+
+  const { slug, theme: sujet } = r.reponse.contexte;
+  const modele = modeles.find((x) => x.slug === slug);
+  if (YOUTUBE_API_KEY && r.reponse.type === 'vide' && modele && sujet && theme(sujet).genre === 'video') {
+    const cle = YOUTUBE_API_KEY;
+    await sansPanne(async () => {
+      if (!(await m.peutChercher(modele.slug, sujet))) return;
+      await m.apprendreVideos(await chercherVideos(modele, sujet, cle));
+      savoir = await m.savoir();
+      r = repondre(d, modeles, savoir);
+    }, undefined);
+  }
+
+  const id = await sansPanne(async () => {
+    if (d.precise && d.theme) await m.preciser(d.precise, d.theme);
+    const n = await m.enregistrer({
+      question: d.question, type: r.reponse.type, slug: r.reponse.contexte.slug, theme: r.reponse.contexte.theme,
+      liens: r.reponse.liens.map((l) => l.url).filter((u) => u.startsWith('https://www.youtube.com/')), inconnus: r.inconnus, viaAppris: r.viaAppris,
+    });
+    await m.menage();
+    return n;
+  }, null);
+  return Response.json({ ...r.reponse, id }, { headers: { 'Cache-Control': 'no-store' } });
 };

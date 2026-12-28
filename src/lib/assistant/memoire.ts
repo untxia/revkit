@@ -1,37 +1,46 @@
 import { lireIdentifiant } from './identifiants';
+import type { Savoir, VideoApprise } from './repondre';
+import { IDS_THEMES, type IdTheme } from './themes';
 
 /** Exécute une requête Postgres et rend les lignes. */
 export type Sql = <T = Record<string, unknown>>(texte: string, valeurs?: unknown[]) => Promise<T[]>;
-export type LienAppris = { url: string; titre: string; type: 'video' | 'web'; recherche: string };
-export type Trace = { question: string; reponse: string; outils: string[]; recherches: string[]; /** Tous les liens cités. */ cites: string[]; /** Ceux à retenir : trouvés hors du catalogue. */ liens: LienAppris[] };
 
 export const JOURS_DEMANDES = 90;
-export const JOURS_WEB = 180;
 /** Règle de YouTube : 30 jours au plus sans rafraîchir. https://developers.google.com/youtube/terms/developer-policies */
 export const JOURS_VIDEO = 30;
+/** Un mot nouveau n'est utilisé qu'après ce nombre de confirmations. */
+export const CONFIRMATIONS = 3;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS demandes (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     le timestamptz NOT NULL DEFAULT now(),
     question text NOT NULL,
-    reponse text NOT NULL,
-    outils text[] NOT NULL,
-    recherches text[] NOT NULL,
-    liens text[] NOT NULL,
-    utile boolean
-  )`,
-  `CREATE TABLE IF NOT EXISTS savoirs (
-    url text PRIMARY KEY,
-    titre text NOT NULL,
     type text NOT NULL,
-    mots text[] NOT NULL,
-    fois integer NOT NULL DEFAULT 1,
-    utiles integer NOT NULL DEFAULT 0,
-    inutiles integer NOT NULL DEFAULT 0,
-    verifie_le timestamptz NOT NULL DEFAULT now()
+    slug text,
+    theme text,
+    liens text[] NOT NULL,
+    inconnus text[] NOT NULL,
+    via_appris text[] NOT NULL,
+    utile boolean,
+    precisee boolean NOT NULL DEFAULT false
   )`,
-  'CREATE INDEX IF NOT EXISTS savoirs_mots ON savoirs USING gin (mots)',
+  `CREATE TABLE IF NOT EXISTS mots_appris (
+    mot text NOT NULL,
+    theme text NOT NULL,
+    fois integer NOT NULL DEFAULT 1,
+    le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (mot, theme)
+  )`,
+  'CREATE TABLE IF NOT EXISTS notes (url text PRIMARY KEY, note integer NOT NULL)',
+  `CREATE TABLE IF NOT EXISTS videos_apprises (
+    url text PRIMARY KEY,
+    slug text NOT NULL,
+    theme text NOT NULL,
+    titre text NOT NULL,
+    le timestamptz NOT NULL DEFAULT now()
+  )`,
+  'CREATE TABLE IF NOT EXISTS recherches (slug text, theme text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (slug, theme))',
 ];
 
 /** Retire plaques, VIN, courriels et téléphones avant tout enregistrement. */
@@ -44,85 +53,108 @@ export function anonymiser(texte: string) {
     .replace(/\b\d{1,4}[\s.-]?[A-Z]{2,3}[\s.-]?(?:\d{2}|2[AB]|97\d)\b/gi, (s) => (lireIdentifiant(s) ? '[plaque]' : s));
 }
 
-const VIDES = new Set('a au aux avec d de des du en et l la le les ma mon mes ou pour quel quelle sa son sur un une voiture'.split(' '));
-export function motsCles(texte: string) {
-  const mots = texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  return [...new Set(mots.filter((m) => !VIDES.has(m)))].slice(0, 40);
-}
+const connu = (t: string): t is IdTheme => (IDS_THEMES as string[]).includes(t);
+
+export type Trace = { question: string; type: string; slug?: string; theme?: IdTheme; liens: string[]; inconnus: string[]; viaAppris: string[] };
 
 export function creerMemoire(sql: Sql) {
   let pret: Promise<void> | undefined;
-  let prochainEntretien = 0;
+  let prochainMenage = 0;
   const preparer = () =>
     (pret ??= (async () => { for (const s of SCHEMA) await sql(s); })().catch((e) => { pret = undefined; throw e; }));
 
   return {
-    /** Ce qui a déjà servi à d'autres : au moins la moitié des mots en commun, les mieux notés d'abord. */
-    async chercher(recherche: string) {
+    /** Tout ce qui a été appris et qui est assez sûr pour servir. */
+    async savoir(): Promise<Savoir> {
       await preparer();
-      const mots = motsCles(recherche);
-      if (!mots.length) return [];
-      return sql<{ titre: string; url: string; type: string; utiles: number; inutiles: number }>(
-        `SELECT titre, url, type, utiles, inutiles FROM (
-           SELECT *, (SELECT count(*) FROM unnest(mots) m WHERE m = ANY($1::text[])) AS communs
-           FROM savoirs
-           WHERE mots && $1::text[] AND inutiles < utiles + 3
-             AND verifie_le > now() - make_interval(days => CASE type WHEN 'video' THEN ${JOURS_VIDEO} ELSE ${JOURS_WEB} END)
-         ) s
-         WHERE communs * 2 >= cardinality($1::text[])
-         ORDER BY communs DESC, utiles - inutiles DESC, fois DESC LIMIT 8`,
-        [mots],
-      );
+      const appris = await sql<{ mot: string; theme: string; fois: number }>('SELECT mot, theme, fois FROM mots_appris ORDER BY mot, fois DESC');
+      const surs = new Map<string, IdTheme>();
+      appris.forEach((a, i) => {
+        // Si les gens hésitent entre deux sujets, le mot reste ambigu : on continue de demander.
+        const second = appris[i + 1]?.mot === a.mot ? appris[i + 1].fois : 0;
+        if (appris[i - 1]?.mot !== a.mot && a.fois >= CONFIRMATIONS && a.fois >= second * 2 && connu(a.theme)) surs.set(a.mot, a.theme);
+      });
+      const notes = await sql<{ url: string; note: number }>('SELECT url, note FROM notes');
+      const videos = await sql<VideoApprise>(`SELECT slug, theme, titre, url FROM videos_apprises WHERE le > now() - interval '${JOURS_VIDEO} days'`);
+      return { appris: surs, notes: new Map(notes.map((n) => [n.url, n.note])), videos: videos.filter((v) => connu(v.theme)) };
     },
 
-    /** Garde la demande sans donnée personnelle, et les liens cités dans la réponse. */
     async enregistrer(t: Trace) {
       await preparer();
       const [{ id }] = await sql<{ id: string }>(
-        'INSERT INTO demandes (question, reponse, outils, recherches, liens) VALUES ($1, $2, $3, $4, $5) RETURNING id',
-        [anonymiser(t.question), anonymiser(t.reponse), t.outils, t.recherches.map(anonymiser), t.cites],
+        'INSERT INTO demandes (question, type, slug, theme, liens, inconnus, via_appris) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id',
+        [
+          anonymiser(t.question), t.type, t.slug ?? null, t.theme ?? null, t.liens,
+          // Au plus trois mots, sans chiffre : au-delà, on ne saurait pas lequel compte.
+          t.inconnus.length > 3 ? [] : t.inconnus.filter((m) => /^[a-z]{3,24}$/.test(m)), t.viaAppris,
+        ],
       );
-      for (const l of t.liens) {
-        await sql(
-          `INSERT INTO savoirs (url, titre, type, mots) VALUES ($1, $2, $3, $4)
-           ON CONFLICT (url) DO UPDATE SET titre = excluded.titre, fois = savoirs.fois + 1, verifie_le = now(),
-             mots = (SELECT array_agg(DISTINCT m) FROM unnest(savoirs.mots || excluded.mots) m)`,
-          [l.url, l.titre.slice(0, 200), l.type, motsCles(anonymiser(`${l.recherche} ${l.titre}`))],
-        );
-      }
       return id;
     },
 
-    /** Un seul avis par demande. */
-    async noter(id: string, utile: boolean) {
+    /** La personne a choisi un sujet après une question mal comprise : ses mots désignent ce sujet. Une fois par question. */
+    async preciser(id: string, theme: IdTheme) {
       await preparer();
-      const [d] = await sql<{ liens: string[] }>('UPDATE demandes SET utile = $2 WHERE id = $1 AND utile IS NULL RETURNING liens', [id, utile]);
-      if (d?.liens.length) await sql(`UPDATE savoirs SET ${utile ? 'utiles = utiles + 1' : 'inutiles = inutiles + 1'} WHERE url = ANY($1::text[])`, [d.liens]);
+      const [d] = await sql<{ inconnus: string[] }>(
+        `UPDATE demandes SET precisee = true, theme = $2 WHERE id = $1 AND NOT precisee AND type IN ('choix', 'inconnu') AND le > now() - interval '1 hour' RETURNING inconnus`,
+        [id, theme],
+      );
+      for (const mot of d?.inconnus ?? [])
+        await sql('INSERT INTO mots_appris (mot, theme) VALUES ($1, $2) ON CONFLICT (mot, theme) DO UPDATE SET fois = mots_appris.fois + 1, le = now()', [mot, theme]);
     },
 
-    /** Une fois par jour au plus : efface ce qui est trop vieux et revérifie les vidéos auprès de YouTube. */
-    async entretenir(cleYoutube?: string, appel: typeof fetch = fetch, maintenant = Date.now()) {
-      if (maintenant < prochainEntretien) return;
-      prochainEntretien = maintenant + 24 * 60 * 60 * 1000;
+    /** Avis Oui/Non, un seul par question. Un Non fait aussi douter des mots appris qui ont mené là. */
+    async noter(id: string, utile: boolean) {
       await preparer();
-      if (cleYoutube) {
-        const vieilles = await sql<{ url: string }>(`SELECT url FROM savoirs WHERE type = 'video' AND verifie_le < now() - interval '25 days' ORDER BY verifie_le LIMIT 50`);
-        if (vieilles.length) {
-          const id = (u: string) => new URL(u).searchParams.get('v')!;
-          const q = new URLSearchParams({ part: 'snippet', id: vieilles.map((v) => id(v.url)).join(','), key: cleYoutube });
-          const r = await appel(`https://www.googleapis.com/youtube/v3/videos?${q}`, { signal: AbortSignal.timeout(10_000) });
-          if (r.ok) {
-            const vues = new Map(((await r.json()) as { items: { id: string; snippet: { title: string } }[] }).items.map((v) => [v.id, v.snippet.title]));
-            for (const { url } of vieilles) {
-              const titre = vues.get(id(url));
-              if (titre) await sql('UPDATE savoirs SET titre = $2, verifie_le = now() WHERE url = $1', [url, titre]);
-              else await sql('DELETE FROM savoirs WHERE url = $1', [url]);
-            }
-          }
-        }
-      }
-      await sql(`DELETE FROM savoirs WHERE verifie_le < now() - make_interval(days => CASE type WHEN 'video' THEN ${JOURS_VIDEO} ELSE ${JOURS_WEB} END)`);
+      const [d] = await sql<{ liens: string[]; via_appris: string[]; theme: string | null }>(
+        'UPDATE demandes SET utile = $2 WHERE id = $1 AND utile IS NULL RETURNING liens, via_appris, theme', [id, utile]);
+      if (!d) return;
+      const n = utile ? 1 : -1;
+      for (const url of d.liens) await sql('INSERT INTO notes (url, note) VALUES ($1, $2) ON CONFLICT (url) DO UPDATE SET note = notes.note + $2', [url, n]);
+      if (d.via_appris.length) await sql('UPDATE mots_appris SET fois = fois + $3 WHERE mot = ANY($1::text[]) AND theme = $2', [d.via_appris, d.theme, n]);
+    },
+
+    /** Vrai une seule fois par semaine pour un même besoin : évite de répéter une recherche sans résultat. */
+    async peutChercher(slug: string, theme: IdTheme) {
+      await preparer();
+      const r = await sql(
+        `INSERT INTO recherches (slug, theme) VALUES ($1, $2)
+         ON CONFLICT (slug, theme) DO UPDATE SET le = now() WHERE recherches.le < now() - interval '7 days' RETURNING slug`, [slug, theme]);
+      return r.length > 0;
+    },
+
+    async apprendreVideos(videos: VideoApprise[]) {
+      await preparer();
+      for (const v of videos)
+        await sql(`INSERT INTO videos_apprises (url, slug, theme, titre) VALUES ($1, $2, $3, $4)
+          ON CONFLICT (url) DO UPDATE SET titre = excluded.titre, le = now()`, [v.url, v.slug, v.theme, v.titre.slice(0, 200)]);
+    },
+
+    /** Pour la page de suivi. */
+    async bilan() {
+      await preparer();
+      const [resume] = await sql(`SELECT count(*)::int AS demandes, (count(*) FILTER (WHERE type = 'reponse'))::int AS repondues,
+        (count(*) FILTER (WHERE utile))::int AS utiles, (count(*) FILTER (WHERE NOT utile))::int AS inutiles FROM demandes WHERE le > now() - interval '30 days'`);
+      return {
+        resume,
+        manques: await sql(`SELECT slug, theme, count(*)::int AS fois FROM demandes WHERE type = 'vide' AND theme IS NOT NULL AND slug IS NOT NULL GROUP BY slug, theme ORDER BY fois DESC LIMIT 20`),
+        incomprises: await sql(`SELECT question, count(*)::int AS fois FROM demandes WHERE type = 'inconnu' OR utile = false GROUP BY question ORDER BY fois DESC, max(le) DESC LIMIT 30`),
+        appris: await sql('SELECT mot, theme, fois FROM mots_appris ORDER BY fois DESC, mot LIMIT 100'),
+      };
+    },
+    async oublier(mot: string, theme: string) {
+      await preparer();
+      await sql('DELETE FROM mots_appris WHERE mot = $1 AND theme = $2', [mot, theme]);
+    },
+
+    /** Une fois par jour au plus : efface ce qui est trop vieux. */
+    async menage(maintenant = Date.now()) {
+      if (maintenant < prochainMenage) return;
+      prochainMenage = maintenant + 24 * 60 * 60 * 1000;
+      await preparer();
       await sql(`DELETE FROM demandes WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
+      await sql(`DELETE FROM videos_apprises WHERE le < now() - interval '${JOURS_VIDEO} days'`);
+      await sql(`DELETE FROM mots_appris WHERE fois < 1 OR (fois < ${CONFIRMATIONS} AND le < now() - interval '${JOURS_DEMANDES} days')`);
     },
   };
 }

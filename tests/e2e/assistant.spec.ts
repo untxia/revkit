@@ -1,23 +1,47 @@
 import { expect, test } from '@playwright/test';
 
-test('une question, un outil, une réponse avec des liens sûrs', async ({ page }) => {
+test('question, suite de conversation, avis', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Assistant' }).click();
-  await page.getByRole('button', { name: /vidange d’une Clio 5/ }).click();
+  await page.getByRole('button', { name: 'Vidange Clio 5 TCe 100' }).click();
   const fil = page.getByRole('log');
-  await expect(fil.getByRole('link', { name: 'Clio V' })).toHaveAttribute('href', '/modeles/renault-clio-5');
-  await expect(fil.getByRole('link', { name: 'Vidange' })).toBeVisible();
-  await expect(fil).toContainText('Lien inventé');
-  await expect(fil.getByRole('link', { name: 'Lien inventé' })).toHaveCount(0);
+  await expect(fil.getByRole('link', { name: /Fiche Renault Clio/ })).toHaveAttribute('href', '/modeles/renault-clio-5');
+  await expect(fil.getByRole('link', { name: /YouTube/ }).first()).toBeVisible();
   await expect(page.getByLabel('Votre question')).toBeFocused();
-  // Deuxième tour : la conversation repart avec son historique.
-  await page.getByLabel('Votre question').fill('Et pour le filtre ?');
+  const avis = page.waitForResponse('**/api/avis');
+  await fil.getByRole('button', { name: 'Oui' }).click();
+  expect((await avis).ok()).toBe(true);
+  await expect(fil).toContainText('en tient compte');
+  await page.getByLabel('Votre question').fill('et le coffre ?');
   await page.keyboard.press('Enter');
-  await expect(fil.getByRole('link', { name: 'Clio V' })).toHaveCount(2);
+  await expect(fil).toContainText('391 litres');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('un mot inconnu est appris, puis visible dans le suivi', async ({ page }, info) => {
+  const mot = `patin${info.project.name}`;
+  for (let i = 0; i < 3; i++) {
+    await page.goto('/assistant');
+    await expect(page.locator('[data-pret=true]')).toBeVisible();
+    await page.getByLabel('Votre question').fill(`${mot} clio 5`);
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Plaquettes et disques de frein' }).click();
+    await expect(page.getByRole('log')).toContainText('professionnel');
+  }
+  await page.goto('/assistant');
+  await expect(page.locator('[data-pret=true]')).toBeVisible();
+  await page.getByLabel('Votre question').fill(`${mot} 208`);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('log')).toContainText('Plaquettes et disques de frein, Peugeot 208');
+
+  await page.goto('/suivi');
+  await page.getByLabel(/mot de passe/i).fill('mot-de-passe-de-test');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(mot, { exact: false }).first()).toBeVisible();
+});
+
 test('une panne rend la question à la personne', async ({ page }) => {
+  await page.route('**/api/assistant', (r) => r.fulfill({ status: 500, json: { erreur: 'L’assistant ne répond pas.' } }));
   await page.goto('/assistant');
   await expect(page.locator('[data-pret=true]')).toBeVisible();
   await page.getByLabel('Votre question').fill('Une panne ?');
@@ -26,7 +50,8 @@ test('une panne rend la question à la personne', async ({ page }) => {
   await expect(page.getByLabel('Votre question')).toHaveValue('Une panne ?');
 });
 
-test('le serveur refuse les demandes mal formées', async ({ request }) => {
+test('le serveur refuse les demandes mal formées et le suivi sans mot de passe', async ({ request }) => {
   expect((await request.post('/api/assistant', { data: { messages: [] } })).status()).toBe(400);
   expect((await request.post('/api/assistant', { headers: { 'Content-Type': 'text/plain' }, data: '{}' })).status()).not.toBe(200);
+  expect((await request.post('/api/suivi', { data: { cle: 'faux' } })).status()).not.toBe(200);
 });

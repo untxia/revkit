@@ -1,15 +1,26 @@
-import pg from 'pg';
-import { creerMemoire, type Memoire } from './memoire';
+import { creerMemoire, type Memoire, type Sql } from './memoire';
 
 let memoire: Memoire | undefined;
 
-/** La mémoire de l'assistant, si une base Postgres (Neon, Supabase…) est configurée. */
-export function ouvrirMemoire(adresse?: string): Memoire | undefined {
-  if (!adresse) return undefined;
-  if (!memoire) {
-    const base = new pg.Pool({ connectionString: adresse, max: 3, connectionTimeoutMillis: 5000 });
-    base.on('error', (e) => console.error('Base de données :', e.message));
-    memoire = creerMemoire(async (texte, valeurs) => (await base.query(texte, valeurs)).rows);
-  }
-  return memoire;
+/**
+ * La mémoire de l'assistant. Par défaut, une base rangée dans un dossier du serveur, sans aucun service extérieur.
+ * `adresse` (Postgres) sert seulement si l'hébergeur n'a pas de disque durable, comme Vercel.
+ */
+export function ouvrirMemoire(dossier: string, adresse?: string): Memoire {
+  if (memoire) return memoire;
+  let base: Promise<Sql> | undefined;
+  const ouvrir = async (): Promise<Sql> => {
+    if (adresse) {
+      const { default: pg } = await import('pg');
+      const pool = new pg.Pool({ connectionString: adresse, max: 3, connectionTimeoutMillis: 5000 });
+      pool.on('error', (e) => console.error('Base de données :', e.message));
+      return async (texte, valeurs) => (await pool.query(texte, valeurs)).rows;
+    }
+    const { mkdir } = await import('node:fs/promises');
+    const { PGlite } = await import('@electric-sql/pglite');
+    await mkdir(dossier, { recursive: true });
+    const locale = await PGlite.create(dossier);
+    return async (texte, valeurs) => (await locale.query(texte, valeurs)).rows as never;
+  };
+  return (memoire = creerMemoire(async (texte, valeurs) => (await (base ??= ouvrir()))(texte, valeurs)));
 }

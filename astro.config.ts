@@ -14,13 +14,13 @@ export default defineConfig({
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',
-  adapter: process.env.VERCEL ? vercel({ maxDuration: 60 }) : node({ mode: 'standalone' }),
+  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
   env: {
     schema: {
-      ANTHROPIC_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
-      YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      DOSSIER_DONNEES: envField.string({ context: 'server', access: 'secret', default: './donnees/assistant' }),
       DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
-      PLAQUE_API_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLE_SUIVI: envField.string({ context: 'server', access: 'secret', optional: true, min: 12 }),
+      YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [
@@ -56,5 +56,6 @@ export default defineConfig({
       },
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  // PGlite charge ses propres fichiers : il ne doit pas être regroupé avec le reste.
+  vite: { plugins: [tailwindcss()], ssr: { external: ['@electric-sql/pglite'] } },
 });

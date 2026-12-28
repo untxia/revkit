@@ -8,5 +8,5 @@ Site Astro 7 + Tailwind 4, React seulement pour la recherche et l'assistant, Thr
 - Ne jamais inventer une donnée de véhicule ou une vidéo : citer une source, ou laisser le champ facultatif vide.
 - Rien de YouTube ne se charge avant un clic.
 - Une nouvelle page `.astro` doit exporter `prerender = true` ; seul `src/pages/api/` tourne sur le serveur.
-- Assistant dans `src/lib/assistant/` : il n'affiche que des liens rendus par un outil, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
+- Assistant dans `src/lib/assistant/` : interne, sans LLM ; seul `internet.ts` appelle l'extérieur. Il n'apprend que des mots vers des thèmes existants, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
 - Jamais de secret dans le code ; pas de refonte sans demander ; V1 simple d'abord.
