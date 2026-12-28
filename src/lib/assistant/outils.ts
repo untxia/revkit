@@ -49,6 +49,11 @@ export async function identifier(texte: string, cle: string | undefined, appel: 
     const r = await appel(url, { method: 'POST', headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10_000) });
     const j = (await r.json()) as { data?: Record<string, unknown>; code_erreur?: unknown };
     const d = j.data;
+    // Clé expirée ou quota dépassé : ce n'est pas la plaque qui est en cause.
+    if (r.status === 401 || Number(j.code_erreur) === 401) {
+      console.error('Service de plaques : clé refusée ou quota dépassé');
+      return { identification: 'Service de plaques momentanément indisponible.', ...repli };
+    }
     if (!r.ok || Number(j.code_erreur) !== 200 || !d?.marque) return { identification: 'Véhicule non trouvé.', ...repli };
     // Le VIN complet n'est pas renvoyé : inutile pour répondre.
     const champs = ['marque', 'modele', 'version', 'date1erCir_fr', 'energieNGC', 'puisFiscReelCH', 'ccm', 'code_moteur', 'boite_vitesse', 'nb_portes', 'k_type'];

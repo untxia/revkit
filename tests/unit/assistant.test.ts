@@ -45,6 +45,9 @@ describe('outils', () => {
   test('service en panne', async () => {
     expect(await identifier('AB-123-CD', 'cle', (async () => { throw new TypeError('réseau'); }) as typeof fetch)).toMatchObject({ identification: expect.stringContaining('indisponible') });
   });
+  test('clé de plaques refusée : pas « véhicule non trouvé »', async () => {
+    expect(await identifier('AB-123-CD', 'cle', reponse({ data: [], code_erreur: 401 }, 401))).toMatchObject({ identification: expect.stringContaining('indisponible') });
+  });
   test('YouTube', async () => {
     const items = [{ id: { videoId: 'abc' }, snippet: { title: 'Vidange d&#39;une Clio', channelTitle: 'Garage', publishedAt: '2024-02-03T00:00:00Z' } }];
     expect(await chercherVideos('x', 'cle', reponse({ items }))).toEqual({ videos: [{ titre: "Vidange d'une Clio", chaine: 'Garage', date: '2024-02-03', url: 'https://www.youtube.com/watch?v=abc' }] });
