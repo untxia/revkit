@@ -1,4 +1,4 @@
-// Vérifie que chaque vidéo existe encore et peut être intégrée. À lancer de temps en temps.
+// Vérifie que chaque vidéo existe encore et peut être intégrée (erreur 401 : intégration refusée par son auteur). À lancer de temps en temps.
 import { readdirSync, readFileSync } from 'node:fs';
 const dossier = 'src/content/modeles/';
 const videos = readdirSync(dossier).flatMap((f) => JSON.parse(readFileSync(dossier + f, 'utf8')).videos.map((v) => ({ f, ...v })));
