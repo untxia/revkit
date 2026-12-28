@@ -64,17 +64,33 @@
       "type": "entretien",
       "moteurs": [
         "tce-90"
-      ]
+      ],
+      "zone": "moteur"
     },
     {
       "youtube": "ogBB0qtVQVA",
       "titre": "Remplacer le filtre habitacle, Sandero 3",
-      "type": "entretien"
+      "type": "entretien",
+      "zone": "clim"
+    },
+    {
+      "youtube": "L_ACspEcs2M",
+      "titre": "Réinitialiser le voyant de pression, Sandero et Jogger",
+      "type": "entretien",
+      "zone": "pneus"
     },
     {
       "youtube": "XNdd-wMxyf0",
       "titre": "Disques et plaquettes avant, Sandero 3 et Clio 5",
-      "type": "reparation"
+      "type": "reparation",
+      "zone": "freins"
+    },
+    {
+      "youtube": "vDdvxMHcyZ8",
+      "titre": "Changer la batterie d’une Dacia",
+      "type": "reparation",
+      "zone": "batterie",
+      "generationAConfirmer": true
     }
   ],
   "sources": [

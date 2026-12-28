@@ -4,8 +4,8 @@ import theme from '../styles/theme.css?raw';
 import { pwaInfo } from 'virtual:pwa-info';
 import { couleur } from '../lib/theme';
 
-interface Props { titre: string; description: string; indexer?: boolean }
-const { titre, description, indexer = true } = Astro.props;
+interface Props { titre: string; description: string; indexer?: boolean; voiture?: string }
+const { titre, description, indexer = true, voiture } = Astro.props;
 const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
@@ -20,22 +20,24 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:locale" content="fr_FR" />
     {!indexer && <meta name="robots" content="noindex" />}
     {canonique && <link rel="canonical" href={canonique} />}
-    <meta name="theme-color" content={couleur(theme, 'band')} />
+    <meta name="theme-color" content={couleur(theme, 'bg')} />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icone-192.png" />
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <a href="#contenu" class="sr-only z-10 rounded bg-accent p-3 font-bold text-on-accent focus:not-sr-only focus:absolute">Aller au contenu</a>
-    <header class="sur-bandeau bg-band pt-[env(safe-area-inset-top)] text-on-band">
-      <nav class="cadre flex h-16 items-center justify-between" aria-label="Principale">
-        <a href="/" class="py-2 text-2xl font-bold ">RevKit</a>
-        <a href="/modeles" class="py-2 font-semibold underline-offset-4 hover:underline">Modèles</a>
+  <body class="flex min-h-svh flex-col">
+    <a href="#contenu" class="sr-only z-10 rounded-full bg-primary p-3 font-semibold text-on-primary focus:not-sr-only focus:absolute">Aller au contenu</a>
+    <header class="pt-[env(safe-area-inset-top)]">
+      <nav class="cadre flex h-16 items-center justify-between gap-3" aria-label="Principale">
+        <a href="/" class="py-2 font-title text-2xl font-bold tracking-tight">RevKit</a>
+        {voiture
+          ? <a href="/" class="flex min-h-11 items-center truncate rounded-full bg-surface px-4 font-semibold"><span class="sr-only">Changer de voiture, actuellement </span>{voiture}</a>
+          : <a href="/modeles" class="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">Tous les modèles</a>}
       </nav>
     </header>
-    <main id="contenu" class="flex-1"><slot /></main>
-    <footer class="mt-16 border-t border-line py-8 text-sm text-muted">
-      <div class="cadre">RevKit, version d’essai. Les tutos ne remplacent pas la documentation du constructeur : vérifiez les pièces et les couples de serrage avant d’intervenir.</div>
+    <main id="contenu" class="flex flex-1 flex-col"><slot /></main>
+    <footer class="cadre py-6 text-sm">
+      Version d’essai. Les tutos ne remplacent pas la documentation du constructeur : vérifiez les pièces et les couples de serrage avant d’intervenir.
     </footer>
     <script>
       import { registerSW } from 'virtual:pwa-register';

@@ -22,7 +22,7 @@ export default defineConfig({
         lang: 'fr',
         start_url: '/',
         display: 'standalone',
-        theme_color: couleur(theme, 'band'),
+        theme_color: couleur(theme, 'bg'),
         background_color: couleur(theme, 'bg'),
         icons: [
           { src: '/icone-192.png', sizes: '192x192', type: 'image/png' },
@@ -33,10 +33,8 @@ export default defineConfig({
       includeManifestIcons: false,
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
-        // Three.js est lourd et décoratif : on ne le télécharge pas d'office.
-        globIgnores: ['**/disque-3d*.js'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
-        ignoreURLParametersMatching: [/^moteur$/, /^annee$/],
+        ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
         navigateFallback: '/hors-ligne',
       },
     }),

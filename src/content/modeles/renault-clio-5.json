@@ -111,7 +111,8 @@
       "type": "entretien",
       "moteurs": [
         "tce-100"
-      ]
+      ],
+      "zone": "moteur"
     },
     {
       "youtube": "QDsmQxt7YZM",
@@ -120,7 +121,8 @@
       "moteurs": [
         "dci-85",
         "dci-115"
-      ]
+      ],
+      "zone": "moteur"
     },
     {
       "youtube": "lmuv1o3fCEc",
@@ -128,17 +130,38 @@
       "type": "entretien",
       "moteurs": [
         "tce-100"
-      ]
+      ],
+      "zone": "moteur"
+    },
+    {
+      "youtube": "gs3lRZMg8cI",
+      "titre": "Changer le filtre habitacle, Clio 5",
+      "type": "entretien",
+      "zone": "clim"
+    },
+    {
+      "youtube": "ClY49iLKlac",
+      "titre": "Réinitialiser la pression des pneus, Clio V",
+      "type": "entretien",
+      "zone": "pneus"
     },
     {
       "youtube": "sXxdGfN424s",
       "titre": "Remplacer plaquettes et disques de frein, Clio 5",
-      "type": "reparation"
+      "type": "reparation",
+      "zone": "freins"
     },
     {
       "youtube": "8PlqI76paJE",
       "titre": "Plaquettes arrière, Clio 5 à frein à main électrique",
-      "type": "reparation"
+      "type": "reparation",
+      "zone": "freins"
+    },
+    {
+      "youtube": "HHsj9IzC-Vc",
+      "titre": "Remplacer la batterie, Clio depuis 2019 (en anglais)",
+      "type": "reparation",
+      "zone": "batterie"
     }
   ],
   "sources": [

@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
-    "@fontsource/barlow": "^6.0.1",
-    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource-variable/funnel-display": "^6.0.0",
+    "@fontsource-variable/funnel-sans": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vite-pwa/astro": "^2.0.5",
     "astro": "^7.5.4",

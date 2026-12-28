@@ -1,14 +1,9 @@
-/* RevKit, direction Plaque. Tailwind CSS v4 (@theme).
-   Polices : npm i @fontsource/barlow @fontsource/barlow-condensed
-   Classes : bg-bg, bg-surface, text-ink, text-muted, border-line (décor), border-control (champs),
-   bg-primary text-on-primary, bg-accent text-on-accent, bg-band text-on-band, bg-danger text-on-danger,
-   font-sans, font-title, rounded-ui.
-   Trois directions, mêmes noms : changer de charte = changer ce fichier. */
-@import "@fontsource/barlow/400.css";
-@import "@fontsource/barlow/500.css";
-@import "@fontsource/barlow/600.css";
-@import "@fontsource/barlow/700.css";
-@import "@fontsource/barlow-condensed/700.css";
+/* RevKit, direction Radio. Tailwind CSS v4 (@theme).
+   Polices : npm i @fontsource-variable/funnel-display @fontsource-variable/funnel-sans
+   Mêmes noms de classes que les autres thèmes RevKit, plus une couleur par zone :
+   bg-zone-moteur, bg-zone-freins, bg-zone-pneus, bg-zone-batterie, bg-zone-clim, toujours avec text-ink. */
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/funnel-sans";
 @import "tailwindcss";
 
 @theme inline {
@@ -26,45 +21,32 @@
   --color-on-band: var(--rk-on-band);
   --color-danger: var(--rk-danger);
   --color-on-danger: var(--rk-on-danger);
-  --font-sans: "Barlow", Arial, sans-serif;
-  --font-title: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
-  --radius-ui: 8px;
+  --color-zone-moteur: #FF8A4C;
+  --color-zone-freins: #FF7480;
+  --color-zone-pneus: #FFC93C;
+  --color-zone-batterie: #5CC8FF;
+  --color-zone-clim: #52D6B5;
+  --font-sans: "Funnel Sans Variable", Arial, sans-serif;
+  --font-title: "Funnel Display Variable", Arial, sans-serif;
+  --radius-ui: 28px;
 }
 
 :root {
   color-scheme: light;
-  --rk-bg: #FFFFFF;
+  --rk-bg: #ECECEF;
   --rk-surface: #FFFFFF;
-  --rk-ink: #0A1F4D;
-  --rk-muted: #4A5670;
-  --rk-line: #C9D0DC;
-  --rk-control: #76819A;
-  --rk-primary: #0B3FA8;
+  --rk-ink: #111114;
+  --rk-muted: #54545C;
+  --rk-line: #D5D5DA;
+  --rk-control: #75757E;
+  --rk-primary: #111114;
   --rk-on-primary: #FFFFFF;
-  --rk-accent: #FFC700;
-  --rk-on-accent: #0A1F4D;
-  --rk-band: #0B3FA8;
-  --rk-on-band: #FFFFFF;
+  --rk-accent: #FFC93C;
+  --rk-on-accent: #111114;
+  --rk-band: #ECECEF;
+  --rk-on-band: #111114;
   --rk-danger: #B8122B;
   --rk-on-danger: #FFFFFF;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --rk-bg: #0A1633;
-  --rk-surface: #142450;
-  --rk-ink: #F3F6FC;
-  --rk-muted: #B7C3DA;
-  --rk-line: #2B3D6B;
-  --rk-control: #7486AB;
-  --rk-primary: #8FB3FF;
-  --rk-on-primary: #0A1633;
-  --rk-accent: #FFC700;
-  --rk-on-accent: #0A1F4D;
-  --rk-band: #0B3FA8;
-  --rk-on-band: #FFFFFF;
-  --rk-danger: #FF9AA5;
-  --rk-on-danger: #0A1633;
 }
 
 @layer base {

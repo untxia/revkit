@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PIECES } from './lib/zones';
 
 const modeles = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/modeles' }),
@@ -36,6 +37,8 @@ const modeles = defineCollection({
           youtube: z.string().regex(/^[\w-]{11}$/),
           titre: z.string(),
           type: z.enum(['essai', 'entretien', 'reparation']),
+          /** Partie de la voiture concernée ; vide pour un essai. */
+          zone: z.enum(PIECES).optional(),
           /** Vide : la vidéo vaut pour tous les moteurs. */
           moteurs: z.array(z.string()).default([]),
           generationAConfirmer: z.boolean().default(false),

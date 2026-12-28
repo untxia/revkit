@@ -1,63 +1,60 @@
-import { useEffect, useState, type ReactNode, type SubmitEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import {
-  CHOIX_VIDE, annees, choisir, lienFiche, marques, modelesDe, moteursPour, nomModele,
+  annees, choisir, choixInitial, lienFiche, marques, modelesDe, moteursPour, nomModele,
   type Choix, type Vehicule,
 } from '../lib/recherche';
 
-function Champ(p: {
-  nom: keyof Choix; label: string; vide: string; valeur: string; inactif?: boolean;
-  onChange: (nom: keyof Choix, valeur: string) => void; children: ReactNode;
-}) {
+type Option = { valeur: string; texte: string };
+
+/** Un mot de la phrase. Le menu, transparent, recouvre le texte affiché, qui lui donne sa largeur. */
+function Mot(p: { label: string; valeur: string; options: Option[]; couleur: string; inactif: boolean; onChange: (v: string) => void }) {
   return (
-    <label className="block">
-      <span className="mb-1 block text-sm font-semibold">{p.label}</span>
+    <span className="relative inline-block max-w-full align-bottom has-focus-visible:outline-3 has-focus-visible:outline-ink">
+      <span aria-hidden="true" className={`absolute inset-x-0 inset-y-[.06em] border-b-4 border-ink ${p.couleur}`} />
+      <span aria-hidden="true" className="relative block overflow-hidden px-[.14em] text-ellipsis whitespace-nowrap">
+        {p.options.find((o) => o.valeur === p.valeur)?.texte}
+      </span>
       <select
-        name={p.nom}
+        aria-label={p.label}
         value={p.valeur}
         disabled={p.inactif}
-        onChange={(e) => p.onChange(p.nom, e.target.value)}
-        className="h-12 w-full rounded-ui border-2 border-transparent bg-surface px-3 text-base text-ink disabled:cursor-not-allowed disabled:bg-black/25 disabled:text-on-band/85"
+        onChange={(e) => p.onChange(e.target.value)}
+        className="absolute inset-0 size-full cursor-pointer appearance-none text-base opacity-0"
       >
-        <option value="">{p.vide}</option>
-        {p.children}
+        {p.options.map((o) => <option key={o.valeur} value={o.valeur}>{o.texte}</option>)}
       </select>
-    </label>
+    </span>
   );
 }
 
 export default function Recherche({ vehicules }: { vehicules: Vehicule[] }) {
-  const [choix, setChoix] = useState<Choix>(CHOIX_VIDE);
+  const [choix, setChoix] = useState<Choix>(() => choixInitial(vehicules));
   const [pret, setPret] = useState(false);
   useEffect(() => setPret(true), []);
 
-  const v = vehicules.find((x) => x.slug === choix.slug);
-  const lien = lienFiche(choix);
-  const changer = (nom: keyof Choix, valeur: string) => setChoix((c) => choisir(vehicules, c, nom, valeur));
+  const v = vehicules.find((x) => x.slug === choix.slug)!;
+  const mot = (champ: keyof Choix, label: string, couleur: string, options: Option[]) => (
+    <Mot label={label} couleur={couleur} options={options} valeur={choix[champ]} inactif={!pret}
+      onChange={(valeur) => setChoix((c) => choisir(vehicules, c, champ, valeur))} />
+  );
   const envoyer = (e: SubmitEvent) => {
     e.preventDefault();
-    if (lien) window.location.assign(lien);
+    window.location.assign(lienFiche(choix));
   };
 
   return (
-    <form onSubmit={envoyer} data-pret={pret} aria-label="Trouver ma voiture" className="grid gap-4 sm:grid-cols-2">
-      <Champ nom="marque" label="Marque" vide="Choisir une marque" valeur={choix.marque} inactif={!pret} onChange={changer}>
-        {marques(vehicules).map((m) => <option key={m}>{m}</option>)}
-      </Champ>
-      <Champ nom="slug" label="Modèle" vide={choix.marque ? 'Choisir un modèle' : 'Marque d’abord'} valeur={choix.slug} inactif={!choix.marque} onChange={changer}>
-        {modelesDe(vehicules, choix.marque).map((m) => <option key={m.slug} value={m.slug}>{nomModele(m)}</option>)}
-      </Champ>
-      <Champ nom="annee" label="Année" vide={v ? 'Toutes les années' : 'Modèle d’abord'} valeur={choix.annee} inactif={!v} onChange={changer}>
-        {v && annees(v).map((a) => <option key={a}>{a}</option>)}
-      </Champ>
-      <Champ nom="moteur" label="Motorisation" vide={v ? 'Toutes les motorisations' : 'Modèle d’abord'} valeur={choix.moteur} inactif={!v} onChange={changer}>
-        {v && moteursPour(v, choix.annee).map((m) => <option key={m.id} value={m.id}>{m.nom} ({m.energie})</option>)}
-      </Champ>
-      <button
-        type="submit"
-        disabled={!lien}
-        className="h-13 rounded-ui bg-accent px-5 text-lg font-bold text-on-accent transition-[filter] enabled:hover:brightness-95 disabled:cursor-not-allowed disabled:bg-black/25 disabled:text-on-band/85 sm:col-span-2"
-      >
-        {lien ? 'Voir la fiche' : 'Choisissez un modèle'}
+    <form onSubmit={envoyer} className="flex flex-1 flex-col">
+      <h1 className="my-auto py-8 text-[clamp(2.375rem,10.5vw,5.25rem)] leading-[1.25] font-semibold tracking-[-.035em]">
+        Je roule en {mot('marque', 'Marque', 'bg-zone-pneus', marques(vehicules).map((m) => ({ valeur: m, texte: m })))}{' '}
+        {mot('slug', 'Modèle', 'bg-zone-batterie', modelesDe(vehicules, choix.marque).map((m) => ({ valeur: m.slug, texte: nomModele(m) })))}{' '}
+        de <span className="whitespace-nowrap">{mot('annee', 'Année', 'bg-zone-freins', annees(v).map((a) => ({ valeur: String(a), texte: String(a) })))},</span> moteur{' '}
+        {mot('moteur', 'Motorisation', 'bg-zone-clim', [
+          { valeur: '', texte: 'au choix' },
+          ...moteursPour(v, choix.annee).map((m) => ({ valeur: m.id, texte: m.nom })),
+        ])}
+      </h1>
+      <button type="submit" disabled={!pret} className="min-h-17 w-full max-w-105 cursor-pointer rounded-full bg-primary px-8 text-xl font-semibold text-on-primary">
+        Voir à l’intérieur
       </button>
     </form>
   );

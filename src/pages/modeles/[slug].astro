@@ -1,133 +1,213 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Page from '../../layouts/Page.astro';
-import Video from '../../components/Video.astro';
 import { nomModele } from '../../lib/recherche';
+import { PIECES, ZONES } from '../../lib/zones';
 
 export async function getStaticPaths() {
   return (await getCollection('modeles')).map((entree) => ({ params: { slug: entree.id }, props: { entree } }));
 }
 interface Props { entree: CollectionEntry<'modeles'> }
 const { data: m } = Astro.props.entree;
-const nom = `${m.marque} ${nomModele(m)}`;
+const court = nomModele(m);
+const nom = `${m.marque} ${court}`;
 const metres = (mm: number) => `${(mm / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`;
 const specs = [
+  ['Génération', m.generation],
+  ['Années', `${m.debut} à ${m.fin}`],
   ['Portes', m.portes],
   ['Longueur', metres(m.dimensions.longueurMm)],
   ['Largeur', metres(m.dimensions.largeurMm)],
   ['Hauteur', metres(m.dimensions.hauteurMm)],
   ['Coffre', `${m.dimensions.coffreL} L`],
 ];
-const sections = [
-  { type: 'essai', titre: 'Essais' },
-  { type: 'entretien', titre: 'Entretien' },
-  { type: 'reparation', titre: 'Réparation' },
-] as const;
+const TYPES = { essai: 'Essai', entretien: 'Entretien', reparation: 'Réparation' };
+const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.id === id)!.nom).join(', ');
 ---
-<Page titre={`${nom} : fiche, essais et tutos | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : ${m.moteurs.length} motorisations, dimensions, essais et tutos d’entretien en vidéo.`}>
-  <div class="sur-bandeau bg-band text-on-band">
-    <div class="cadre pb-9 pt-6">
-      <p class="text-lg font-semibold">{m.marque}</p>
-      <h1 class="text-5xl font-bold ">{nomModele(m)}</h1>
-      <p class="mt-2 text-lg text-on-band/90">De {m.debut} à {m.fin}</p>
-      <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap">
-        {specs.map(([k, v]) => <div><dt class="text-sm text-on-band/85">{k}</dt><dd class="text-xl font-bold tabular-nums">{v}</dd></div>)}
-      </dl>
-    </div>
-  </div>
+<Page voiture={nom} titre={`${nom} : essais, tutos et fiche | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : tutos d’entretien et de réparation, essais en vidéo, ${m.moteurs.length} motorisations et dimensions.`}>
+  <div id="fiche" data-nom={court} data-complet={nom} data-debut={m.debut} data-fin={m.fin} class="mx-auto grid w-full max-w-350 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_26.25rem]">
+    <section id="scene" class="relative h-[54svh] min-h-80 lg:sticky lg:top-0 lg:h-[calc(100svh-4rem)]" aria-label="Voiture en 3D">
+      <canvas tabindex="0" role="img" aria-label="Voiture transparente en 3D. Flèches gauche et droite pour la tourner." class="absolute inset-0 size-full cursor-grab touch-pan-y active:cursor-grabbing"></canvas>
+      <div class="pointer-events-none absolute left-5 top-2 lg:left-8">
+        <h1 id="titre" class="text-[clamp(2.75rem,13vw,5.25rem)] leading-[.95]! font-bold tracking-[-.04em]">{court}</h1>
+        <p id="sous-titre" class="mt-1.5">{m.debut} à {m.fin}</p>
+      </div>
+      {PIECES.map((z) => (
+        <button type="button" tabindex="-1" aria-hidden="true" data-point data-zone={z} title={ZONES[z].nom} class="invisible absolute left-0 top-0 -m-5.5 grid size-11 cursor-pointer place-items-center">
+          <span class="size-4 rounded-full border-3 border-surface bg-ink ring-[1.5px] ring-ink"></span>
+        </button>
+      ))}
+      <p id="panne" hidden class="absolute inset-x-5 top-[45%] text-center">La 3D n’est pas disponible sur cet appareil. Choisissez une partie dans la liste.</p>
+      <label id="reglage" class="absolute inset-x-5 bottom-1.5 flex max-w-105 items-center gap-3 text-[.9375rem] font-semibold lg:bottom-6 lg:left-8">
+        Carrosserie <input id="carrosserie" type="range" min="0" max="100" value="18" class="curseur min-w-0 flex-1" />
+      </label>
+    </section>
 
-  <div class="cadre grid gap-10 pt-8 lg:grid-cols-[20rem_1fr]">
-    <aside>
-      <fieldset id="moteurs" data-debut={m.debut} data-fin={m.fin}>
-        <legend class="mb-3 text-2xl font-bold ">Votre moteur</legend>
-        <p id="annee-choisie" class="mb-3 text-muted" hidden></p>
-        <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
-          {[{ id: '', nom: 'Tous les moteurs', energie: '', puissanceCh: 0, debut: undefined, fin: undefined }, ...m.moteurs].map((x) => (
-            <label data-debut={x.debut} data-fin={x.fin} class="flex min-h-12 cursor-pointer items-center gap-3 rounded-ui border-2 border-line bg-surface px-3 py-1.5 has-checked:border-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink [&[hidden]]:hidden">
-              <input type="radio" name="moteur" value={x.id} checked={x.id === ''} class="size-5 shrink-0 accent-primary outline-none" />
-              <span>
-                <span class="block font-bold leading-tight">{x.nom}</span>
-                {x.id && <span class="block text-sm text-muted">{x.energie}, {x.puissanceCh} ch{x.debut ? `, ${x.debut} à ${x.fin}` : ''}</span>}
+    <section class="self-start rounded-t-ui bg-surface py-4 lg:my-4 lg:mr-6 lg:rounded-ui lg:py-6" aria-label="Vidéos">
+      <div id="zones" role="group" aria-label="Partie de la voiture" class="flex gap-2 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] lg:flex-wrap lg:px-7">
+        {Object.entries(ZONES).map(([z, { nom: n }]) => (
+          <button type="button" data-zone={z} aria-pressed={z === 'voiture' ? 'true' : 'false'} class="min-h-11.5 shrink-0 cursor-pointer rounded-full border-2 border-ink px-4.5 font-title text-[1.0625rem] font-semibold aria-pressed:bg-ink aria-pressed:text-surface">{n}</button>
+        ))}
+      </div>
+      <label class="mx-5 mb-2 flex items-center gap-3 lg:mx-7">
+        <span class="font-semibold">Moteur</span>
+        <select id="moteur" class="h-11 min-w-0 flex-1 rounded-full border border-control bg-surface px-3">
+          <option value="">Tous les moteurs</option>
+          {m.moteurs.map((x) => <option value={x.id} data-debut={x.debut} data-fin={x.fin}>{x.nom} ({x.energie})</option>)}
+        </select>
+      </label>
+      <p id="bilan" role="status" class="sr-only"></p>
+      <ul id="videos" class="px-5 lg:px-7">
+        {m.videos.map((v) => (
+          <li data-piece={v.zone} data-moteurs={v.moteurs.join(' ')} class="border-t border-line py-2.5 [&[hidden]]:hidden">
+            <button type="button" data-lire={v.youtube} data-titre={v.titre} aria-expanded="false" class="group flex min-h-13 w-full cursor-pointer items-center gap-3.5 text-left">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-surface transition-transform group-hover:scale-110">
+                <svg viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
               </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-    </aside>
-
-    <div class="min-w-0">
-      <p id="bilan" class="sr-only" role="status"></p>
-      {sections.map((s) => {
-        const videos = m.videos.filter((v) => v.type === s.type);
-        return (
-          <section class="mb-10" data-section>
-            <h2 class="mb-4 text-2xl font-bold ">{s.titre}</h2>
-            <div class="grid gap-5 sm:grid-cols-2">
-              {videos.map((v) => <Video video={v} noms={v.moteurs.map((id) => m.moteurs.find((x) => x.id === id)!.nom)} />)}
-            </div>
-            <p data-vide class="text-muted [&[hidden]]:hidden" hidden={videos.length > 0}>Pas encore de vidéo pour ce choix.</p>
-          </section>
-        );
-      })}
-      <section class="border-t border-line pt-5 text-sm text-muted">
-        <h2 class="font-bold text-ink">D’où viennent ces informations</h2>
-        <p class="mt-1 max-w-prose">Un moteur affiché sans années n’a pas de dates confirmées. Les vidéos ont été choisies d’après leur titre et leur contenu n’a pas encore été relu.</p>
-        <ul class="mt-2">{m.sources.map((s) => <li><a class="inline-block py-1 underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></li>)}</ul>
-      </section>
-    </div>
+              <span>
+                <span class="block font-semibold leading-tight">{v.titre}</span>
+                <span class="text-sm text-muted">{TYPES[v.type]}{v.moteurs.length > 0 && `, ${nomsMoteurs(v.moteurs)}`}{v.generationAConfirmer && ', génération à vérifier'}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p id="vide" hidden class="mx-5 border-t border-line py-5 lg:mx-7">Pas encore de vidéo pour ce choix.</p>
+    </section>
   </div>
+
+  <section class="mx-auto w-full max-w-350 lg:px-6">
+    <div class="bg-surface px-5 py-8 lg:rounded-ui lg:px-8">
+      <h2 class="text-3xl font-bold tracking-tight">Fiche technique</h2>
+      <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:grid-cols-7">
+        {specs.map(([k, v]) => <div><dt class="text-sm text-muted">{k}</dt><dd class="font-title text-xl font-semibold">{v}</dd></div>)}
+      </dl>
+      <h3 class="mt-8 text-xl font-semibold">Motorisations</h3>
+      <ul class="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {m.moteurs.map((x) => (
+          <li class="border-t border-line py-2.5"><span class="font-semibold">{x.nom}</span><span class="block text-sm text-muted">{x.energie}, {x.puissanceCh} ch{x.debut ? `, ${x.debut} à ${x.fin}` : ', années non confirmées'}</span></li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-prose text-sm text-muted">La voiture en 3D est une forme générique : l’emplacement des pièces est indicatif. Les vidéos ont été choisies d’après leur titre et leur contenu n’a pas encore été relu.</p>
+      <p class="mt-2 text-sm text-muted">Sources : {m.sources.map((s, i) => <>{i > 0 && ' ; '}<a class="underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></>)}</p>
+    </div>
+  </section>
 </Page>
 <script>
   import { moteurDisponible } from '../../lib/recherche';
-  const groupe = document.querySelector<HTMLFieldSetElement>('#moteurs')!;
-  const radios = [...groupe.querySelectorAll<HTMLInputElement>('input')];
+  import { ZONES, estZone, type Zone } from '../../lib/zones';
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const fiche = $('#fiche');
+  const moteur = $<HTMLSelectElement>('#moteur');
+  const videos = [...document.querySelectorAll<HTMLLIElement>('#videos li')];
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('#zones button')];
+  const themeColor = $<HTMLMetaElement>('meta[name=theme-color]');
+  const fondNeutre = themeColor.content;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const q = new URLSearchParams(location.search);
+  const { nom, complet, debut, fin } = fiche.dataset;
+
   const annee = Number(q.get('annee'));
-  const anneeValide = Number.isInteger(annee) && annee >= Number(groupe.dataset.debut) && annee <= Number(groupe.dataset.fin);
-  const nombre = (s?: string) => (s ? Number(s) : undefined);
-
+  const anneeValide = Number.isInteger(annee) && annee >= Number(debut) && annee <= Number(fin);
   if (anneeValide) {
-    for (const r of radios) {
-      const l = r.closest('label')!;
-      l.hidden = !moteurDisponible({ id: '', nom: '', energie: '', puissanceCh: 0, debut: nombre(l.dataset.debut), fin: nombre(l.dataset.fin) }, annee);
-    }
-    const p = document.getElementById('annee-choisie')!;
-    const tout = document.createElement('a');
-    tout.href = location.pathname;
-    tout.textContent = 'Voir toutes les années';
-    tout.className = 'inline-block py-1 font-semibold text-primary underline underline-offset-2';
-    p.append(`Moteurs proposés en ${annee}. `, tout);
-    p.hidden = false;
+    const nombre = (s?: string) => (s ? Number(s) : undefined);
+    for (const o of [...moteur.options].slice(1))
+      if (!moteurDisponible({ debut: nombre(o.dataset.debut), fin: nombre(o.dataset.fin) }, annee)) o.remove();
+  }
+  if ([...moteur.options].some((o) => o.value === q.get('moteur'))) moteur.value = q.get('moteur')!;
+
+  let zone: Zone = 'voiture';
+  let montrer: (z: Zone) => void = () => {};
+
+  function fermer(li: Element) {
+    li.querySelector('[data-lecteur]')?.remove();
+    li.querySelector('button')!.setAttribute('aria-expanded', 'false');
   }
 
-  function appliquer() {
-    const id = radios.find((r) => r.checked)?.value ?? '';
-    let total = 0;
-    for (const section of document.querySelectorAll('[data-section]')) {
-      let n = 0;
-      for (const carte of section.querySelectorAll<HTMLElement>('[data-video]')) {
-        const pour = carte.dataset.moteurs!.split(' ').filter(Boolean);
-        carte.hidden = !!id && pour.length > 0 && !pour.includes(id);
-        // Une vidéo masquée ne doit pas continuer à jouer.
-        if (carte.hidden) carte.querySelector('iframe')?.remove();
-        else n++;
-      }
-      section.querySelector<HTMLElement>('[data-vide]')!.hidden = n > 0;
-      total += n;
+  function afficher() {
+    const tout = zone === 'voiture';
+    document.body.dataset.zone = zone;
+    themeColor.content = tout ? fondNeutre : getComputedStyle(document.documentElement).getPropertyValue(`--color-zone-${zone}`).trim() || fondNeutre;
+    $('#titre').textContent = tout ? nom! : ZONES[zone].nom;
+    const choixMoteur = moteur.value ? moteur.selectedOptions[0].text : '';
+    $('#sous-titre').textContent = tout ? [anneeValide ? String(annee) : `${debut} à ${fin}`, choixMoteur].filter(Boolean).join(', ') : complet!;
+    for (const b of boutons) b.setAttribute('aria-pressed', String(b.dataset.zone === zone));
+    let n = 0;
+    for (const li of videos) {
+      const pour = li.dataset.moteurs!.split(' ').filter(Boolean);
+      li.hidden = (!tout && li.dataset.piece !== zone) || (!!moteur.value && pour.length > 0 && !pour.includes(moteur.value));
+      // Une vidéo masquée ne doit pas continuer à jouer.
+      if (li.hidden) fermer(li);
+      else n++;
     }
-    return total;
+    $('#vide').hidden = n > 0;
+    return n;
   }
 
-  const voulu = radios.find((r) => r.value && r.value === q.get('moteur') && !r.closest('label')!.hidden);
-  if (voulu) voulu.checked = true;
-  appliquer();
+  function choisir(z: Zone) {
+    zone = z;
+    montrer(z);
+    changer();
+    boutons.find((b) => b.dataset.zone === z)!.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calme.matches ? 'auto' : 'smooth' });
+  }
 
-  groupe.addEventListener('change', () => {
-    const n = appliquer();
-    document.getElementById('bilan')!.textContent = `${n} vidéo${n > 1 ? 's' : ''} pour ce moteur`;
+  function changer() {
+    const n = afficher();
+    $('#bilan').textContent = `${zone === 'voiture' ? '' : `${ZONES[zone].nom} : `}${n} vidéo${n > 1 ? 's' : ''}`;
     const url = new URL(location.href);
-    const id = radios.find((r) => r.checked)!.value;
-    id ? url.searchParams.set('moteur', id) : url.searchParams.delete('moteur');
+    const noter = (cle: string, valeur: string) => (valeur ? url.searchParams.set(cle, valeur) : url.searchParams.delete(cle));
+    noter('moteur', moteur.value);
+    noter('zone', zone === 'voiture' ? '' : zone);
     history.replaceState(null, '', url);
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (estZone(b.dataset.zone)) return choisir(b.dataset.zone);
+    if (!b.dataset.lire) return;
+    const li = b.closest('li')!;
+    if (li.querySelector('[data-lecteur]')) return fermer(li);
+    videos.forEach(fermer);
+    b.setAttribute('aria-expanded', 'true');
+    // Rien n'est chargé depuis YouTube avant ce clic.
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.lire}?autoplay=1&hl=fr`;
+    f.title = b.dataset.titre!;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.className = 'aspect-video w-full rounded-xl bg-ink';
+    const lien = document.createElement('a');
+    lien.href = `https://www.youtube.com/watch?v=${b.dataset.lire}`;
+    lien.rel = 'noopener';
+    lien.textContent = 'Ouvrir sur YouTube';
+    lien.className = 'inline-block py-2.5 text-sm font-semibold underline underline-offset-2';
+    const lecteur = document.createElement('div');
+    lecteur.dataset.lecteur = '';
+    lecteur.className = 'mt-2.5';
+    lecteur.append(f, lien);
+    li.append(lecteur);
   });
+  moteur.addEventListener('change', changer);
+
+  const demandee = q.get('zone');
+  if (estZone(demandee)) zone = demandee;
+  afficher();
+
+  const panne = (oui: boolean) => { $('#panne').hidden = !oui; $('#reglage').hidden = oui; };
+  import('../../scripts/voiture-3d')
+    .then(({ monter }) => {
+      ({ montrer } = monter({
+        hote: $('#scene'),
+        toile: $<HTMLCanvasElement>('#scene canvas'),
+        points: [...document.querySelectorAll<HTMLElement>('[data-point]')],
+        carrosserie: $<HTMLInputElement>('#carrosserie'),
+        choisir,
+        panne,
+      }));
+      montrer(zone);
+      $('#scene').dataset.pret = '';
+    })
+    .catch((e) => { console.warn('3D indisponible', e); panne(true); });
 </script>

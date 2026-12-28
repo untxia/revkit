@@ -98,12 +98,35 @@
     {
       "youtube": "kF-18Vje6uw",
       "titre": "Golf 8 : remplacer le liquide de frein",
-      "type": "entretien"
+      "type": "entretien",
+      "zone": "freins"
     },
     {
       "youtube": "O6XSGP-EnGY",
       "titre": "Réinitialiser le service d’huile, Golf 8 et Polo 7",
-      "type": "entretien"
+      "type": "entretien",
+      "zone": "moteur"
+    },
+    {
+      "youtube": "teLxIUiNFhs",
+      "titre": "Remplacer le filtre habitacle, Golf 8",
+      "type": "entretien",
+      "zone": "clim"
+    },
+    {
+      "youtube": "gL3Zs68VJl4",
+      "titre": "Réinitialiser le contrôle de pression des pneus, Golf 8",
+      "type": "entretien",
+      "zone": "pneus"
+    },
+    {
+      "youtube": "tJZ18EDFyKg",
+      "titre": "Remplacer le filtre à air, Golf 8 2.0 TDI",
+      "type": "entretien",
+      "zone": "moteur",
+      "moteurs": [
+        "tdi-115"
+      ]
     }
   ],
   "sources": [

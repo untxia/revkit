@@ -84,12 +84,34 @@
         "puretech-100",
         "puretech-130"
       ],
+      "generationAConfirmer": true,
+      "zone": "moteur"
+    },
+    {
+      "youtube": "98vKJfqWSHo",
+      "titre": "Changer le filtre habitacle, nouvelle 208",
+      "type": "entretien",
+      "zone": "clim"
+    },
+    {
+      "youtube": "ypmMgGXoXtQ",
+      "titre": "Effacer le voyant de pression des pneus, 208",
+      "type": "entretien",
+      "zone": "pneus",
       "generationAConfirmer": true
     },
     {
       "youtube": "e6XljrLIolw",
       "titre": "Disques et plaquettes de frein avant, Peugeot 208",
       "type": "reparation",
+      "generationAConfirmer": true,
+      "zone": "freins"
+    },
+    {
+      "youtube": "vaJm1E4PnCk",
+      "titre": "Changer la batterie, Peugeot 208",
+      "type": "reparation",
+      "zone": "batterie",
       "generationAConfirmer": true
     }
   ],

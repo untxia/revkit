@@ -1,6 +1,6 @@
 # RevKit
 
-Fiches, essais et tutos vidéo par marque, modèle, année et motorisation. Site pensé d'abord pour le mobile et installable comme une appli.
+On décrit sa voiture dans une phrase, on touche une pièce sur la voiture en 3D, et RevKit montre les tutos et essais qui correspondent. Site pensé d'abord pour le mobile et installable comme une appli.
 
 ## Lancer le projet
 
@@ -24,9 +24,10 @@ Puis ouvrir http://localhost:4321.
 
 ## Où changer quoi
 
-- **Couleurs et typographies :** `src/styles/theme.css`. C’est la direction « Plaque » ; les deux autres (`charte/`) ont les mêmes noms. Pour changer : remplacer le fichier, installer les polices citées en tête, puis `npm run icones`.
+- **Couleurs et typographies :** `src/styles/theme.css` (direction « Radio »). Après un changement : `npm run icones`.
 - **Véhicules et vidéos :** un fichier JSON par modèle dans `src/content/modeles/`. Le build échoue si une donnée est mal formée.
-- **Scène 3D :** `src/scripts/disque-3d.ts`, chargée seulement quand elle est visible.
+- **Voiture 3D :** `src/scripts/voiture-3d.ts`. Forme générique dessinée par le code, la même pour tous les modèles.
+- **Zones à toucher** (moteur, freins, pneus, batterie, clim) : `src/lib/zones.ts`. Chaque vidéo indique la sienne avec `zone` dans le fichier de son modèle.
 
 ## Données
 

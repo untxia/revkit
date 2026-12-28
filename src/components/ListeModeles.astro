@@ -6,13 +6,13 @@ const modeles = (await getCollection('modeles')).sort((a, b) => a.data.marque.lo
 <ul class="grid gap-3 md:grid-cols-2">
   {modeles.map(({ id, data: m }) => (
     <li>
-      <a href={`/modeles/${id}`} class="group flex h-full items-center gap-4 rounded-ui border-2 border-primary bg-surface p-5 hover:bg-band hover:text-on-band">
+      <a href={`/modeles/${id}`} class="group flex h-full items-center gap-4 rounded-ui bg-surface p-6 hover:bg-primary hover:text-on-primary">
         <span class="flex-1">
-          <span class="block text-sm font-semibold">{m.marque}</span>
-          <span class="block text-2xl font-bold leading-tight">{nomModele(m)}</span>
-          <span class="mt-1 block text-muted group-hover:text-on-band">{m.debut} à {m.fin}, {m.moteurs.length} motorisations, {m.videos.length} vidéos</span>
+          <span class="block font-semibold">{m.marque}</span>
+          <span class="block font-title text-4xl font-bold tracking-tight">{nomModele(m)}</span>
+          <span class="mt-1 block text-muted group-hover:text-on-primary">De {m.debut} à {m.fin}, {m.videos.length} vidéos</span>
         </span>
-        <svg viewBox="0 0 24 24" class="size-8 shrink-0 text-primary group-hover:text-on-band" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+        <svg viewBox="0 0 24 24" class="size-8 shrink-0" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
       </a>
     </li>
   ))}

@@ -3,11 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 const css = readFileSync('src/styles/theme.css', 'utf8');
 const c = (n) => css.match(new RegExp(`--rk-${n}:\\s*(#[0-9a-fA-F]{6})`))[1];
-const trous = Array.from({ length: 12 }, (_, i) => {
-  const a = (i / 12) * Math.PI * 2;
-  return `<circle cx="${(256 + 122 * Math.cos(a)).toFixed(1)}" cy="${(256 + 122 * Math.sin(a)).toFixed(1)}" r="10" fill="${c('band')}"/>`;
-}).join('');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${c('band')}"/><circle cx="256" cy="256" r="160" fill="#fff"/>${trous}<circle cx="256" cy="256" r="82" fill="${c('band')}"/><path d="M256 256m125-125a177 177 0 0 1 51 142l-92-8a85 85 0 0 0-24-68z" fill="${c('accent')}"/></svg>`;
+const roue = (x) => `<circle cx="${x}" cy="308" r="37" fill="${c('ink')}" stroke="${c('surface')}" stroke-width="16"/>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${c('ink')}"/><path d="M98 306v-58c0-14 8-22 22-25l22-54c6-14 16-21 32-21h92c14 0 24 4 34 14l56 58 40 8c14 3 20 12 20 26v52z" fill="none" stroke="${c('surface')}" stroke-width="16" stroke-linejoin="round"/>${roue(172)}${roue(342)}<circle cx="352" cy="244" r="20" fill="${c('accent')}"/></svg>`;
 writeFileSync('public/icone.svg', svg);
 for (const t of [192, 512]) await sharp(Buffer.from(svg)).resize(t).png().toFile(`public/icone-${t}.png`);
 console.log('Icônes créées dans public/');

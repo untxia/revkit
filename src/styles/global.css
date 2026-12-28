@@ -1,14 +1,30 @@
-/* Charte : Tailwind, polices, couleurs. Voir /charte pour les autres directions, qui ont les mêmes noms. */
+/* Couleurs, polices et Tailwind viennent de theme.css (direction « Radio »). */
 @import "./theme.css";
 
 @layer base {
   h1, h2, h3 { text-wrap: balance; }
-  .sur-bandeau { --rk-focus: var(--rk-on-band); }
+  body { transition: background-color 0.5s; }
+  body[data-zone="moteur"] { background: var(--color-zone-moteur); }
+  body[data-zone="freins"] { background: var(--color-zone-freins); }
+  body[data-zone="pneus"] { background: var(--color-zone-pneus); }
+  body[data-zone="batterie"] { background: var(--color-zone-batterie); }
+  body[data-zone="clim"] { background: var(--color-zone-clim); }
 }
 
 @utility cadre {
   width: 100%;
-  max-width: 72rem;
+  max-width: 87.5rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
+  @media (min-width: 64rem) { padding-inline: 2rem; }
+}
+
+@utility curseur {
+  appearance: none;
+  height: 2.75rem;
+  background: none;
+  &::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--rk-ink); }
+  &::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rk-ink); }
+  &::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: var(--rk-surface); border: 3px solid var(--rk-ink); }
+  &::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--rk-surface); border: 3px solid var(--rk-ink); }
 }

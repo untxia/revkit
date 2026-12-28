@@ -1,6 +1,6 @@
 # RevKit
 
-Site Astro 7 + Tailwind 4, React seulement pour la recherche, Three.js pour une seule scène à l'accueil. Interface et noms de code en français.
+Site Astro 7 + Tailwind 4, React seulement pour la phrase de recherche, Three.js pour la voiture des fiches. Interface et noms de code en français.
 
 - Commandes : `npm run dev`, `npm run build`, `npm run check`, `npm test`, `npm run test:e2e` (après un build).
 - Couleurs et polices uniquement dans `src/styles/theme.css`, jamais en dur ailleurs.

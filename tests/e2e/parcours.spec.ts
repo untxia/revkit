@@ -1,37 +1,70 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('de la recherche à la fiche filtrée', async ({ page }) => {
+const zone = (page: Page, nom: string) => page.locator('#zones').getByRole('button', { name: nom, exact: true });
+const video = (page: Page, nom: RegExp) => page.locator('#videos').getByRole('button', { name: nom });
+const sceneChargee = (page: Page) => expect(page.locator('#scene')).toHaveAttribute('data-pret', '', { timeout: 15000 });
+
+test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('combobox', { name: /^Marque/ }).selectOption('Renault');
-  await page.getByRole('combobox', { name: /^Année/ }).selectOption('2020');
-  await page.getByRole('combobox', { name: /^Motorisation/ }).selectOption('tce-100');
-  await page.getByRole('button', { name: 'Voir la fiche' }).click();
+  await page.getByLabel('Marque').selectOption('Renault');
+  await page.getByLabel('Année').selectOption('2020');
+  await page.getByLabel('Motorisation').selectOption('tce-100');
+  await page.getByRole('button', { name: 'Voir à l’intérieur' }).click();
   await expect(page).toHaveURL(/renault-clio-5\?annee=2020&moteur=tce-100/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clio V, phase 1');
-  await expect(page.getByRole('radio', { name: /TCe 100 Essence/ })).toBeChecked();
-  await expect(page.getByRole('heading', { name: /Vidange huile moteur/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Filtre à gasoil/ })).toBeHidden();
-  await page.getByRole('radio', { name: /Blue dCi 85/ }).check();
-  await expect(page.getByRole('heading', { name: /Filtre à gasoil/ })).toBeVisible();
-  await expect(page).toHaveURL(/moteur=dci-85/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clio V');
+  await expect(page.locator('#sous-titre')).toContainText('2020, 1.0 TCe 100');
+  await expect(video(page, /Essai Renault Clio 5/)).toBeVisible();
+
+  await zone(page, 'Moteur').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moteur');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 138, 76)');
+  await expect(video(page, /Vidange huile moteur/)).toBeVisible();
+  await expect(video(page, /Filtre à gasoil/)).toBeHidden();
+  await expect(video(page, /Essai Renault Clio 5/)).toBeHidden();
+  await page.locator('#moteur').selectOption('dci-85');
+  await expect(video(page, /Filtre à gasoil/)).toBeVisible();
+  await expect(page).toHaveURL(/moteur=dci-85&zone=moteur/);
 });
 
-test('YouTube n’est contacté qu’après un clic', async ({ page }) => {
+test('toucher la voiture ouvre une zone, toucher à côté revient à la vue entière', async ({ page }) => {
+  await page.goto('/modeles/renault-clio-5');
+  await sceneChargee(page);
+  await page.waitForTimeout(1500); // fin du mouvement de caméra
+  await page.locator('[data-point][data-zone=freins]').click();
+  await expect(zone(page, 'Freins')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#scene canvas').click({ position: { x: 8, y: 200 } });
+  await expect(zone(page, 'Tout voir')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('un lien direct ouvre la bonne zone, une zone sans vidéo le dit', async ({ page }) => {
+  await page.goto('/modeles/volkswagen-golf-8?annee=1990&moteur=inconnu&zone=batterie');
+  await expect(zone(page, 'Batterie')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#moteur option')).toHaveCount(11);
+  await expect(page.locator('#moteur')).toHaveValue('');
+  await expect(page.getByText('Pas encore de vidéo pour ce choix.')).toBeVisible();
+});
+
+test('YouTube n’est contacté qu’après un clic, une seule vidéo à la fois', async ({ page }) => {
   const appels: string[] = [];
   await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ body: 'ok', contentType: 'text/html' }); });
   await page.goto('/modeles/peugeot-208-2');
+  await sceneChargee(page);
   await page.waitForLoadState('networkidle');
   expect(appels).toEqual([]);
-  await page.getByRole('button', { name: /mieux qu’une Clio 5/ }).click();
+  await video(page, /mieux qu’une Clio 5/).click();
   await expect(page.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/c2ONWcO01eA/);
-  await expect.poll(() => appels.length).toBeGreaterThan(0);
+  await video(page, /Premier test de la e-208/).click();
+  await expect(page.locator('iframe')).toHaveCount(1);
+  await zone(page, 'Freins').click();
+  await expect(page.locator('iframe')).toHaveCount(0);
 });
 
-test('un lien avec une année ou un moteur invalide affiche tout', async ({ page }) => {
-  await page.goto('/modeles/volkswagen-golf-8?annee=1990&moteur=inconnu');
-  await expect(page.getByRole('radio', { name: 'Tous les moteurs' })).toBeChecked();
-  await expect(page.getByRole('radio')).toHaveCount(11);
-  await expect(page.locator('[data-vide]:visible')).toHaveCount(1);
+test('sans 3D, les vidéos restent utilisables', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.goto('/modeles/dacia-sandero-3');
+  await expect(page.locator('#panne')).toBeVisible({ timeout: 15000 });
+  await zone(page, 'Clim').click();
+  await expect(video(page, /filtre habitacle/)).toBeVisible();
 });
 
 test('pas de débordement horizontal ni d’erreur', async ({ page }) => {
@@ -39,24 +72,20 @@ test('pas de débordement horizontal ni d’erreur', async ({ page }) => {
   page.on('pageerror', (e) => erreurs.push(e.message));
   for (const u of ['/', '/modeles', '/modeles/renault-clio-5']) {
     await page.goto(u);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // Largeur de l'écran, pas innerWidth : un mobile dézoome quand la page déborde.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
   expect(erreurs).toEqual([]);
 });
 
-test('la scène 3D remplace le dessin', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#disque').scrollIntoViewIfNeeded();
-  await expect(page.locator('#disque canvas')).toBeVisible({ timeout: 15000 });
-});
-
-test('les fiches s’ouvrent hors ligne', async ({ page, context }) => {
+test('les fiches et la 3D s’ouvrent hors ligne', async ({ page, context }) => {
   await page.goto('/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 15000 }).toBe(true);
   await context.setOffline(true);
-  await page.goto('/modeles/dacia-sandero-3?annee=2021&moteur=tce-90');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sandero III');
+  await page.goto('/modeles/dacia-sandero-3?annee=2021&moteur=tce-90&zone=freins');
+  await expect(page.locator('#sous-titre')).toHaveText('Dacia Sandero III');
+  await sceneChargee(page);
   await page.goto('/inconnu');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vous êtes hors ligne');
 });
