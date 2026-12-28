@@ -12,5 +12,5 @@ export default defineConfig({
     { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
   ],
   // Teste la version construite : lancer npm run build avant.
-  webServer: { command: 'npm run preview', url: 'http://localhost:4321', reuseExistingServer: true },
+  webServer: { command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true },
 });
