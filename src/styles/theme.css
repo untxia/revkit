@@ -1,0 +1,77 @@
+/* RevKit, direction Plaque. Tailwind CSS v4 (@theme).
+   Polices : npm i @fontsource/barlow @fontsource/barlow-condensed
+   Classes : bg-bg, bg-surface, text-ink, text-muted, border-line (décor), border-control (champs),
+   bg-primary text-on-primary, bg-accent text-on-accent, bg-band text-on-band, bg-danger text-on-danger,
+   font-sans, font-title, rounded-ui.
+   Trois directions, mêmes noms : changer de charte = changer ce fichier. */
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--rk-bg);
+  --color-surface: var(--rk-surface);
+  --color-ink: var(--rk-ink);
+  --color-muted: var(--rk-muted);
+  --color-line: var(--rk-line);
+  --color-control: var(--rk-control);
+  --color-primary: var(--rk-primary);
+  --color-on-primary: var(--rk-on-primary);
+  --color-accent: var(--rk-accent);
+  --color-on-accent: var(--rk-on-accent);
+  --color-band: var(--rk-band);
+  --color-on-band: var(--rk-on-band);
+  --color-danger: var(--rk-danger);
+  --color-on-danger: var(--rk-on-danger);
+  --font-sans: "Barlow", Arial, sans-serif;
+  --font-title: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --radius-ui: 8px;
+}
+
+:root {
+  color-scheme: light;
+  --rk-bg: #FFFFFF;
+  --rk-surface: #FFFFFF;
+  --rk-ink: #0A1F4D;
+  --rk-muted: #4A5670;
+  --rk-line: #C9D0DC;
+  --rk-control: #76819A;
+  --rk-primary: #0B3FA8;
+  --rk-on-primary: #FFFFFF;
+  --rk-accent: #FFC700;
+  --rk-on-accent: #0A1F4D;
+  --rk-band: #0B3FA8;
+  --rk-on-band: #FFFFFF;
+  --rk-danger: #B8122B;
+  --rk-on-danger: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-bg: #0A1633;
+  --rk-surface: #142450;
+  --rk-ink: #F3F6FC;
+  --rk-muted: #B7C3DA;
+  --rk-line: #2B3D6B;
+  --rk-control: #7486AB;
+  --rk-primary: #8FB3FF;
+  --rk-on-primary: #0A1633;
+  --rk-accent: #FFC700;
+  --rk-on-accent: #0A1F4D;
+  --rk-band: #0B3FA8;
+  --rk-on-band: #FFFFFF;
+  --rk-danger: #FF9AA5;
+  --rk-on-danger: #0A1633;
+}
+
+@layer base {
+  body { background: var(--rk-bg); color: var(--rk-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-title); line-height: 1.05; }
+  :focus-visible { outline: 3px solid var(--rk-focus, var(--rk-ink)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}

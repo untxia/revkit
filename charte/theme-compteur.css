@@ -1,0 +1,56 @@
+/* RevKit, direction Compteur. Tailwind CSS v4 (@theme).
+   Polices : npm i @fontsource-variable/saira @fontsource/saira-semi-condensed
+   Classes : bg-bg, bg-surface, text-ink, text-muted, border-line (décor), border-control (champs),
+   bg-primary text-on-primary, bg-accent text-on-accent, bg-band text-on-band, bg-danger text-on-danger,
+   font-sans, font-title, rounded-ui.
+   Trois directions, mêmes noms : changer de charte = changer ce fichier. */
+@import "@fontsource-variable/saira";
+@import "@fontsource/saira-semi-condensed/600.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--rk-bg);
+  --color-surface: var(--rk-surface);
+  --color-ink: var(--rk-ink);
+  --color-muted: var(--rk-muted);
+  --color-line: var(--rk-line);
+  --color-control: var(--rk-control);
+  --color-primary: var(--rk-primary);
+  --color-on-primary: var(--rk-on-primary);
+  --color-accent: var(--rk-accent);
+  --color-on-accent: var(--rk-on-accent);
+  --color-band: var(--rk-band);
+  --color-on-band: var(--rk-on-band);
+  --color-danger: var(--rk-danger);
+  --color-on-danger: var(--rk-on-danger);
+  --font-sans: "Saira Variable", Arial, sans-serif;
+  --font-title: "Saira Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --radius-ui: 29px;
+}
+
+:root {
+  color-scheme: dark;
+  --rk-bg: #0C231C;
+  --rk-surface: #17382E;
+  --rk-ink: #F4F1E4;
+  --rk-muted: #B9CBC0;
+  --rk-line: #3B5C4E;
+  --rk-control: #6A8C7C;
+  --rk-primary: #FF6B3D;
+  --rk-on-primary: #0C231C;
+  --rk-accent: #FF6B3D;
+  --rk-on-accent: #0C231C;
+  --rk-band: #081A14;
+  --rk-on-band: #F4F1E4;
+  --rk-danger: #FFB3A8;
+  --rk-on-danger: #0C231C;
+}
+
+@layer base {
+  body { background: var(--rk-bg); color: var(--rk-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-title); line-height: 1.05; }
+  :focus-visible { outline: 3px solid var(--rk-focus, var(--rk-ink)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}

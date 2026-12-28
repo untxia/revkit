@@ -1,0 +1,29 @@
+---
+/* Seule scène 3D du site. Le dessin SVG reste affiché tant que la 3D n'est pas prête, ou si elle est impossible. */
+const trous = Array.from({ length: 36 }, (_, i) => {
+  const a = (i / 36) * Math.PI * 2;
+  const r = [62, 73, 84][i % 3];
+  return { x: (100 + r * Math.cos(a)).toFixed(1), y: (100 + r * Math.sin(a)).toFixed(1) };
+});
+---
+<div id="disque" class="relative mx-auto aspect-square w-full max-w-105 touch-pan-y" role="img" aria-label="Disque de frein ventilé et son étrier, en trois dimensions">
+  <svg viewBox="0 0 200 200" class="size-full p-6 transition-opacity duration-500" aria-hidden="true">
+    <circle cx="100" cy="100" r="94" class="fill-[#aeb7c4]" />
+    {trous.map((t) => <circle cx={t.x} cy={t.y} r="2.6" class="fill-band" />)}
+    <circle cx="100" cy="100" r="48" class="fill-[#20242c]" />
+    <circle cx="100" cy="100" r="17" class="fill-band" />
+  </svg>
+</div>
+<script>
+  const hote = document.getElementById('disque')!;
+  const lancer = () =>
+    import('../scripts/disque-3d').then((m) => m.monter(hote)).catch(() => { /* le dessin SVG reste en place */ });
+  const connexion = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (!connexion?.saveData) {
+    new IntersectionObserver((vues, obs) => {
+      if (!vues.some((v) => v.isIntersecting)) return;
+      obs.disconnect();
+      'requestIdleCallback' in window ? requestIdleCallback(lancer, { timeout: 2500 }) : setTimeout(lancer, 600);
+    }).observe(hote);
+  }
+</script>

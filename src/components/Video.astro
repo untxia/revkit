@@ -1,0 +1,37 @@
+---
+/* Rien n'est chargé depuis YouTube avant le clic : page légère et pas de traceur sans action de la personne. */
+interface Props {
+  video: { youtube: string; titre: string; moteurs: string[]; generationAConfirmer: boolean };
+  noms: string[];
+}
+const { video: v, noms } = Astro.props;
+---
+<article data-video data-moteurs={v.moteurs.join(' ')} class="flex flex-col overflow-hidden rounded-ui border border-line bg-surface [&[hidden]]:hidden">
+  <div class="relative aspect-video bg-band">
+    <button type="button" data-lire={v.youtube} data-titre={v.titre} aria-label={`Lire la vidéo : ${v.titre}`} class="group grid size-full cursor-pointer place-items-center -outline-offset-4! focus-visible:outline-accent!">
+      <span class="grid size-16 place-items-center rounded-full bg-accent text-on-accent transition-transform group-hover:scale-110 motion-reduce:transition-none">
+        <svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>
+      </span>
+    </button>
+  </div>
+  <div class="flex flex-1 flex-col p-4">
+    <h3 class="font-bold leading-snug">{v.titre}</h3>
+    <p class="mt-1 text-sm text-muted">{noms.length ? `Pour ${noms.join(', ')}` : 'Moteur non précisé'}</p>
+    {v.generationAConfirmer && <p class="mt-1 text-sm font-semibold">Génération du véhicule à vérifier</p>}
+    <a href={`https://www.youtube.com/watch?v=${v.youtube}`} rel="noopener" class="mt-auto inline-block self-start pt-3 text-sm font-semibold text-primary underline underline-offset-2">Ouvrir sur YouTube<span class="sr-only"> : {v.titre}</span></a>
+  </div>
+</article>
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-lire]');
+    if (!b) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.lire}?autoplay=1&hl=fr`;
+    f.title = b.dataset.titre!;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.className = 'absolute inset-0 size-full';
+    b.after(f);
+    f.focus();
+  });
+</script>

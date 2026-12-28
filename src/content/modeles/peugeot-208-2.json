@@ -1,0 +1,102 @@
+{
+  "marque": "Peugeot",
+  "modele": "208",
+  "generation": "II, phase 1",
+  "debut": 2019,
+  "fin": 2023,
+  "portes": 5,
+  "dimensions": {
+    "longueurMm": 4055,
+    "largeurMm": 1745,
+    "hauteurMm": 1430,
+    "coffreL": 265
+  },
+  "moteurs": [
+    {
+      "id": "puretech-75",
+      "nom": "1.2 PureTech 75",
+      "energie": "Essence",
+      "puissanceCh": 75,
+      "debut": 2019,
+      "fin": 2022
+    },
+    {
+      "id": "puretech-100",
+      "nom": "1.2 PureTech 100",
+      "energie": "Essence",
+      "puissanceCh": 100,
+      "debut": 2019,
+      "fin": 2023
+    },
+    {
+      "id": "puretech-130",
+      "nom": "1.2 PureTech 130",
+      "energie": "Essence",
+      "puissanceCh": 130,
+      "debut": 2019,
+      "fin": 2023
+    },
+    {
+      "id": "bluehdi-100",
+      "nom": "1.5 BlueHDi 100",
+      "energie": "Diesel",
+      "puissanceCh": 100,
+      "debut": 2019,
+      "fin": 2023
+    },
+    {
+      "id": "e-208-136",
+      "nom": "e-208 50 kWh",
+      "energie": "Électrique",
+      "puissanceCh": 136,
+      "debut": 2019,
+      "fin": 2023
+    }
+  ],
+  "videos": [
+    {
+      "youtube": "c2ONWcO01eA",
+      "titre": "Essai Peugeot 208 2020 : mieux qu’une Clio 5 ?",
+      "type": "essai"
+    },
+    {
+      "youtube": "WXQnqnY9LLQ",
+      "titre": "Essai 208 GT Line PureTech 100",
+      "type": "essai",
+      "moteurs": [
+        "puretech-100"
+      ]
+    },
+    {
+      "youtube": "gJNFlnDJohM",
+      "titre": "Premier test de la e-208 électrique",
+      "type": "essai",
+      "moteurs": [
+        "e-208-136"
+      ]
+    },
+    {
+      "youtube": "gSGk5ApviiY",
+      "titre": "1.2 PureTech : vidange huile moteur et filtres",
+      "type": "entretien",
+      "moteurs": [
+        "puretech-75",
+        "puretech-100",
+        "puretech-130"
+      ],
+      "generationAConfirmer": true
+    },
+    {
+      "youtube": "e6XljrLIolw",
+      "titre": "Disques et plaquettes de frein avant, Peugeot 208",
+      "type": "reparation",
+      "generationAConfirmer": true
+    }
+  ],
+  "sources": [
+    {
+      "nom": "auto-data.net, 208 II phase 1",
+      "url": "https://www.auto-data.net/fr/peugeot-208-ii-phase-i-2019-generation-7026"
+    }
+  ]
+}

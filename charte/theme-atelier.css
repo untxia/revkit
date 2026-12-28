@@ -1,0 +1,55 @@
+/* RevKit, direction Atelier. Tailwind CSS v4 (@theme).
+   Polices : npm i @fontsource-variable/archivo
+   Classes : bg-bg, bg-surface, text-ink, text-muted, border-line (décor), border-control (champs),
+   bg-primary text-on-primary, bg-accent text-on-accent, bg-band text-on-band, bg-danger text-on-danger,
+   font-sans, font-title, rounded-ui.
+   Trois directions, mêmes noms : changer de charte = changer ce fichier. */
+@import "@fontsource-variable/archivo/wdth.css"; /* titres : font-stretch: 125%, graisse 750 */
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--rk-bg);
+  --color-surface: var(--rk-surface);
+  --color-ink: var(--rk-ink);
+  --color-muted: var(--rk-muted);
+  --color-line: var(--rk-line);
+  --color-control: var(--rk-control);
+  --color-primary: var(--rk-primary);
+  --color-on-primary: var(--rk-on-primary);
+  --color-accent: var(--rk-accent);
+  --color-on-accent: var(--rk-on-accent);
+  --color-band: var(--rk-band);
+  --color-on-band: var(--rk-on-band);
+  --color-danger: var(--rk-danger);
+  --color-on-danger: var(--rk-on-danger);
+  --font-sans: "Archivo Variable", Arial, sans-serif;
+  --font-title: "Archivo Variable", Arial, sans-serif;
+  --radius-ui: 0px;
+}
+
+:root {
+  color-scheme: light;
+  --rk-bg: #DFE1E0;
+  --rk-surface: #FFFFFF;
+  --rk-ink: #161616;
+  --rk-muted: #4C5052;
+  --rk-line: #74787A;
+  --rk-control: #74787A;
+  --rk-primary: #C4161C;
+  --rk-on-primary: #FFFFFF;
+  --rk-accent: #C4161C;
+  --rk-on-accent: #FFFFFF;
+  --rk-band: #C4161C;
+  --rk-on-band: #FFFFFF;
+  --rk-danger: #C4161C;
+  --rk-on-danger: #FFFFFF;
+}
+
+@layer base {
+  body { background: var(--rk-bg); color: var(--rk-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-title); line-height: 1.05; }
+  :focus-visible { outline: 3px solid var(--rk-focus, var(--rk-ink)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}

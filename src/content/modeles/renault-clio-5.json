@@ -1,0 +1,151 @@
+{
+  "marque": "Renault",
+  "modele": "Clio",
+  "generation": "V, phase 1",
+  "debut": 2019,
+  "fin": 2023,
+  "portes": 5,
+  "dimensions": {
+    "longueurMm": 4050,
+    "largeurMm": 1798,
+    "hauteurMm": 1440,
+    "coffreL": 391
+  },
+  "moteurs": [
+    {
+      "id": "sce-65",
+      "nom": "1.0 SCe 65",
+      "energie": "Essence",
+      "puissanceCh": 65,
+      "debut": 2019,
+      "fin": 2023
+    },
+    {
+      "id": "sce-75",
+      "nom": "1.0 SCe 75",
+      "energie": "Essence",
+      "puissanceCh": 75,
+      "debut": 2019,
+      "fin": 2020
+    },
+    {
+      "id": "tce-90",
+      "nom": "1.0 TCe 90",
+      "energie": "Essence",
+      "puissanceCh": 90
+    },
+    {
+      "id": "tce-100",
+      "nom": "1.0 TCe 100",
+      "energie": "Essence",
+      "puissanceCh": 100,
+      "debut": 2019,
+      "fin": 2020
+    },
+    {
+      "id": "tce-130",
+      "nom": "1.3 TCe 130 EDC",
+      "energie": "Essence",
+      "puissanceCh": 130,
+      "debut": 2019,
+      "fin": 2020
+    },
+    {
+      "id": "gpl-100",
+      "nom": "1.0 TCe 100 GPL",
+      "energie": "GPL",
+      "puissanceCh": 100,
+      "debut": 2020,
+      "fin": 2023
+    },
+    {
+      "id": "e-tech-140",
+      "nom": "1.6 E-Tech 140",
+      "energie": "Hybride",
+      "puissanceCh": 140,
+      "debut": 2020,
+      "fin": 2022
+    },
+    {
+      "id": "dci-85",
+      "nom": "1.5 Blue dCi 85",
+      "energie": "Diesel",
+      "puissanceCh": 85,
+      "debut": 2019,
+      "fin": 2020
+    },
+    {
+      "id": "dci-115",
+      "nom": "1.5 Blue dCi 115",
+      "energie": "Diesel",
+      "puissanceCh": 115,
+      "debut": 2019,
+      "fin": 2020
+    }
+  ],
+  "videos": [
+    {
+      "youtube": "HvVD7QsWwIg",
+      "titre": "Essai Renault Clio 5 : la rivale directe de la Peugeot 208 ?",
+      "type": "essai"
+    },
+    {
+      "youtube": "04EIwrQUbsk",
+      "titre": "Essai Clio 5 SCe 75 : ça vaut quoi en 2022 ?",
+      "type": "essai",
+      "moteurs": [
+        "sce-75"
+      ]
+    },
+    {
+      "youtube": "g3xrWufkcfI",
+      "titre": "Essai 1 000 km en Clio 5 hybride E-Tech 140",
+      "type": "essai",
+      "moteurs": [
+        "e-tech-140"
+      ]
+    },
+    {
+      "youtube": "5Hqz2_DW1qE",
+      "titre": "Vidange huile moteur, Clio 5 TCe 100",
+      "type": "entretien",
+      "moteurs": [
+        "tce-100"
+      ]
+    },
+    {
+      "youtube": "QDsmQxt7YZM",
+      "titre": "Filtre à gasoil, Clio 5 1.5 Blue dCi",
+      "type": "entretien",
+      "moteurs": [
+        "dci-85",
+        "dci-115"
+      ]
+    },
+    {
+      "youtube": "Qkbmr2JZnuw",
+      "titre": "Remise à zéro de la vidange sur Clio 5",
+      "type": "entretien"
+    },
+    {
+      "youtube": "sXxdGfN424s",
+      "titre": "Remplacer plaquettes et disques de frein, Clio 5",
+      "type": "reparation"
+    },
+    {
+      "youtube": "8PlqI76paJE",
+      "titre": "Plaquettes arrière, Clio 5 à frein à main électrique",
+      "type": "reparation"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "auto-data.net, Clio V phase 1",
+      "url": "https://www.auto-data.net/fr/renault-clio-v-phase-i-generation-6862"
+    },
+    {
+      "nom": "L’argus, Clio 2021 (TCe 90)",
+      "url": "https://www.largus.fr/fiche-technique/Renault/Clio/2021.html"
+    }
+  ]
+}

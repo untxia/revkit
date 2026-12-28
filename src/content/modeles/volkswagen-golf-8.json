@@ -1,0 +1,119 @@
+{
+  "marque": "Volkswagen",
+  "modele": "Golf",
+  "generation": "VIII, phase 1",
+  "debut": 2020,
+  "fin": 2024,
+  "portes": 5,
+  "dimensions": {
+    "longueurMm": 4280,
+    "largeurMm": 1800,
+    "hauteurMm": 1490,
+    "coffreL": 381
+  },
+  "moteurs": [
+    {
+      "id": "etsi-110",
+      "nom": "1.0 eTSI 110",
+      "energie": "Essence",
+      "puissanceCh": 110
+    },
+    {
+      "id": "etsi-130",
+      "nom": "1.5 eTSI 130",
+      "energie": "Essence",
+      "puissanceCh": 130
+    },
+    {
+      "id": "etsi-150",
+      "nom": "1.5 eTSI 150",
+      "energie": "Essence",
+      "puissanceCh": 150
+    },
+    {
+      "id": "gti-245",
+      "nom": "GTI 2.0 TSI 245",
+      "energie": "Essence",
+      "puissanceCh": 245
+    },
+    {
+      "id": "r-320",
+      "nom": "R 2.0 TSI 320",
+      "energie": "Essence",
+      "puissanceCh": 320
+    },
+    {
+      "id": "ehybrid-204",
+      "nom": "1.4 eHybrid 204",
+      "energie": "Hybride rechargeable",
+      "puissanceCh": 204
+    },
+    {
+      "id": "gte-245",
+      "nom": "GTE 245",
+      "energie": "Hybride rechargeable",
+      "puissanceCh": 245
+    },
+    {
+      "id": "tdi-115",
+      "nom": "2.0 TDI 115",
+      "energie": "Diesel",
+      "puissanceCh": 115
+    },
+    {
+      "id": "tdi-150",
+      "nom": "2.0 TDI 150",
+      "energie": "Diesel",
+      "puissanceCh": 150
+    },
+    {
+      "id": "gtd-200",
+      "nom": "GTD 2.0 TDI 200",
+      "energie": "Diesel",
+      "puissanceCh": 200
+    }
+  ],
+  "videos": [
+    {
+      "youtube": "8DzL8KoUp_U",
+      "titre": "Essai Volkswagen Golf 8",
+      "type": "essai"
+    },
+    {
+      "youtube": "cz9OkGEmsns",
+      "titre": "Golf 8 2020 : essai du TSI 130 essence",
+      "type": "essai",
+      "moteurs": [
+        "etsi-130"
+      ]
+    },
+    {
+      "youtube": "q4X19W_-TMM",
+      "titre": "Golf 8 TSI 150 : meilleure que la Golf 7 ?",
+      "type": "essai",
+      "moteurs": [
+        "etsi-150"
+      ]
+    },
+    {
+      "youtube": "kF-18Vje6uw",
+      "titre": "Golf 8 : remplacer le liquide de frein",
+      "type": "entretien"
+    },
+    {
+      "youtube": "O6XSGP-EnGY",
+      "titre": "Réinitialiser le service d’huile, Golf 8 et Polo 7",
+      "type": "entretien"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "fiches-auto.fr, dimensions Golf VIII",
+      "url": "https://www.fiches-auto.fr/fiche-technique-volkswagen/specs-670-technique-volkswagen-golf-viii.php"
+    },
+    {
+      "nom": "fiches-auto.fr, moteurs Golf VIII",
+      "url": "https://www.fiches-auto.fr/essai-volkswagen/motorisations-670-moteurs-consommation-volkswagen-golf-viii.php"
+    }
+  ]
+}

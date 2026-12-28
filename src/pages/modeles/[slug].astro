@@ -1,0 +1,133 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Video from '../../components/Video.astro';
+import { nomModele } from '../../lib/recherche';
+
+export async function getStaticPaths() {
+  return (await getCollection('modeles')).map((entree) => ({ params: { slug: entree.id }, props: { entree } }));
+}
+interface Props { entree: CollectionEntry<'modeles'> }
+const { data: m } = Astro.props.entree;
+const nom = `${m.marque} ${nomModele(m)}`;
+const metres = (mm: number) => `${(mm / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`;
+const specs = [
+  ['Portes', m.portes],
+  ['Longueur', metres(m.dimensions.longueurMm)],
+  ['Largeur', metres(m.dimensions.largeurMm)],
+  ['Hauteur', metres(m.dimensions.hauteurMm)],
+  ['Coffre', `${m.dimensions.coffreL} L`],
+];
+const sections = [
+  { type: 'essai', titre: 'Essais' },
+  { type: 'entretien', titre: 'Entretien' },
+  { type: 'reparation', titre: 'Réparation' },
+] as const;
+---
+<Page titre={`${nom} : fiche, essais et tutos | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : ${m.moteurs.length} motorisations, dimensions, essais et tutos d’entretien en vidéo.`}>
+  <div class="sur-bandeau bg-band text-on-band">
+    <div class="cadre pb-9 pt-6">
+      <p class="text-lg font-semibold">{m.marque}</p>
+      <h1 class="text-5xl font-bold ">{nomModele(m)}</h1>
+      <p class="mt-2 text-lg text-on-band/90">De {m.debut} à {m.fin}</p>
+      <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap">
+        {specs.map(([k, v]) => <div><dt class="text-sm text-on-band/85">{k}</dt><dd class="text-xl font-bold tabular-nums">{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+
+  <div class="cadre grid gap-10 pt-8 lg:grid-cols-[20rem_1fr]">
+    <aside>
+      <fieldset id="moteurs" data-debut={m.debut} data-fin={m.fin}>
+        <legend class="mb-3 text-2xl font-bold ">Votre moteur</legend>
+        <p id="annee-choisie" class="mb-3 text-muted" hidden></p>
+        <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
+          {[{ id: '', nom: 'Tous les moteurs', energie: '', puissanceCh: 0, debut: undefined, fin: undefined }, ...m.moteurs].map((x) => (
+            <label data-debut={x.debut} data-fin={x.fin} class="flex min-h-12 cursor-pointer items-center gap-3 rounded-ui border-2 border-line bg-surface px-3 py-1.5 has-checked:border-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink [&[hidden]]:hidden">
+              <input type="radio" name="moteur" value={x.id} checked={x.id === ''} class="size-5 accent-primary outline-none" />
+              <span>
+                <span class="block font-bold leading-tight">{x.nom}</span>
+                {x.id && <span class="block text-sm text-muted">{x.energie}, {x.puissanceCh} ch{x.debut ? `, ${x.debut} à ${x.fin}` : ''}</span>}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </aside>
+
+    <div class="min-w-0">
+      <p id="bilan" class="sr-only" role="status"></p>
+      {sections.map((s) => {
+        const videos = m.videos.filter((v) => v.type === s.type);
+        return (
+          <section class="mb-10" data-section>
+            <h2 class="mb-4 text-2xl font-bold ">{s.titre}</h2>
+            <div class="grid gap-5 sm:grid-cols-2">
+              {videos.map((v) => <Video video={v} noms={v.moteurs.map((id) => m.moteurs.find((x) => x.id === id)!.nom)} />)}
+            </div>
+            <p data-vide class="text-muted [&[hidden]]:hidden" hidden={videos.length > 0}>Pas encore de vidéo pour ce choix.</p>
+          </section>
+        );
+      })}
+      <section class="border-t border-line pt-5 text-sm text-muted">
+        <h2 class="font-bold text-ink">D’où viennent ces informations</h2>
+        <p class="mt-1 max-w-prose">Un moteur affiché sans années n’a pas de dates confirmées. Les vidéos ont été choisies d’après leur titre et leur contenu n’a pas encore été relu.</p>
+        <ul class="mt-2">{m.sources.map((s) => <li><a class="inline-block py-1 underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Page>
+<script>
+  import { moteurDisponible } from '../../lib/recherche';
+  const groupe = document.querySelector<HTMLFieldSetElement>('#moteurs')!;
+  const radios = [...groupe.querySelectorAll<HTMLInputElement>('input')];
+  const q = new URLSearchParams(location.search);
+  const annee = Number(q.get('annee'));
+  const anneeValide = Number.isInteger(annee) && annee >= Number(groupe.dataset.debut) && annee <= Number(groupe.dataset.fin);
+  const nombre = (s?: string) => (s ? Number(s) : undefined);
+
+  if (anneeValide) {
+    for (const r of radios) {
+      const l = r.closest('label')!;
+      l.hidden = !moteurDisponible({ id: '', nom: '', energie: '', puissanceCh: 0, debut: nombre(l.dataset.debut), fin: nombre(l.dataset.fin) }, annee);
+    }
+    const p = document.getElementById('annee-choisie')!;
+    const tout = document.createElement('a');
+    tout.href = location.pathname;
+    tout.textContent = 'Voir toutes les années';
+    tout.className = 'inline-block py-1 font-semibold text-primary underline underline-offset-2';
+    p.append(`Moteurs proposés en ${annee}. `, tout);
+    p.hidden = false;
+  }
+
+  function appliquer() {
+    const id = radios.find((r) => r.checked)?.value ?? '';
+    let total = 0;
+    for (const section of document.querySelectorAll('[data-section]')) {
+      let n = 0;
+      for (const carte of section.querySelectorAll<HTMLElement>('[data-video]')) {
+        const pour = carte.dataset.moteurs!.split(' ').filter(Boolean);
+        carte.hidden = !!id && pour.length > 0 && !pour.includes(id);
+        // Une vidéo masquée ne doit pas continuer à jouer.
+        if (carte.hidden) carte.querySelector('iframe')?.remove();
+        else n++;
+      }
+      section.querySelector<HTMLElement>('[data-vide]')!.hidden = n > 0;
+      total += n;
+    }
+    return total;
+  }
+
+  const voulu = radios.find((r) => r.value && r.value === q.get('moteur') && !r.closest('label')!.hidden);
+  if (voulu) voulu.checked = true;
+  appliquer();
+
+  groupe.addEventListener('change', () => {
+    const n = appliquer();
+    document.getElementById('bilan')!.textContent = `${n} vidéo${n > 1 ? 's' : ''} pour ce moteur`;
+    const url = new URL(location.href);
+    const id = radios.find((r) => r.checked)!.value;
+    id ? url.searchParams.set('moteur', id) : url.searchParams.delete('moteur');
+    history.replaceState(null, '', url);
+  });
+</script>

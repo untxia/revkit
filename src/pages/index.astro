@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Disque from '../components/Disque.astro';
+import ListeModeles from '../components/ListeModeles.astro';
+import Recherche from '../components/Recherche';
+
+const vehicules = (await getCollection('modeles')).map(({ id, data: m }) => ({
+  slug: id, marque: m.marque, modele: m.modele, generation: m.generation, debut: m.debut, fin: m.fin, moteurs: m.moteurs,
+}));
+---
+<Page titre="RevKit : fiches, essais et tutos vidéo pour votre voiture" description="Choisissez votre marque, votre modèle, l’année et le moteur : RevKit réunit la fiche technique, les essais et les tutos d’entretien.">
+  <section class="sur-bandeau overflow-hidden bg-band text-on-band">
+    <div class="cadre grid items-center gap-x-10 gap-y-2 pb-10 pt-6 lg:grid-cols-[1.15fr_1fr] lg:py-14">
+      <div>
+        <h1 class="text-4xl font-bold leading-[1.05]  sm:text-5xl lg:text-6xl">Les bons tutos pour votre voiture</h1>
+        <p class="mt-4 max-w-prose text-lg text-on-band/90">Indiquez votre modèle et son moteur. Vous obtenez sa fiche, ses essais et les vidéos d’entretien qui lui correspondent.</p>
+        <div class="mt-7 rounded-ui border-3 border-on-band p-4 sm:p-6">
+          <Recherche client:load vehicules={vehicules} />
+          <noscript><p class="mt-4">La recherche a besoin de JavaScript. Tous les modèles sont listés plus bas.</p></noscript>
+        </div>
+      </div>
+      <Disque />
+    </div>
+  </section>
+  <section class="cadre mt-12">
+    <h2 class="mb-5 text-3xl font-bold ">Modèles disponibles</h2>
+    <ListeModeles />
+  </section>
+</Page>

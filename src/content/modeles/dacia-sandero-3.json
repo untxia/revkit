@@ -1,0 +1,90 @@
+{
+  "marque": "Dacia",
+  "modele": "Sandero",
+  "generation": "III",
+  "debut": 2020,
+  "fin": 2025,
+  "portes": 5,
+  "dimensions": {
+    "longueurMm": 4100,
+    "largeurMm": 1850,
+    "hauteurMm": 1500,
+    "coffreL": 328
+  },
+  "moteurs": [
+    {
+      "id": "sce-65",
+      "nom": "1.0 SCe 65",
+      "energie": "Essence",
+      "puissanceCh": 65
+    },
+    {
+      "id": "tce-90",
+      "nom": "1.0 TCe 90",
+      "energie": "Essence",
+      "puissanceCh": 90
+    },
+    {
+      "id": "eco-g-100",
+      "nom": "1.0 ECO-G 100",
+      "energie": "GPL",
+      "puissanceCh": 100,
+      "debut": 2020,
+      "fin": 2025
+    },
+    {
+      "id": "tce-110",
+      "nom": "1.0 TCe 110 (Stepway)",
+      "energie": "Essence",
+      "puissanceCh": 110
+    }
+  ],
+  "videos": [
+    {
+      "youtube": "UXi3d9Bb6pQ",
+      "titre": "Dacia Sandero 3 : plus malin, y’a pas !",
+      "type": "essai"
+    },
+    {
+      "youtube": "z5NiPg8VCj8",
+      "titre": "Essai Sandero 3 2021, version GPL 100 ch",
+      "type": "essai",
+      "moteurs": [
+        "eco-g-100"
+      ]
+    },
+    {
+      "youtube": "UbA07MMHHiI",
+      "titre": "Sandero Stepway 3 : mieux que l’ancienne génération ?",
+      "type": "essai"
+    },
+    {
+      "youtube": "lmuv1o3fCEc",
+      "titre": "Vidange et filtre à huile, Sandero 3 TCe 90",
+      "type": "entretien",
+      "moteurs": [
+        "tce-90"
+      ]
+    },
+    {
+      "youtube": "ogBB0qtVQVA",
+      "titre": "Remplacer le filtre habitacle, Sandero 3",
+      "type": "entretien"
+    },
+    {
+      "youtube": "XNdd-wMxyf0",
+      "titre": "Disques et plaquettes avant, Sandero 3 et Clio 5",
+      "type": "reparation"
+    }
+  ],
+  "sources": [
+    {
+      "nom": "fiches-auto.fr, dimensions Sandero 3",
+      "url": "https://www.fiches-auto.fr/fiche-technique-dacia/specs-671-technique-dacia-sandero-3.php"
+    },
+    {
+      "nom": "fiches-auto.fr, moteurs Sandero 3",
+      "url": "https://www.fiches-auto.fr/essai-dacia/motorisations-671-moteurs-consommation-dacia-sandero-3.php"
+    }
+  ]
+}
