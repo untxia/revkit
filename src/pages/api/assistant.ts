@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { chercherVideos } from '../../lib/assistant/internet';
 import { creerLimite } from '../../lib/assistant/limite';
 import { SAVOIR_VIDE, repondre } from '../../lib/assistant/repondre';
-import { lireCatalogue, lireJson, lireModeles, memoire, refus } from '../../lib/assistant/serveur';
+import { empreinte, lireCatalogue, lireJson, lireModeles, memoire, refus } from '../../lib/assistant/serveur';
 import { IDS_THEMES, theme } from '../../lib/assistant/themes';
 
 export const prerender = false;
@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const id = await sansPanne(async () => {
-    if (d.precise && d.theme) await m.preciser(d.precise, d.theme);
+    if (d.precise && d.theme) await m.preciser(d.precise, d.theme, empreinte(clientAddress));
     const n = await m.enregistrer({
       question: d.question, type: r.reponse.type, slug: r.reponse.contexte.slug, theme: r.reponse.contexte.theme,
       liens: r.reponse.liens.map((l) => l.url).filter((u) => u.startsWith('https://www.youtube.com/')), inconnus: r.inconnus, viaAppris: r.viaAppris,

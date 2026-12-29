@@ -25,11 +25,17 @@ function distance(a: string, b: string) {
   return d[a.length][b.length];
 }
 
+/** Mots courants à une lettre d'une voiture ou d'une pièce : « capteur » n'est pas « Captur ». */
+const EXACTS = new Set(['voyant', 'volant', 'capteur', 'culasse', 'classe']);
+
+/** Une cylindrée (« 1.6 ») ou une taille de pneu (« 205/55 R16 ») n'est ni un modèle ni une génération. */
+export const sansMesures = (texte: string) => texte.replace(/\b\d{3}[\s/]+\d{2}[\s/]*z?r\s*\d{2}\b/gi, ' ').replace(/\b\d[.,]\d\b/g, ' ');
+
 /** Même mot, à une faute près dès 5 lettres et deux dès 9. La première lettre doit être bonne. */
 export function proche(a: string, b: string) {
   if (a === b) return true;
   const court = Math.min(a.length, b.length);
-  if (court < 5 || a[0] !== b[0] || /\d/.test(a + b)) return false;
+  if (court < 5 || EXACTS.has(a) || EXACTS.has(b) || a[0] !== b[0] || /\d/.test(a + b)) return false;
   const max = court >= 9 ? 2 : 1;
   return Math.abs(a.length - b.length) <= max && distance(a, b) <= max;
 }

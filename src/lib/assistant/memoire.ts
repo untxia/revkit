@@ -1,4 +1,4 @@
-import { lireIdentifiant } from './identifiants';
+import { estPhrase, lireIdentifiant } from './identifiants';
 import type { Savoir, VideoApprise } from './repondre';
 import { IDS_THEMES, type IdTheme } from './themes';
 
@@ -40,17 +40,22 @@ const SCHEMA = [
     titre text NOT NULL,
     le timestamptz NOT NULL DEFAULT now()
   )`,
+  // Une personne ne compte qu'une fois par mot et par vidéo. `qui` est une empreinte, jamais une adresse.
+  'CREATE TABLE IF NOT EXISTS voix (qui text, sur text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (qui, sur))',
   'CREATE TABLE IF NOT EXISTS recherches (slug text, theme text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (slug, theme))',
 ];
 
 /** Retire plaques, VIN, courriels et téléphones avant tout enregistrement. */
 export function anonymiser(texte: string) {
+  const s = '[\\s._/\\-‐-―]*';
+  const plaque = (x: string) => (lireIdentifiant(x)?.type === 'plaque' && !estPhrase(x) ? '[plaque]' : x);
   return texte
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[courriel]')
-    .replace(/(?:\+33|0033|\b0)[\s.-]?[1-9](?:[\s.-]?\d{2}){4}\b/g, '[téléphone]')
-    .replace(/\b[A-HJ-NPR-Z0-9](?:[\s-]?[A-HJ-NPR-Z0-9]){16}\b/gi, (s) => (/\d/.test(s) && lireIdentifiant(s)?.type === 'vin' ? '[numéro de série]' : s))
-    .replace(/\b[A-Z]{2}[\s.-]?\d{3}[\s.-]?[A-Z]{2}\b/gi, (s) => (lireIdentifiant(s) ? '[plaque]' : s))
-    .replace(/\b\d{1,4}[\s.-]?[A-Z]{2,3}[\s.-]?(?:\d{2}|2[AB]|97\d)\b/gi, (s) => (lireIdentifiant(s) ? '[plaque]' : s));
+    .replace(/[\p{L}\p{N}._%+-]+\s?(?:@|\(at\)|\[at\])\s?[\p{L}\p{N}-]+(?:\s?\.\s?[\p{L}\p{N}-]+)+/giu, '[courriel]')
+    .replace(new RegExp(`\\b[A-HJ-NPR-Z0-9](?:${s}[A-HJ-NPR-Z0-9]){16}\\b`, 'gi'), (x) => (/\d/.test(x) && lireIdentifiant(x)?.type === 'vin' && (/^\S+$/.test(x) || (x.match(/\d/g)!.length >= 5 && !/[a-z]{4}/i.test(x))) ? '[numéro de série]' : x))
+    .replace(/(?:\+|\b00)\d{1,3}(?:[\s._/()-]*\d){6,12}\b/g, '[téléphone]')
+    .replace(/(?<![\d.])0[\s._/-]*[1-9](?:[\s._/-]*\d){8}\b/g, '[téléphone]')
+    .replace(new RegExp(`\\b[A-Z]{2}${s}\\d{3}${s}[A-Z]{2}\\b`, 'gi'), plaque)
+    .replace(new RegExp(`\\b\\d{1,4}${s}[A-Z]{2,3}${s}(?:\\d{2}|2[AB]|97\\d)\\b`, 'gi'), plaque);
 }
 
 const connu = (t: string): t is IdTheme => (IDS_THEMES as string[]).includes(t);
@@ -62,6 +67,10 @@ export function creerMemoire(sql: Sql) {
   let prochainMenage = 0;
   const preparer = () =>
     (pret ??= (async () => { for (const s of SCHEMA) await sql(s); })().catch((e) => { pret = undefined; throw e; }));
+
+  /** Vrai la première fois que cette personne se prononce sur ce sujet. */
+  const premiereVoix = async (qui: string, sur: string) =>
+    (await sql('INSERT INTO voix (qui, sur) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING qui', [qui, sur])).length > 0;
 
   return {
     /** Tout ce qui a été appris et qui est assez sûr pour servir. */
@@ -93,25 +102,26 @@ export function creerMemoire(sql: Sql) {
     },
 
     /** La personne a choisi un sujet après une question mal comprise : ses mots désignent ce sujet. Une fois par question. */
-    async preciser(id: string, theme: IdTheme) {
+    async preciser(id: string, theme: IdTheme, qui: string) {
       await preparer();
       const [d] = await sql<{ inconnus: string[] }>(
         `UPDATE demandes SET precisee = true, theme = $2 WHERE id = $1 AND NOT precisee AND type IN ('choix', 'inconnu') AND le > now() - interval '1 hour' RETURNING inconnus`,
         [id, theme],
       );
       for (const mot of d?.inconnus ?? [])
-        await sql('INSERT INTO mots_appris (mot, theme) VALUES ($1, $2) ON CONFLICT (mot, theme) DO UPDATE SET fois = mots_appris.fois + 1, le = now()', [mot, theme]);
+        if (await premiereVoix(qui, `mot:${mot}`)) await sql('INSERT INTO mots_appris (mot, theme) VALUES ($1, $2) ON CONFLICT (mot, theme) DO UPDATE SET fois = mots_appris.fois + 1, le = now()', [mot, theme]);
     },
 
     /** Avis Oui/Non, un seul par question. Un Non fait aussi douter des mots appris qui ont mené là. */
-    async noter(id: string, utile: boolean) {
+    async noter(id: string, utile: boolean, qui: string) {
       await preparer();
       const [d] = await sql<{ liens: string[]; via_appris: string[]; theme: string | null }>(
         'UPDATE demandes SET utile = $2 WHERE id = $1 AND utile IS NULL RETURNING liens, via_appris, theme', [id, utile]);
       if (!d) return;
       const n = utile ? 1 : -1;
-      for (const url of d.liens) await sql('INSERT INTO notes (url, note) VALUES ($1, $2) ON CONFLICT (url) DO UPDATE SET note = notes.note + $2', [url, n]);
-      if (d.via_appris.length) await sql('UPDATE mots_appris SET fois = fois + $3 WHERE mot = ANY($1::text[]) AND theme = $2', [d.via_appris, d.theme, n]);
+      for (const url of d.liens) if (await premiereVoix(qui, `video:${url}`)) await sql('INSERT INTO notes (url, note) VALUES ($1, $2) ON CONFLICT (url) DO UPDATE SET note = notes.note + $2', [url, n]);
+      for (const mot of d.via_appris)
+        if (await premiereVoix(qui, `avis:${mot}`)) await sql('UPDATE mots_appris SET fois = fois + $3 WHERE mot = $1 AND theme = $2', [mot, d.theme, n]);
     },
 
     /** Vrai une seule fois par semaine pour un même besoin : évite de répéter une recherche sans résultat. */
@@ -153,6 +163,7 @@ export function creerMemoire(sql: Sql) {
       prochainMenage = maintenant + 24 * 60 * 60 * 1000;
       await preparer();
       await sql(`DELETE FROM demandes WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
+      await sql(`DELETE FROM voix WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
       await sql(`DELETE FROM videos_apprises WHERE le < now() - interval '${JOURS_VIDEO} days'`);
       await sql(`DELETE FROM mots_appris WHERE fois < 1 OR (fois < ${CONFIRMATIONS} AND le < now() - interval '${JOURS_DEMANDES} days')`);
     },

@@ -102,6 +102,9 @@ describe('identifiants', () => {
   test.each(['', 'clio 5', 'AI-123-CD', 'VF1DZ0N064111880'])('refuse « %s »', (s) => expect(lireIdentifiant(s)).toBeNull());
   test('anonymise sans abîmer le reste', () => {
     expect(anonymiser('ab123cd, 1234 AB 64, VF1DZ0N0641118804, a.b@c.fr, 06 12 34 56 78')).toBe('[plaque], [plaque], [numéro de série], [courriel], [téléphone]');
+    for (const x of ['AB - 123 - CD', 'AB_123_CD', 'AB/123/CD', 'AB–123–CD', 'VF1.RFA00066123456', '06/12/34/56/78', '+33 (0)6 12 34 56 78', '06  12  34  56  78', '06 123 456 78', '+32 470 12 34 56', 'jean(at)exemple.fr', 'éloïse@exemple.fr'])
+      expect(anonymiser(`voici ${x} merci`), x).toMatch(/^voici \[[^\]]+\] merci$/);
+    for (const x of ['ma 208 ne démarre pas', 'la 206 de ma mère, vidange']) expect(anonymiser(x)).toBe(x);
     const normal = 'Clio 5 1.0 TCe 100 de 2020, 208 1.2 PureTech, référence 7701208265';
     expect(anonymiser(normal)).toBe(normal);
   });
@@ -124,22 +127,28 @@ describe('apprentissage', () => {
     for (let i = 0; i < 3; i++) {
       const r = await demander('patins clio 5');
       expect(r.type).toBe('inconnu');
-      await memoire.preciser(r.id, 'freins');
-      await memoire.preciser(r.id, 'freins'); // le même clic ne compte qu'une fois
+      await memoire.preciser(r.id, 'freins', `p${i}`);
+      await memoire.preciser(r.id, 'freins', `q${i}`); // le même clic ne compte qu'une fois
     }
     expect(await demander('patins 208')).toMatchObject({ type: 'reponse', contexte: { slug: 'peugeot-208-2', theme: 'freins' } });
     // Un avis négatif fait douter : on redemande.
-    await memoire.noter((await demander('patins 208')).id, false);
+    await memoire.noter((await demander('patins 208')).id, false, 'p9');
     expect((await demander('patins 208')).type).toBe('inconnu');
   });
   test('un mot que les gens emploient pour deux sujets reste ambigu', async () => {
-    for (const t of ['freins', 'pneus', 'freins', 'pneus', 'freins'] as const) await memoire.preciser((await demander('patins clio 5')).id, t);
+    for (const [i, t] of (['freins', 'pneus', 'freins', 'pneus', 'freins'] as const).entries()) await memoire.preciser((await demander('patins clio 5')).id, t, `p${i}`);
     expect((await demander('patins clio 5')).type).toBe('inconnu');
   });
   test('une réponse déjà comprise ne peut pas être détournée', async () => {
     const r = await demander('vidange clio 5');
-    await memoire.preciser(r.id, 'pneus');
+    await memoire.preciser(r.id, 'pneus', 'p');
     expect(await sql('SELECT * FROM mots_appris')).toEqual([]);
+  });
+  test('une seule personne ne peut ni apprendre un mot ni cacher une vidéo', async () => {
+    for (let i = 0; i < 4; i++) await memoire.preciser((await demander('zorglub clio 5')).id, 'freins', 'seule');
+    expect((await demander('zorglub clio 5')).type).toBe('inconnu');
+    for (let i = 0; i < 4; i++) await memoire.noter((await demander('vidange clio 5')).id, false, 'seule');
+    expect(Math.min(...(await sql<{ note: number }>('SELECT note FROM notes')).map((n) => n.note))).toBe(-1);
   });
   test('les avis classent les vidéos puis écartent les mauvaises', async () => {
     const mauvaise = (await demander('vidange clio 5')).liens[0].url;
@@ -183,6 +192,8 @@ describe('catalogue complet', () => {
     const j = JSON.parse(readFileSync(`src/catalogue/${f}`, 'utf8'));
     return j.modeles.map((m: { nom: string; slug: string; debut: number; fin?: number }) => ({ marque: j.marque, nom: m.nom, lien: `/voitures/${m.slug}`, debut: m.debut, fin: m.fin }));
   });
+  // Comme sur le site : les voitures avec vidéos sont aussi dans le catalogue.
+  catalogue.push(...modeles.map((m) => ({ marque: m.marque, nom: `${m.modele} ${m.generation.split(',')[0]}`, lien: `/modeles/${m.slug}`, debut: m.debut, fin: m.fin })));
   const demander = (question: string) => repondre({ question, contexte: {} }, modeles, SAVOIR_VIDE, catalogue);
 
   test.each([
@@ -194,6 +205,21 @@ describe('catalogue complet', () => {
     ['vidange toyota rav4', 'Toyota RAV4'],
     ['courroie espace 4', 'Renault Espace IV'],
     ['pneus 206', 'Peugeot 206'],
+    ['ma 207 ne démarre pas', 'Peugeot 207'],
+    ['clio 1.5 dci 90 de 2012', 'Renault Clio IV'],
+    ['renault clio 2010 freins', 'Renault Clio III'],
+    ['Peugeot 208 de 2014 vidange', 'Peugeot 208 I'],
+    ['vidange golf plus', 'Volkswagen Golf Plus'],
+    ['C3 vidange', 'Citroën C3'],
+    ['ds3 batterie', 'Citroën DS3'],
+    ['zoe batterie', 'Renault Zoe'],
+    ['opel corsa freins', 'Opel Corsa'],
+    ['opel corsa d freins', 'Opel Corsa D'],
+    ['opel astra 2012 freins', 'Opel Astra J'],
+    ['volkswagen passat vidange', 'Volkswagen Passat'],
+    ['range rover evoque batterie', 'Land Rover Range Rover Evoque'],
+    ['vidange mercedes classe a', 'Mercedes-Benz Classe A'],
+    ['vidange bmw serie 3 2008', 'BMW Série 3 (E90)'],
   ])('%s', (question, titre) => {
     const { reponse, inconnus } = demander(question);
     expect(reponse.liens.map((l) => l.titre).some((t) => t.startsWith(titre)), JSON.stringify(reponse)).toBe(true);
@@ -206,10 +232,19 @@ describe('catalogue complet', () => {
   });
 
   test('ne prend pas un mot courant, une année ou une puissance pour une voiture', () => {
-    for (const q of ['bonjour', 'pression des pneus', 'je cherche un espace de rangement', 'voiture de 2008', 'moteur 110 ch', 'où est le numéro de série de ma mégane', 'classe énergie', 'premier entretien'])
+    for (const q of ['bonjour', 'pression des pneus', 'je cherche un espace de rangement', 'voiture de 2008', 'moteur 110 ch', 'où est le numéro de série de ma mégane', 'premier entretien', 'capteur de recul', 'bruit dans les virages', 'vidange rapide', 'joint de culasse à 200 euros', 'changer les pneus en 205 55 r16', 'ampoule h7'])
       expect(demander(q).reponse.liens.filter((l) => l.url.startsWith('/voitures/')), q).toEqual([]);
   });
 
+  test('une cylindrée n’est pas une génération', () => {
+    expect(demander('vidange golf 1.6 tdi 105').reponse.contexte.slug).toBe('volkswagen-golf-8');
+    expect(demander('megane 1.5 dci vidange').reponse.type).toBe('choix');
+  });
+  test('le sujet reste quand la voiture arrive ensuite', () => {
+    const { reponse } = repondre({ question: 'mégane 3', contexte: { theme: 'freins' } }, modeles, SAVOIR_VIDE, catalogue);
+    expect(reponse).toMatchObject({ type: 'vide', contexte: { theme: 'freins' } });
+    expect(reponse.texte.join(' ')).toMatch(/frein.*professionnel/);
+  });
   test('les questions déjà comprises gardent la même réponse', () => {
     for (const [q, type] of QUESTIONS) if (type === 'reponse') expect(demander(q).reponse.type, q).toBe('reponse');
   });

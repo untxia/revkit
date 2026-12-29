@@ -14,7 +14,7 @@ export default defineConfig({
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',
-  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
+  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone', bodySizeLimit: 16 * 1024 }),
   env: {
     schema: {
       DOSSIER_DONNEES: envField.string({ context: 'server', access: 'secret', default: './donnees/assistant' }),
@@ -49,7 +49,7 @@ export default defineConfig({
         globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
         // Le catalogue complet est trop gros pour être téléchargé d'avance : gardé au fil des visites.
         // La page 404 répond avec un statut 404, ce qui ferait échouer l'installation hors ligne.
-        globIgnores: ['voitures/**', 'marques/**', '404.html'],
+        globIgnores: ['voitures/**', 'marques/**', 'suivi/**', '404.html'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
         ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
         navigateFallback: null,

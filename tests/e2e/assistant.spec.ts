@@ -18,8 +18,9 @@ test('question, suite de conversation, avis', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('un mot inconnu est appris, puis visible dans le suivi', async ({ page }, info) => {
+test('un mot inconnu est proposé, retenu pour vérification, puis visible dans le suivi', async ({ page }, info) => {
   const mot = `patin${info.project.name}`;
+  // La même personne trois fois ne suffit pas à l'apprendre à tout le monde.
   for (let i = 0; i < 3; i++) {
     await page.goto('/assistant');
     await expect(page.locator('[data-pret=true]')).toBeVisible();
@@ -28,16 +29,18 @@ test('un mot inconnu est appris, puis visible dans le suivi', async ({ page }, i
     await page.getByRole('button', { name: 'Plaquettes et disques de frein' }).click();
     await expect(page.getByRole('log')).toContainText('professionnel');
   }
-  await page.goto('/assistant');
-  await expect(page.locator('[data-pret=true]')).toBeVisible();
-  await page.getByLabel('Votre question').fill(`${mot} 208`);
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('log')).toContainText('Plaquettes et disques de frein, Peugeot 208');
-
   await page.goto('/suivi');
   await page.getByLabel(/mot de passe/i).fill('mot-de-passe-de-test');
   await page.keyboard.press('Enter');
-  await expect(page.getByText(mot, { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: `« ${mot} » veut dire` })).toContainText('1 sur 3 confirmations');
+});
+
+test('une voiture sans vidéo mène à sa fiche', async ({ page }) => {
+  await page.goto('/assistant');
+  await page.getByRole('button', { name: 'Pneus Peugeot 308 II' }).click();
+  await page.getByRole('log').getByRole('link', { name: 'Peugeot 308 II' }).click();
+  await expect(page).toHaveURL('/voitures/peugeot-308-ii');
+  await expect(page.getByRole('link', { name: 'Assistant' })).toBeVisible();
 });
 
 test('une panne rend la question à la personne', async ({ page }) => {
@@ -54,4 +57,5 @@ test('le serveur refuse les demandes mal formées et le suivi sans mot de passe'
   expect((await request.post('/api/assistant', { data: { messages: [] } })).status()).toBe(400);
   expect((await request.post('/api/assistant', { headers: { 'Content-Type': 'text/plain' }, data: '{}' })).status()).not.toBe(200);
   expect((await request.post('/api/suivi', { data: { cle: 'faux' } })).status()).not.toBe(200);
+  expect((await request.post('/api/avis', { data: { id: 'x'.repeat(50_000) } })).ok()).toBe(false);
 });

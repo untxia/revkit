@@ -17,6 +17,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!lu.success || !timingSafeEqual(empreinte(lu.data.cle), empreinte(CLE_SUIVI))) return refus(401, 'Mot de passe incorrect.');
   try {
     if (lu.data.oublier) await memoire().oublier(lu.data.oublier.mot, lu.data.oublier.theme);
+    await memoire().menage();
     return Response.json(await memoire().bilan(), { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     console.error('Suivi :', (e as Error).message);

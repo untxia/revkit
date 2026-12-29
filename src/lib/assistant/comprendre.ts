@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import { ROMAINS, estVide, mots, proche } from './texte';
+import { ROMAINS, estVide, mots, proche, sansMesures } from './texte';
 import { IDS_THEMES, theme, type IdTheme } from './themes';
 
 export type Modele = CollectionEntry<'modeles'>['data'] & { slug: string };
@@ -47,7 +47,7 @@ function trouverMoteurs(m: Modele, q: string[]) {
 
 export function comprendre(question: string, modeles: Modele[], appris: Appris = new Map()): Compris {
   // « clio5 » et « e-208 » s'écrivent de plusieurs façons.
-  const q = mots(question.replace(/\be[\s-]?208\b/gi, '208 e208').replace(/\b(clio|golf|sandero)(\d)\b/gi, '$1 $2'));
+  const q = mots(sansMesures(question).replace(/\be[\s-]?208\b/gi, '208 e208').replace(/\b(clio|golf|sandero)(\d)\b/gi, '$1 $2'));
   const pris = new Set<number>();
   const r: Compris = { candidats: [], moteurs: [], themes: [], pistes: [], viaAppris: [], inconnus: [] };
 

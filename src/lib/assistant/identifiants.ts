@@ -14,9 +14,13 @@ const CONSTRUCTEURS: Record<string, string> = {
 
 export type Identifiant = { type: 'plaque'; valeur: string } | { type: 'vin'; valeur: string; constructeur?: string };
 
+/** « ma 208 ne démarre pas » a la forme d'une plaque : un petit mot, une Peugeot, un autre mot. */
+export const estPhrase = (texte: string) =>
+  /^(ma|la|sa|ta|de|du|un|en|et|ou|le|ce)\s+(10[4-8]|20[3-8]|30[1-9]|40[1-8]|50[4-8]|60[4-7]|80[67])\s+[a-z]{2}$/i.test(texte) && texte !== texte.toUpperCase();
+
 /** Rend l'identifiant mis en forme, ou null si ce n'est ni une plaque française ni un VIN. */
 export function lireIdentifiant(texte: string): Identifiant | null {
-  const brut = texte.toUpperCase().replace(/[\s.\-–—]/g, '');
+  const brut = texte.toUpperCase().replace(/[\s._/\-‐-―]/g, '');
   // Un VIN n'a jamais de I, O ou Q, pour éviter la confusion avec 1 et 0.
   if (/^[A-HJ-NPR-Z0-9]{17}$/.test(brut)) return { type: 'vin', valeur: brut, constructeur: CONSTRUCTEURS[brut.slice(0, 3)] };
   // Format depuis 2009 : AA-123-AA, sans I, O ni U.

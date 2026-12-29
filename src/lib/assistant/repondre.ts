@@ -1,7 +1,7 @@
 import { nomModele } from '../recherche';
 import { chercherCatalogue, lienMarque, lienVoiture, type Voiture } from './catalogue';
 import { comprendre, type Appris, type Modele } from './comprendre';
-import { lireIdentifiant } from './identifiants';
+import { estPhrase, lireIdentifiant } from './identifiants';
 import { mots, proche } from './texte';
 import { IDS_THEMES, theme, type IdTheme } from './themes';
 
@@ -28,7 +28,14 @@ const complet = (m: Modele) => `${m.marque} ${nomModele(m)}`;
 const metres = (mm: number) => `${(mm / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} m`;
 
 /** Thèmes d'une vidéo du catalogue, lus dans son titre. */
+const lus = new Map<string, IdTheme[]>();
 function themesVideo(v: Modele['videos'][number]): IdTheme[] {
+  // Relire tous les titres à chaque question bloquait le serveur près d'une seconde.
+  const cle = `${v.type}|${v.zone ?? ''}|${v.titre}`;
+  if (!lus.has(cle)) lus.set(cle, lireThemes(v));
+  return lus.get(cle)!;
+}
+function lireThemes(v: Modele['videos'][number]): IdTheme[] {
   if (v.type === 'essai') return ['essai'];
   // Un titre comme « Réinitialiser la pression » ne parle pas du voyant d'entretien : la zone tranche.
   if (v.zone === 'pneus' || v.zone === 'batterie') return [v.zone];
@@ -96,9 +103,10 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
   }
 
   const c = comprendre(d.question, modeles, savoir.appris);
-  const ailleurs = d.slug || d.theme || (c.modele && !c.autreGeneration) ? undefined : horsVideos(d.question, c.themes, catalogue);
+  const sujets = c.themes.length ? c.themes : d.contexte.theme ? [d.contexte.theme] : [];
+  const ailleurs = d.slug || d.theme ? undefined : horsVideos(d.question, sujets, catalogue, !!c.modele && !c.autreGeneration);
   // Les mots d'un nom de voiture ne sont jamais appris comme des sujets : aucun inconnu n'est transmis.
-  if (ailleurs) return sortie({ ...ailleurs, contexte: { theme: c.themes.find((t) => theme(t).genre !== 'general') } });
+  if (ailleurs) return sortie({ ...ailleurs, contexte: { theme: sujets.find((t) => theme(t).genre !== 'general') } });
   const modele = modeles.find((m) => m.slug === d.slug) ?? c.modele ?? (c.candidats.length ? undefined : modeles.find((m) => m.slug === d.contexte.slug));
   const memeVoiture = modele?.slug === d.contexte.slug;
   const moteurs = c.moteurs.length ? c.moteurs : memeVoiture ? (d.contexte.moteurs ?? []) : [];
@@ -146,7 +154,7 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
     if (!r.liens.length) { texte.push(`${theme(t).nom} : je n’ai pas encore de vidéo pour la ${complet(modele)}. Je note la demande.`); continue; }
     trouve = true;
     texte.push(r.autreMoteur ? `${theme(t).nom} : rien pour votre moteur, mais voici pour d’autres moteurs de la ${complet(modele)}.` : `${theme(t).nom}, ${complet(modele)} :`);
-    if (theme(t).prudence) texte.push('Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.');
+    if (theme(t).prudence) texte.push(PRUDENCE);
     liens.push(...r.liens.filter((l) => !liens.some((x) => x.url === l.url)));
   }
   if (themes.includes('reference')) {
@@ -157,23 +165,29 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
   return fin({ type: trouve ? 'reponse' : 'vide', texte, liens: [...liens, lienFiche], boutons: trouve ? [] : parTheme(dispo(modele)) });
 }
 
+const PRUDENCE = 'Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.';
 const TOUTES: Lien = { titre: 'Toutes les voitures', url: '/modeles' };
 
 /** Voiture du catalogue complet, sans vidéo choisie : on donne sa fiche et on dit ce qui manque. */
-function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[]) {
+function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], dejaCompris: boolean) {
   if (themes.length && themes.every((t) => theme(t).genre === 'general' && t !== 'reference')) return;
   const { marque, voitures } = chercherCatalogue(question, catalogue);
   if (!voitures.length && !marque) return;
+  // Une des 4 voitures avec vidéos est reconnue : ne la quitter que pour une autre année ou un autre nom (« Golf Plus »).
+  if (dejaCompris && (!voitures.length || voitures.some((v) => v.lien.startsWith('/modeles/')))) return;
   if (!voitures.length) {
     return { type: 'choix' as const, texte: [`Quel modèle de ${marque} ? Choisissez-le dans la liste, ou écrivez son nom.`], liens: [lienMarque(marque!)] };
   }
   const sujet = themes.find((t) => theme(t).genre === 'video');
+  const surFiche = themes.find((t) => t === 'dimensions' || t === 'coffre' || t === 'portes');
   const avec = voitures.some((v) => v.lien.startsWith('/modeles/'));
   const texte = [voitures.length === 1 ? `Voici la fiche de la ${voitures[0].marque} ${voitures[0].nom}.` : 'Plusieurs voitures correspondent. Laquelle est la vôtre ?'];
-  if (!avec) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche propose des recherches YouTube toutes prêtes.`);
+  if (surFiche) texte.push(`${theme(surFiche).nom} : je n’ai pas encore cette information pour cette voiture.`);
+  else if (!avec) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche propose des recherches YouTube toutes prêtes.`);
+  if (sujet && theme(sujet).prudence) texte.push(PRUDENCE);
   if (themes.includes('reference')) texte.push(...GENERAL.reference!);
   return {
-    type: voitures.length > 1 ? ('choix' as const) : sujet && !avec ? ('vide' as const) : ('reponse' as const),
+    type: voitures.length > 1 ? ('choix' as const) : (sujet || surFiche) && !avec ? ('vide' as const) : ('reponse' as const),
     texte, liens: [...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
   };
 }
@@ -189,7 +203,7 @@ function chercherIdentifiant(texte: string) {
   for (const motif of [/\b[A-HJ-NPR-Z0-9]{17}\b/gi, /\b[A-Z]{2}[\s.-]?\d{3}[\s.-]?[A-Z]{2}\b/gi, /\b\d{1,4}-?[A-Z]{2,3}-?(?:\d{2}|2[AB]|97\d)\b/gi])
     for (const [m] of texte.matchAll(motif)) {
       const id = lireIdentifiant(m);
-      if (id && /\d/.test(m)) return id;
+      if (id && /\d/.test(m) && !estPhrase(m)) return id;
     }
   return null;
 }

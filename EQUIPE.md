@@ -12,9 +12,9 @@ Réunir dans une seule version le design « Radio », le catalogue complet et l'
 | Agent | Mission | Livrable | Statut |
 |---|---|---|---|
 | frontend (Aurpegi) | Réunir les branches, relier l'assistant au catalogue | Branche `buruzagi` | Fait |
-| testeur (Proba) | Parcours sur mobile et ordinateur | Tests | En cours |
-| securite (Atezain) | Assistant, données, page de suivi, dépendances | Compte rendu | En cours |
-| relecteur (Begirale) | Relecture avant livraison | Compte rendu | En cours |
+| testeur (Proba) | Parcours sur mobile et ordinateur | 92 tests unitaires, 28 parcours | Fait |
+| securite (Atezain) | Assistant, données, page de suivi, dépendances | Compte rendu, corrections faites | Fait |
+| relecteur (Begirale) | Relecture avant livraison | Compte rendu, corrections faites | Fait |
 
 ## Prochaine étape
 Accord de chris pour envoyer sur GitHub et fusionner dans `main`.
@@ -23,3 +23,6 @@ Accord de chris pour envoyer sur GitHub et fusionner dans `main`.
 - Recherche YouTube de l'assistant : jamais essayée avec une vraie clé.
 - Politique de confidentialité à publier avant la mise en ligne.
 - Hébergement : l'assistant a besoin d'un disque durable ou d'une base Postgres.
+- En-têtes de sécurité (CSP, HSTS…) à régler chez l'hébergeur.
+- Alertes npm restantes : elles demandent des versions incompatibles ; à revoir avant la mise en ligne.
+- Base Postgres et construction pour Vercel : non essayées.
