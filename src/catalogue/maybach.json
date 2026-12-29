@@ -1,0 +1,6 @@
+{
+  "marque": "Maybach",
+  "modeles": [
+    {"slug": "maybach-maybach", "nom": "Maybach", "debut": 2010, "fin": 2013, "france": true, "moteurs": [{"id": "essence-551-ch-essence", "nom": "551 ch essence", "energie": "Essence", "puissanceCh": 551}, {"id": "essence-630-ch-essence", "nom": "630 ch essence", "energie": "Essence", "puissanceCh": 630}]}
+  ]
+}

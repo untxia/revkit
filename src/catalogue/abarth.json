@@ -1,0 +1,8 @@
+{
+  "marque": "Abarth",
+  "modeles": [
+    {"slug": "abarth-500", "nom": "500", "debut": 2008, "wikipedia": "Abarth 500", "france": false, "photo": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2009_Abarth_500_1.4_Front.jpg/960px-2009_Abarth_500_1.4_Front.jpg", "largeur": 960, "hauteur": 523, "page": "https://commons.wikimedia.org/wiki/File:2009_Abarth_500_1.4_Front.jpg", "auteur": "Vauxford", "licence": "CC BY-SA 4.0", "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"}, "moteurs": []},
+    {"slug": "abarth-600e", "nom": "600e", "debut": 2024, "wikipedia": "Abarth 600e", "france": false, "moteurs": []},
+    {"slug": "abarth-grande-punto", "nom": "Grande Punto", "debut": 2007, "fin": 2014, "wikipedia": "Abarth Grande Punto", "france": false, "photo": {"src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Abarth_Grande_Punto_Essesse_1.4_T.jpg", "largeur": 960, "hauteur": 437, "page": "https://commons.wikimedia.org/wiki/File:Abarth_Grande_Punto_Essesse_1.4_T.jpg", "auteur": "https://www.flickr.com/photos/zacke82/", "licence": "CC BY-SA 2.0", "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0"}, "moteurs": []}
+  ]
+}

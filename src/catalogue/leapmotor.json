@@ -1,0 +1,11 @@
+{
+  "marque": "Leapmotor",
+  "modeles": [
+    {"slug": "leapmotor-b05", "nom": "B05", "debut": 2025, "wikipedia": "Leapmotor B05", "france": false, "moteurs": []},
+    {"slug": "leapmotor-b10", "nom": "B10", "debut": 2024, "wikipedia": "Leapmotor B10", "france": false, "moteurs": []},
+    {"slug": "leapmotor-c10", "nom": "C10", "debut": 2023, "wikipedia": "Leapmotor C10", "france": false, "moteurs": []},
+    {"slug": "leapmotor-c11", "nom": "C11", "debut": 2020, "wikipedia": "Leapmotor C11", "france": false, "moteurs": []},
+    {"slug": "leapmotor-c16", "nom": "C16", "debut": 2024, "wikipedia": "Leapmotor C16", "france": false, "moteurs": []},
+    {"slug": "leapmotor-t03", "nom": "T03", "debut": 2020, "wikipedia": "Leapmotor T03", "france": false, "moteurs": []}
+  ]
+}

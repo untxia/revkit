@@ -11,6 +11,15 @@
     "hauteurMm": 1490,
     "coffreL": 381
   },
+  "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/2021_Volkswagen_Golf_R-Line_TDi_S-A_2.0.jpg/960px-2021_Volkswagen_Golf_R-Line_TDi_S-A_2.0.jpg",
+    "largeur": 960,
+    "hauteur": 554,
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Volkswagen_Golf_R-Line_TDi_S-A_2.0.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "moteurs": [
     {
       "id": "etsi-110",

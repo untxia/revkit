@@ -3,6 +3,43 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PIECES } from './lib/zones';
 
+const energie = z.enum(['Essence', 'Diesel', 'GPL', 'Hybride', 'Hybride rechargeable', 'Électrique']);
+const idMoteur = z.string().regex(/^[a-z0-9-]+$/);
+
+/** Vraie photo du modèle, sur Wikimedia Commons. L'auteur et la licence doivent toujours être affichés. */
+const photo = z.object({
+  src: z.url({ hostname: /^upload\.wikimedia\.org$/ }),
+  largeur: z.number().int(),
+  hauteur: z.number().int(),
+  page: z.url(),
+  auteur: z.string().min(1),
+  licence: z.string().min(1),
+  lienLicence: z.url().optional(),
+});
+
+/** Toutes les autres voitures, un fichier par marque. Généré par scripts/catalogue : ne pas modifier à la main. */
+const catalogue = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/catalogue' }),
+  schema: z.object({
+    marque: z.string(),
+    modeles: z.array(
+      z.object({
+        slug: z.string().regex(/^[a-z0-9-]+$/),
+        nom: z.string(),
+        debut: z.number().int(),
+        /** Vide : encore produite selon Wikipédia. */
+        fin: z.number().int().optional(),
+        /** Titre de l'article qui donne les années. Vide : années relevées dans les fichiers officiels. */
+        wikipedia: z.string().optional(),
+        /** Vrai si le modèle figure dans un fichier officiel français (2001-2015, ADEME). */
+        france: z.boolean(),
+        photo: photo.optional(),
+        moteurs: z.array(z.object({ id: idMoteur, nom: z.string(), energie, puissanceCh: z.number().int().optional() })),
+      }),
+    ),
+  }),
+});
+
 const modeles = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/modeles' }),
   schema: z
@@ -19,12 +56,13 @@ const modeles = defineCollection({
         hauteurMm: z.number(),
         coffreL: z.number(),
       }),
+      photo: photo.optional(),
       moteurs: z
         .array(
           z.object({
-            id: z.string().regex(/^[a-z0-9-]+$/),
+            id: idMoteur,
             nom: z.string(),
-            energie: z.enum(['Essence', 'Diesel', 'GPL', 'Hybride', 'Hybride rechargeable', 'Électrique']),
+            energie,
             puissanceCh: z.number().int(),
             /** À remplir seulement quand une source donne les années de ce moteur. */
             debut: z.number().int().optional(),
@@ -55,4 +93,4 @@ const modeles = defineCollection({
     }),
 });
 
-export const collections = { modeles };
+export const collections = { modeles, catalogue };

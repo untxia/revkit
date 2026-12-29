@@ -33,9 +33,23 @@ export default defineConfig({
       includeManifestIcons: false,
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
+        // Le catalogue complet est trop gros pour être téléchargé d'avance : gardé au fil des visites.
+        globIgnores: ['voitures/**', 'marques/**'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
         ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
-        navigateFallback: '/hors-ligne',
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, sameOrigin }) => sameOrigin && request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'pages', expiration: { maxEntries: 60 }, precacheFallback: { fallbackURL: '/hors-ligne' } },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/catalogue/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'catalogue', expiration: { maxEntries: 80 } },
+          },
+        ],
       },
     }),
   ],

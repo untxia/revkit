@@ -6,10 +6,10 @@ const sceneChargee = (page: Page) => expect(page.locator('#scene')).toHaveAttrib
 
 test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Marque').selectOption('Renault');
+  await expect(page.getByLabel('Marque')).toHaveValue('Renault');
   await page.getByLabel('Année').selectOption('2020');
   await page.getByLabel('Motorisation').selectOption('tce-100');
-  await page.getByRole('button', { name: 'Voir à l’intérieur' }).click();
+  await page.getByRole('button', { name: 'Voir ma voiture' }).click();
   await expect(page).toHaveURL(/renault-clio-5\?annee=2020&moteur=tce-100/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clio V');
   await expect(page.locator('#sous-titre')).toContainText('2020, 1.0 TCe 100');
@@ -24,6 +24,32 @@ test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ pag
   await page.locator('#moteur').selectOption('dci-85');
   await expect(video(page, /Filtre à gasoil/)).toBeVisible();
   await expect(page).toHaveURL(/moteur=dci-85&zone=moteur/);
+});
+
+test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo est dite', async ({ page }) => {
+  await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
+  await page.goto('/');
+  await page.getByLabel('Marque').selectOption('Peugeot');
+  await page.getByLabel('Modèle').selectOption({ label: '308 II' });
+  await page.getByLabel('Année').selectOption('2015');
+  await page.getByLabel('Motorisation').selectOption({ index: 1 });
+  const moteur = await page.getByLabel('Motorisation').locator('option:checked').textContent();
+  await page.getByRole('button', { name: 'Voir ma voiture' }).click();
+  await expect(page).toHaveURL(/\/voitures\/peugeot-308-ii\?annee=2015&moteur=/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('308 II');
+  await expect(page.locator('#sous-titre')).toHaveText(`2015, ${moteur}`);
+  await expect(page.getByRole('img', { name: /Peugeot 308 II/ })).toBeVisible();
+  await expect(page.getByText('Wikimedia Commons')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pas encore de vidéo choisie' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Freins/ })).toHaveAttribute('href', /youtube\.com\/results\?search_query=Peugeot%20308%20II%202015/);
+});
+
+test('une marque impossible à charger le dit, sans casser la phrase', async ({ page }) => {
+  await page.route('**/catalogue/peugeot.json', (r) => r.fulfill({ status: 500 }));
+  await page.goto('/');
+  await page.getByLabel('Marque').selectOption('Peugeot');
+  await expect(page.getByText('Impossible de charger cette marque')).toBeVisible();
+  await expect(page.getByLabel('Marque')).toHaveValue('Renault');
 });
 
 test('toucher la voiture ouvre une zone, toucher à côté revient à la vue entière', async ({ page }) => {
@@ -70,7 +96,7 @@ test('sans 3D, les vidéos restent utilisables', async ({ page }) => {
 test('pas de débordement horizontal ni d’erreur', async ({ page }) => {
   const erreurs: string[] = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
-  for (const u of ['/', '/modeles', '/modeles/renault-clio-5']) {
+  for (const u of ['/', '/modeles', '/modeles/renault-clio-5', '/marques/peugeot', '/voitures/peugeot-308-ii']) {
     await page.goto(u);
     // Largeur de l'écran, pas innerWidth : un mobile dézoome quand la page déborde.
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);

@@ -11,6 +11,15 @@
     "hauteurMm": 1500,
     "coffreL": 328
   },
+  "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dacia_Sandero_III_IMG_4216.jpg/960px-Dacia_Sandero_III_IMG_4216.jpg",
+    "largeur": 960,
+    "hauteur": 553,
+    "page": "https://commons.wikimedia.org/wiki/File:Dacia_Sandero_III_IMG_4216.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "moteurs": [
     {
       "id": "sce-65",

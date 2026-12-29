@@ -11,6 +11,15 @@
     "hauteurMm": 1430,
     "coffreL": 265
   },
+  "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg/960px-2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg",
+    "largeur": 960,
+    "hauteur": 512,
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "moteurs": [
     {
       "id": "puretech-75",

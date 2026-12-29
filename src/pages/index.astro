@@ -1,15 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Recherche from '../components/Recherche';
+import { avecVideos, parMarque } from '../lib/vehicules';
 
-const vehicules = (await getCollection('modeles')).map(({ id, data: m }) => ({
-  slug: id, marque: m.marque, modele: m.modele, generation: m.generation, debut: m.debut, fin: m.fin, moteurs: m.moteurs,
-}));
+const marques = (await parMarque()).map(({ nom, slug }) => ({ nom, slug }));
+const depart = (await avecVideos()).find((v) => v.lien === '/modeles/renault-clio-5')!;
 ---
-<Page titre="RevKit : essais et tutos vidéo pour votre voiture" description="Décrivez votre voiture en une phrase, touchez une pièce sur la voiture en 3D : RevKit montre les tutos et essais qui correspondent.">
+<Page titre="RevKit : essais et tutos vidéo pour votre voiture" description="Décrivez votre voiture en une phrase : RevKit montre sa fiche, ses moteurs, et les tutos et essais qui correspondent.">
   <div class="mx-auto flex w-full max-w-225 flex-1 flex-col px-6 pb-4">
-    <Recherche client:load vehicules={vehicules} />
-    <noscript><p class="mt-4">La recherche a besoin de JavaScript. Tous les véhicules sont dans <a class="underline" href="/modeles">Tous les modèles</a>.</p></noscript>
+    <Recherche client:load marques={marques} depart={depart} />
+    <noscript><p class="mt-4">La recherche a besoin de JavaScript. Toutes les voitures sont dans <a class="underline" href="/modeles">Tous les modèles</a>.</p></noscript>
   </div>
 </Page>

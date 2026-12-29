@@ -11,6 +11,15 @@
     "hauteurMm": 1440,
     "coffreL": 391
   },
+  "photo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Renault_Clio_V_Genf_2019_1Y7A5590.jpg/960px-Renault_Clio_V_Genf_2019_1Y7A5590.jpg",
+    "largeur": 960,
+    "hauteur": 641,
+    "page": "https://commons.wikimedia.org/wiki/File:Renault_Clio_V_Genf_2019_1Y7A5590.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "moteurs": [
     {
       "id": "sce-65",

@@ -1,8 +1,5 @@
-import { useEffect, useState, type SubmitEvent } from 'react';
-import {
-  annees, choisir, choixInitial, lienFiche, marques, modelesDe, moteursPour, nomModele,
-  type Choix, type Vehicule,
-} from '../lib/recherche';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { annees, changerAnnee, choixPour, lienFiche, moteursPour, type Choix, type Marque, type Vehicule } from '../lib/recherche';
 
 type Option = { valeur: string; texte: string };
 
@@ -27,15 +24,40 @@ function Mot(p: { label: string; valeur: string; options: Option[]; couleur: str
   );
 }
 
-export default function Recherche({ vehicules }: { vehicules: Vehicule[] }) {
-  const [choix, setChoix] = useState<Choix>(() => choixInitial(vehicules));
-  const [pret, setPret] = useState(false);
-  useEffect(() => setPret(true), []);
+async function charger(slug: string): Promise<Vehicule[]> {
+  const r = await fetch(`/catalogue/${slug}.json`);
+  if (!r.ok) throw new Error(`Catalogue ${slug} : ${r.status}`);
+  return r.json();
+}
 
-  const v = vehicules.find((x) => x.slug === choix.slug)!;
-  const mot = (champ: keyof Choix, label: string, couleur: string, options: Option[]) => (
-    <Mot label={label} couleur={couleur} options={options} valeur={choix[champ]} inactif={!pret}
-      onChange={(valeur) => setChoix((c) => choisir(vehicules, c, champ, valeur))} />
+/** La phrase part d'une voiture de départ ; les modèles d'une marque arrivent quand on en a besoin. */
+export default function Recherche({ marques, depart }: { marques: Marque[]; depart: Vehicule }) {
+  const [vehicules, setVehicules] = useState<Vehicule[]>([depart]);
+  const [choix, setChoix] = useState<Choix>(() => choixPour(depart));
+  const [etat, setEtat] = useState<'attente' | 'pret' | 'panne'>('attente');
+  const demande = useRef(0);
+
+  const v = vehicules.find((x) => x.lien === choix.lien)!;
+  const slugDe = (nom: string) => marques.find((m) => m.nom === nom)!.slug;
+
+  async function choisirMarque(nom: string, garder = false) {
+    const n = ++demande.current;
+    setEtat('attente');
+    try {
+      const liste = await charger(slugDe(nom));
+      if (n !== demande.current) return;
+      setVehicules(liste);
+      if (!garder) setChoix(choixPour(liste[0]));
+      setEtat('pret');
+    } catch {
+      if (n === demande.current) setEtat('panne');
+    }
+  }
+  useEffect(() => void choisirMarque(depart.marque, true), []);
+
+  const attente = etat === 'attente';
+  const mot = (label: string, couleur: string, valeur: string, options: Option[], onChange: (v: string) => void) => (
+    <Mot {...{ label, couleur, valeur, options, onChange }} inactif={attente} />
   );
   const envoyer = (e: SubmitEvent) => {
     e.preventDefault();
@@ -43,18 +65,23 @@ export default function Recherche({ vehicules }: { vehicules: Vehicule[] }) {
   };
 
   return (
-    <form onSubmit={envoyer} className="flex flex-1 flex-col">
+    <form onSubmit={envoyer} aria-busy={attente} className="flex flex-1 flex-col">
       <h1 className="my-auto py-8 text-[clamp(2.375rem,10.5vw,5.25rem)] leading-[1.25] font-semibold tracking-[-.035em]">
-        Je roule en {mot('marque', 'Marque', 'bg-zone-pneus', marques(vehicules).map((m) => ({ valeur: m, texte: m })))}{' '}
-        {mot('slug', 'Modèle', 'bg-zone-batterie', modelesDe(vehicules, choix.marque).map((m) => ({ valeur: m.slug, texte: nomModele(m) })))}{' '}
-        de <span className="whitespace-nowrap">{mot('annee', 'Année', 'bg-zone-freins', annees(v).map((a) => ({ valeur: String(a), texte: String(a) })))},</span> moteur{' '}
-        {mot('moteur', 'Motorisation', 'bg-zone-clim', [
+        Je roule en {mot('Marque', 'bg-zone-pneus', v.marque, marques.map((m) => ({ valeur: m.nom, texte: m.nom })), (nom) => void choisirMarque(nom))}{' '}
+        {mot('Modèle', 'bg-zone-batterie', v.lien, vehicules.map((m) => ({ valeur: m.lien, texte: m.nom })),
+          (lien) => setChoix(choixPour(vehicules.find((x) => x.lien === lien)!)))}{' '}
+        de <span className="whitespace-nowrap">{mot('Année', 'bg-zone-freins', choix.annee, annees(v).map((a) => ({ valeur: String(a), texte: String(a) })),
+          (a) => setChoix((c) => changerAnnee(v, c, a)))},</span> moteur{' '}
+        {mot('Motorisation', 'bg-zone-clim', choix.moteur, [
           { valeur: '', texte: 'au choix' },
           ...moteursPour(v, choix.annee).map((m) => ({ valeur: m.id, texte: m.nom })),
-        ])}
+        ], (moteur) => setChoix((c) => ({ ...c, moteur })))}
       </h1>
-      <button type="submit" disabled={!pret} className="min-h-17 w-full max-w-105 cursor-pointer rounded-full bg-primary px-8 text-xl font-semibold text-on-primary">
-        Voir à l’intérieur
+      <p role="status" className={etat === 'panne' ? 'mb-4 font-semibold' : 'sr-only'}>
+        {etat === 'panne' && 'Impossible de charger cette marque. Vérifiez la connexion, puis choisissez-la à nouveau.'}
+      </p>
+      <button type="submit" disabled={attente} className="min-h-17 w-full max-w-105 cursor-pointer rounded-full bg-primary px-8 text-xl font-semibold text-on-primary">
+        Voir ma voiture
       </button>
     </form>
   );

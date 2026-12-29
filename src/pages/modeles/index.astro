@@ -1,10 +1,21 @@
 ---
 import Page from '../../layouts/Page.astro';
 import ListeModeles from '../../components/ListeModeles.astro';
+import { parMarque } from '../../lib/vehicules';
+const marques = await parMarque();
+const total = marques.reduce((n, m) => n + m.vehicules.length, 0);
 ---
-<Page titre="Tous les modèles | RevKit" description="Les modèles disponibles sur RevKit, avec leurs motorisations et leurs vidéos.">
+<Page titre="Tous les modèles | RevKit" description={`${total} voitures de ${marques.length} marques sur RevKit, avec leurs années, moteurs, photos et vidéos.`}>
   <div class="cadre pt-10">
-    <h1 class="mb-6 text-4xl font-bold ">Tous les modèles</h1>
+    <h1 class="mb-1 text-4xl font-bold">Tous les modèles</h1>
+    <p class="mb-6">{total.toLocaleString('fr-FR')} voitures, {marques.length} marques</p>
+    <h2 class="mb-3 text-2xl font-bold">Avec des vidéos</h2>
     <ListeModeles />
+    <h2 class="mt-10 mb-3 text-2xl font-bold">Par marque</h2>
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      {marques.map((m) => (
+        <li><a href={`/marques/${m.slug}`} class="flex min-h-13 items-center justify-between gap-2 rounded-full bg-surface px-5 hover:bg-primary hover:text-on-primary"><span class="truncate font-semibold">{m.nom}</span><span class="text-sm">{m.vehicules.length}</span></a></li>
+      ))}
+    </ul>
   </div>
 </Page>

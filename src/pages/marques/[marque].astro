@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import { periode, type Marque, type Vehicule } from '../../lib/recherche';
+import { parMarque } from '../../lib/vehicules';
+
+export const getStaticPaths = async () => (await parMarque()).map((m) => ({ params: { marque: m.slug }, props: m }));
+interface Props extends Marque { vehicules: Vehicule[] }
+const { nom, vehicules } = Astro.props;
+---
+<Page titre={`${nom} : tous les modèles | RevKit`} description={`Les ${vehicules.length} modèles ${nom} sur RevKit, avec leurs années, moteurs et photos.`}>
+  <div class="cadre pt-10">
+    <h1 class="mb-1 text-4xl font-bold">{nom}</h1>
+    <p class="mb-6">{vehicules.length} modèle{vehicules.length > 1 && 's'}</p>
+    <ul class="grid gap-x-8 rounded-ui bg-surface px-5 py-3 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      {vehicules.map((v) => (
+        <li class="border-b border-line">
+          <a href={v.lien} class="flex min-h-13 items-baseline justify-between gap-4 py-3 hover:underline">
+            <span class="font-semibold wrap-anywhere">{v.nom}</span>
+            <span class="shrink-0 text-sm text-muted">{v.lien.startsWith('/modeles/') && 'vidéos, '}{periode(v)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>

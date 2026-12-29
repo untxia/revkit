@@ -1,49 +1,53 @@
-export type Moteur = { id: string; nom: string; energie: string; puissanceCh: number; debut?: number; fin?: number };
+export type Moteur = { id: string; nom: string; energie: string; puissanceCh?: number; debut?: number; fin?: number };
 export type Vehicule = {
-  slug: string;
   marque: string;
-  modele: string;
-  generation: string;
+  /** « Clio V », sans la marque. */
+  nom: string;
+  /** Adresse de la fiche : /modeles/… avec vidéos, /voitures/… sans vidéo pour l'instant. */
+  lien: string;
   debut: number;
-  fin: number;
+  /** Vide : encore produite. */
+  fin?: number;
   moteurs: Moteur[];
 };
-export type Choix = { marque: string; slug: string; annee: string; moteur: string };
+export type Marque = { nom: string; slug: string };
+export type Choix = { lien: string; annee: string; moteur: string };
+
+export const slug = (s: string) =>
+  s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** « Clio V » ; la phase reste réservée à la fiche technique. */
-export const nomModele = (v: Pick<Vehicule, 'modele' | 'generation'>) => `${v.modele} ${v.generation.split(',')[0]}`;
+export const nomModele = (v: { modele: string; generation: string }) => `${v.modele} ${v.generation.split(',')[0]}`;
 
-export const marques = (vs: Vehicule[]) =>
-  [...new Set(vs.map((v) => v.marque))].sort((a, b) => a.localeCompare(b, 'fr'));
+/** « 2012 à 2021 », « depuis 2024 ». */
+export const periode = (v: Pick<Vehicule, 'debut' | 'fin'>) =>
+  v.fin === undefined ? `depuis ${v.debut}` : v.fin === v.debut ? String(v.debut) : `${v.debut} à ${v.fin}`;
 
-export const modelesDe = (vs: Vehicule[], marque: string) => vs.filter((v) => v.marque === marque);
+export const trier = <T extends { nom: string }>(xs: T[]) =>
+  [...xs].sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true }));
 
 /** Années de la plus récente à la plus ancienne. */
-export const annees = (v: Vehicule) => Array.from({ length: v.fin - v.debut + 1 }, (_, i) => v.fin - i);
+export const annees = (v: Pick<Vehicule, 'debut' | 'fin'>, maintenant = new Date().getFullYear()) => {
+  const fin = v.fin ?? Math.max(maintenant, v.debut);
+  return Array.from({ length: fin - v.debut + 1 }, (_, i) => fin - i);
+};
 
 /** Un moteur sans années connues reste proposé : mieux vaut trop de choix qu'un moteur manquant. */
 export const moteurDisponible = (m: Pick<Moteur, 'debut' | 'fin'>, annee: number) =>
   (m.debut === undefined || annee >= m.debut) && (m.fin === undefined || annee <= m.fin);
 
-export const moteursPour = (v: Vehicule, annee: string) =>
-  annee ? v.moteurs.filter((m) => moteurDisponible(m, Number(annee))) : v.moteurs;
+export const moteursPour = (v: Vehicule, annee: string) => v.moteurs.filter((m) => moteurDisponible(m, Number(annee)));
 
-const choixPour = (v: Vehicule): Choix => ({ marque: v.marque, slug: v.slug, annee: String(v.fin), moteur: '' });
+export const choixPour = (v: Vehicule): Choix => ({ lien: v.lien, annee: String(annees(v)[0]), moteur: '' });
 
-export const choixInitial = (vs: Vehicule[]) => choixPour(modelesDe(vs, marques(vs)[0])[0]);
-
-/** Applique un choix. La phrase reste toujours complète : ce qui dépend du choix est ajusté. */
-export function choisir(vs: Vehicule[], avant: Choix, champ: keyof Choix, valeur: string): Choix {
-  if (champ === 'marque') return choixPour(modelesDe(vs, valeur)[0]);
-  const v = vs.find((x) => x.slug === (champ === 'slug' ? valeur : avant.slug))!;
-  if (champ === 'slug') return choixPour(v);
-  const apres = { ...avant, [champ]: valeur };
-  if (champ === 'annee' && !moteursPour(v, valeur).some((m) => m.id === apres.moteur)) apres.moteur = '';
-  return apres;
+/** Change d'année ; un moteur devenu impossible repasse « au choix ». */
+export function changerAnnee(v: Vehicule, avant: Choix, annee: string): Choix {
+  const garde = moteursPour(v, annee).some((m) => m.id === avant.moteur);
+  return { ...avant, annee, moteur: garde ? avant.moteur : '' };
 }
 
 export function lienFiche(c: Choix): string {
   const q = new URLSearchParams({ annee: c.annee });
   if (c.moteur) q.set('moteur', c.moteur);
-  return `/modeles/${c.slug}?${q}`;
+  return `${c.lien}?${q}`;
 }

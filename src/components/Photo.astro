@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { photo: NonNullable<CollectionEntry<'modeles'>['data']['photo']>; nom: string; prioritaire?: boolean }
+const { photo: p, nom, prioritaire = false } = Astro.props;
+// Wikimedia sert la même vignette en 500 px, deux fois plus légère pour un téléphone.
+const petite = p.src.includes('/960px-') ? `${p.src.replace('/960px-', '/500px-')} 500w, ${p.src} 960w` : undefined;
+---
+<figure>
+  <img src={p.src} srcset={petite} sizes="(min-width: 64rem) 50vw, 100vw" width={p.largeur} height={p.hauteur} alt={`${nom}, photo réelle`} loading={prioritaire ? 'eager' : 'lazy'} fetchpriority={prioritaire ? 'high' : 'auto'} decoding="async" class="h-auto w-full rounded-ui bg-line" />
+  <figcaption class="mt-2 text-sm wrap-anywhere text-muted">
+    Photo : <a class="underline underline-offset-2" href={p.page} rel="noopener">{p.auteur}</a>,{' '}
+    {p.lienLicence ? <a class="underline underline-offset-2" href={p.lienLicence} rel="noopener">{p.licence}</a> : p.licence}, Wikimedia Commons
+  </figcaption>
+</figure>

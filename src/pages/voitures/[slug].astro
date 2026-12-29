@@ -1,0 +1,72 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Photo from '../../components/Photo.astro';
+import { periode, slug } from '../../lib/recherche';
+import { PIECES, ZONES } from '../../lib/zones';
+
+type Marque = CollectionEntry<'catalogue'>['data'];
+export async function getStaticPaths() {
+  return (await getCollection('catalogue')).flatMap(({ data: { marque, modeles } }) =>
+    modeles.map((m) => ({ params: { slug: m.slug }, props: { marque, m } })));
+}
+interface Props { marque: string; m: Marque['modeles'][number] }
+const { marque, m } = Astro.props;
+const nom = `${marque} ${m.nom}`;
+const recherche = (sujet: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${nom} ${sujet}`)}`;
+const sujets = [['Essai', 'essai'], ...PIECES.map((z) => [ZONES[z].nom, `tuto ${ZONES[z].nom.toLowerCase()}`])];
+---
+<Page voiture={nom} titre={`${nom} : moteurs et fiche | RevKit`} description={`${nom} (${periode(m)}) : ${m.photo ? 'photo, ' : ''}années et motorisations.`}>
+  <div id="fiche" data-nom={nom} data-debut={m.debut} data-fin={m.fin} class="mx-auto grid w-full max-w-350 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_26.25rem] lg:px-6">
+    <section class="px-5 pt-2 lg:px-2" aria-label="La voiture">
+      <p class="font-semibold">{marque}</p>
+      <h1 class="text-[clamp(2.75rem,13vw,5.25rem)] leading-[.95]! font-bold tracking-[-.04em] wrap-anywhere">{m.nom}</h1>
+      <p id="sous-titre" class="mt-1.5 mb-5 first-letter:uppercase">{periode(m)}</p>
+      {m.photo ? <Photo photo={m.photo} nom={nom} prioritaire /> : <p class="rounded-ui bg-surface p-6">Pas encore de photo réutilisable pour cette voiture.</p>}
+    </section>
+
+    <section class="self-start rounded-t-ui bg-surface px-5 py-6 lg:mt-4 lg:rounded-ui lg:px-7" aria-label="Vidéos et moteurs">
+      <h2 class="text-2xl font-bold tracking-tight">Pas encore de vidéo choisie</h2>
+      <p class="mt-1 text-muted">RevKit n’a pas encore sélectionné de tuto pour cette voiture. En attendant, lancez la recherche sur YouTube :</p>
+      <ul id="recherches" class="mt-3 flex flex-wrap gap-2">
+        {sujets.map(([texte, sujet]) => (
+          <li><a href={recherche(sujet)} data-sujet={sujet} target="_blank" rel="noopener" class="flex min-h-11.5 items-center rounded-full border-2 border-ink px-4.5 font-title text-[1.0625rem] font-semibold hover:bg-ink hover:text-surface">{texte}<span class="sr-only"> sur YouTube, nouvel onglet</span></a></li>
+        ))}
+      </ul>
+
+      <h2 class="mt-8 text-2xl font-bold tracking-tight">Moteurs</h2>
+      {m.moteurs.length > 0 ? (<>
+        <p class="mt-1 text-sm text-muted">Relevés dans les fichiers officiels français (2001 à 2015, et ADEME). Il peut en manquer, ou y avoir un moteur d’une génération voisine.</p>
+        <ul id="moteurs" class="mt-2">
+          {m.moteurs.map((x) => (
+            <li data-moteur={x.id} class="border-t border-line py-2.5 aria-[current=true]:border-l-8 aria-[current=true]:border-l-primary aria-[current=true]:pl-3"><span class="font-semibold">{x.nom}</span><span class="block text-sm text-muted">{x.energie}</span></li>
+          ))}
+        </ul>
+      </>) : <p class="mt-1 text-muted">Pas encore de moteur renseigné pour cette voiture.</p>}
+
+      {!m.wikipedia && <p class="mt-6 text-sm text-muted">Années relevées dans les fichiers officiels, toutes générations confondues : la voiture a pu être vendue avant ou après.</p>}
+      {!m.france && <p class="mt-6 text-sm text-muted">Ce modèle n’est pas dans les fichiers officiels français que nous avons (2001 à 2015, et ADEME) : sa vente en France n’est pas confirmée.</p>}
+      <p class="mt-4 text-sm text-muted">
+        Sources : {m.wikipedia && <><a class="underline underline-offset-2" href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(m.wikipedia.replaceAll(' ', '_'))}`} rel="noopener">Wikipédia</a> (années)</>}{m.wikipedia && m.france && ' ; '}{m.france && <><a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france" rel="noopener">data.gouv.fr</a> et <a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/ademe-car-labelling" rel="noopener">ADEME</a> ({m.wikipedia ? 'moteurs' : 'années et moteurs'}), Licence Ouverte</>}
+      </p>
+      <p class="mt-4"><a class="flex min-h-11 items-center font-semibold underline underline-offset-4" href={`/marques/${slug(marque)}`}>Tous les modèles {marque}</a></p>
+    </section>
+  </div>
+</Page>
+<script>
+  // Reprend l'année et le moteur choisis dans la phrase, et précise les recherches YouTube.
+  const { nom, debut, fin } = document.querySelector<HTMLElement>('#fiche')!.dataset;
+  const q = new URLSearchParams(location.search);
+  const annee = Number(q.get('annee'));
+  const valide = Number.isInteger(annee) && annee >= Number(debut) && annee <= (fin ? Number(fin) : new Date().getFullYear());
+  const li = [...document.querySelectorAll<HTMLElement>('#moteurs li')].find((x) => x.dataset.moteur === q.get('moteur'));
+  const moteur = li?.querySelector('span')?.textContent ?? '';
+  li?.setAttribute('aria-current', 'true');
+  if (li) li.parentElement!.prepend(li);
+  const choisis = [valide ? String(annee) : '', moteur].filter(Boolean);
+  if (choisis.length) {
+    document.querySelector('#sous-titre')!.textContent = choisis.join(', ');
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('#recherches a'))
+      a.href = `https://www.youtube.com/results?search_query=${encodeURIComponent([nom, ...choisis, a.dataset.sujet].join(' '))}`;
+  }
+</script>
