@@ -5,6 +5,8 @@ import Photo from '../../components/Photo.astro';
 import { nomModele } from '../../lib/recherche';
 import { PIECES, ZONES } from '../../lib/zones';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return (await getCollection('modeles')).map((entree) => ({ params: { slug: entree.id }, props: { entree } }));
 }

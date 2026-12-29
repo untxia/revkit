@@ -3,6 +3,8 @@ import Page from '../layouts/Page.astro';
 import Recherche from '../components/Recherche';
 import { avecVideos, parMarque } from '../lib/vehicules';
 
+export const prerender = true;
+
 const marques = (await parMarque()).map(({ nom, slug }) => ({ nom, slug }));
 const depart = (await avecVideos()).find((v) => v.lien === '/modeles/renault-clio-5')!;
 ---

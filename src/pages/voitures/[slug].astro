@@ -5,6 +5,7 @@ import Photo from '../../components/Photo.astro';
 import { periode, slug } from '../../lib/recherche';
 import { PIECES, ZONES } from '../../lib/zones';
 
+export const prerender = true;
 type Marque = CollectionEntry<'catalogue'>['data'];
 export async function getStaticPaths() {
   return (await getCollection('catalogue')).flatMap(({ data: { marque, modeles } }) =>

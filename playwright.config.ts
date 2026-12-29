@@ -1,3 +1,6 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -12,5 +15,9 @@ export default defineConfig({
     { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
   ],
   // Teste la version construite : lancer npm run build avant.
-  webServer: { command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true },
+  webServer: {
+    command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true,
+    // Mémoire neuve à chaque lancement, et rien ne sort sur internet.
+    env: { DOSSIER_DONNEES: mkdtempSync(join(tmpdir(), 'revkit-')), DATABASE_URL: '', YOUTUBE_API_KEY: '', CLE_SUIVI: 'mot-de-passe-de-test' },
+  },
 });

@@ -2,6 +2,8 @@
 import Page from '../../layouts/Page.astro';
 import ListeModeles from '../../components/ListeModeles.astro';
 import { parMarque } from '../../lib/vehicules';
+
+export const prerender = true;
 const marques = await parMarque();
 const total = marques.reduce((n, m) => n + m.vehicules.length, 0);
 ---

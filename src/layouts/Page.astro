@@ -28,11 +28,14 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <body class="flex min-h-svh flex-col">
     <a href="#contenu" class="sr-only z-10 rounded-full bg-primary p-3 font-semibold text-on-primary focus:not-sr-only focus:absolute">Aller au contenu</a>
     <header class="pt-[env(safe-area-inset-top)]">
-      <nav class="cadre flex h-16 items-center justify-between gap-3" aria-label="Principale">
+      <nav class="cadre flex h-16 items-center justify-between gap-4" aria-label="Principale">
         <a href="/" class="py-2 font-title text-2xl font-bold tracking-tight">RevKit</a>
-        {voiture
-          ? <a href="/" class="flex min-h-11 items-center truncate rounded-full bg-surface px-4 font-semibold"><span class="sr-only">Changer de voiture, actuellement </span>{voiture}</a>
-          : <a href="/modeles" class="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">Tous les modèles</a>}
+        <div class="flex min-w-0 items-center gap-4 sm:gap-6">
+          <a href="/assistant" class="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">Assistant</a>
+          {voiture
+            ? <a href="/" class="flex min-h-11 min-w-0 items-center rounded-full bg-surface px-4 font-semibold"><span class="sr-only">Changer de voiture, actuellement </span><span class="truncate">{voiture}</span></a>
+            : <a href="/modeles" class="flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">Modèles</a>}
+        </div>
       </nav>
     </header>
     <main id="contenu" class="flex flex-1 flex-col"><slot /></main>

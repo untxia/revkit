@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import { periode, type Marque, type Vehicule } from '../../lib/recherche';
 import { parMarque } from '../../lib/vehicules';
 
+export const prerender = true;
 export const getStaticPaths = async () => (await parMarque()).map((m) => ({ params: { marque: m.slug }, props: m }));
 interface Props extends Marque { vehicules: Vehicule[] }
 const { nom, vehicules } = Astro.props;

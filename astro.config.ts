@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as pwa } from '@vite-pwa/astro';
@@ -9,6 +11,18 @@ const theme = readFileSync(new URL('./src/styles/theme.css', import.meta.url), '
 
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || undefined,
+  // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
+  // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
+  output: 'server',
+  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
+  env: {
+    schema: {
+      DOSSIER_DONNEES: envField.string({ context: 'server', access: 'secret', default: './donnees/assistant' }),
+      DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLE_SUIVI: envField.string({ context: 'server', access: 'secret', optional: true, min: 12 }),
+      YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   integrations: [
     react(),
     pwa({
@@ -34,7 +48,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
         // Le catalogue complet est trop gros pour être téléchargé d'avance : gardé au fil des visites.
-        globIgnores: ['voitures/**', 'marques/**'],
+        // La page 404 répond avec un statut 404, ce qui ferait échouer l'installation hors ligne.
+        globIgnores: ['voitures/**', 'marques/**', '404.html'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
         ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
         navigateFallback: null,
@@ -53,5 +68,6 @@ export default defineConfig({
       },
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  // PGlite charge ses propres fichiers : il ne doit pas être regroupé avec le reste.
+  vite: { plugins: [tailwindcss()], ssr: { external: ['@electric-sql/pglite'] } },
 });
