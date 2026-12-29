@@ -54,6 +54,7 @@ FAM=collections.defaultdict(set)
 for a in A: FAM[a['marque']].add(a['fam'])
 def energie(e,l=''):
     h=e.endswith('oui') and re.search(r'HYB|HSD|\d{3}H\b|PRIUS|HYBRID4',l.upper());c=e.split('|')[0]
+    if 'BLUEHDI' in l.upper().replace(' ',''): return 'Diesel' # parfois codé hybride par erreur dans les fichiers officiels
     if c in('EL','ELECTRIC'): return 'Électrique'
     if 'HNR' in c: return 'Hybride'
     if 'HR' in c or c in('EE','GL'): return 'Hybride rechargeable'
