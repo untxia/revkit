@@ -17,7 +17,7 @@ Réunir dans une seule version le design « Radio », le catalogue complet et l'
 | relecteur (Begirale) | Relecture avant livraison | Compte rendu, corrections faites | Fait |
 
 ## Prochaine étape
-Accord de chris pour envoyer sur GitHub et fusionner dans `main`.
+Fusionné dans `main` le 29/12/2026. Ensuite : préparer la mise en ligne.
 
 ## Non vérifié / à décider
 - Recherche YouTube de l'assistant : jamais essayée avec une vraie clé.
