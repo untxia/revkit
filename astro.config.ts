@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
+import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
@@ -9,8 +10,31 @@ import { couleur } from './src/lib/theme';
 
 const theme = readFileSync(new URL('./src/styles/theme.css', import.meta.url), 'utf8');
 
+// Vercel donne l'adresse du site ; PUBLIC_SITE_URL l'emporte (nom de domaine).
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = process.env.PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : undefined);
+
+// Un site public doit dire comment joindre son éditeur : mieux vaut un échec qu'une mise en ligne incomplète.
+if (process.env.VERCEL_ENV === 'production' && !process.env.EDITEUR_CONTACT)
+  throw new Error('EDITEUR_CONTACT est vide : ajoutez l’adresse de contact affichée dans les mentions légales.');
+
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || undefined,
+  site,
+  // Seuls les scripts et styles du site s'exécutent. Astro calcule leurs empreintes à la construction.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://upload.wikimedia.org",
+        "font-src 'self' data:",
+        'frame-src https://www.youtube-nocookie.com',
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+    },
+  },
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',
@@ -20,11 +44,15 @@ export default defineConfig({
       DOSSIER_DONNEES: envField.string({ context: 'server', access: 'secret', default: './donnees/assistant' }),
       DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CLE_SUIVI: envField.string({ context: 'server', access: 'secret', optional: true, min: 12 }),
+      CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true, min: 16 }),
+      EDITEUR_NOM: envField.string({ context: 'server', access: 'public', optional: true }),
+      EDITEUR_CONTACT: envField.string({ context: 'server', access: 'public', optional: true }),
       YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   integrations: [
     react(),
+    ...(site ? [sitemap({ filter: (page) => !/\/(suivi|hors-ligne|404)\/?$/.test(page) })] : []),
     pwa({
       registerType: 'autoUpdate',
       injectRegister: null,

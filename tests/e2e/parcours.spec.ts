@@ -96,7 +96,8 @@ test('sans 3D, les vidéos restent utilisables', async ({ page }) => {
 test('pas de débordement horizontal ni d’erreur', async ({ page }) => {
   const erreurs: string[] = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
-  for (const u of ['/', '/modeles', '/modeles/renault-clio-5', '/marques/peugeot', '/voitures/peugeot-308-ii']) {
+  page.on('console', (m) => { if (/Content.Security.Policy/i.test(m.text())) erreurs.push(m.text()); });
+  for (const u of ['/', '/modeles', '/modeles/renault-clio-5', '/marques/peugeot', '/voitures/peugeot-308-ii', '/assistant', '/mentions-legales', '/confidentialite']) {
     await page.goto(u);
     // Largeur de l'écran, pas innerWidth : un mobile dézoome quand la page déborde.
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);

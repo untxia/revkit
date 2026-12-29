@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { getCollection } from 'astro:content';
-import { DATABASE_URL, DOSSIER_DONNEES } from 'astro:env/server';
+import { CLE_SUIVI, DATABASE_URL, DOSSIER_DONNEES } from 'astro:env/server';
 import { parMarque } from '../vehicules';
 import type { Voiture } from './catalogue';
 import { ouvrirMemoire } from './base';
@@ -16,6 +16,10 @@ export const refus = (status: number, erreur: string) => Response.json({ erreur 
 export const lireJson = async (r: Request): Promise<unknown> =>
   r.headers.get('content-type')?.startsWith('application/json') ? r.json().catch(() => null) : null;
 
-const sel = randomBytes(32);
-/** Empreinte d'un visiteur pour ne compter sa voix qu'une fois. Le sel change à chaque démarrage : on ne peut pas revenir à l'adresse. */
-export const empreinte = (adresse: string) => createHmac('sha256', sel).update(adresse).digest('hex').slice(0, 24);
+const hasard = randomBytes(32);
+/**
+ * Empreinte d'un visiteur, pour ne compter sa voix qu'une fois. Elle change chaque mois.
+ * CLE_SUIVI la garde identique d'un serveur à l'autre : sur Vercel, chaque visite peut tomber sur un nouveau serveur.
+ */
+export const empreinte = (adresse: string) =>
+  createHmac('sha256', CLE_SUIVI ?? hasard).update(`voix|${new Date().toISOString().slice(0, 7)}|${adresse}`).digest('hex').slice(0, 24);

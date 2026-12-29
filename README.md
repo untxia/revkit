@@ -52,7 +52,7 @@ Page `/assistant`. Il tourne dans RevKit, sans modèle de langage ni service d'I
 - **Ce qu'il cherche sur internet :** avec `YOUTUBE_API_KEY`, il cherche les vidéos qui lui manquent (une fois par semaine et par sujet), garde celles dont le titre nomme la bonne voiture et le bon sujet, et les oublie après 30 jours, comme l'exige YouTube. Pour une pièce, il donne un lien de recherche : aucune référence n'est enregistrée.
 - **Suivi :** `/suivi`, ouvert par `CLE_SUIVI`, montre les questions, les sujets qui manquent et les mots appris, avec un bouton pour les oublier.
 - **Où il range tout :** `DOSSIER_DONNEES`, à sauvegarder. Sur un hébergeur sans disque durable (Vercel), donner `DATABASE_URL`.
-- **Vie privée :** questions gardées 90 jours, sans plaque, VIN, courriel ni téléphone. Publier une politique de confidentialité avant la mise en ligne ; elle doit citer YouTube si la clé est utilisée.
+- **Vie privée :** questions gardées 90 jours, sans plaque, VIN, courriel ni téléphone. Expliqué sur `/confidentialite`, à mettre à jour si l'assistant enregistre autre chose.
 - **Améliorer sa compréhension :** ajouter des mots dans `src/lib/assistant/themes.ts` et la phrase mal comprise dans `tests/unit/assistant.test.ts`.
 - **Derrière un proxy :** il doit transmettre la vraie adresse des visiteurs (`security.allowedDomains` d'Astro), sinon tous comptent pour une seule personne. Le proxy ou l'hébergeur ajoute aussi les en-têtes de sécurité.
 - **Lancer la version construite :** `node --env-file=.env dist/server/entry.mjs`.
@@ -60,3 +60,20 @@ Page `/assistant`. Il tourne dans RevKit, sans modèle de langage ni service d'I
 ## Plus tard
 
 Base Neon quand le catalogue grandira, comptes et Premium (Stripe), catalogue de pièces, autres langues.
+
+## Mise en ligne (Vercel et Neon)
+
+Réglages dans `vercel.json` : serveurs à Francfort, en-têtes de sécurité, ménage quotidien. La politique de sécurité du contenu est dans `astro.config.ts`.
+
+Variables à créer chez Vercel, jamais dans le code :
+
+| Nom | Rôle |
+|---|---|
+| `EDITEUR_CONTACT` | Adresse affichée dans les mentions légales. Obligatoire : sans elle, la construction échoue. |
+| `EDITEUR_NOM` | Facultatif tant que le site est tenu par un particulier sans but commercial. |
+| `DATABASE_URL` | Base Postgres de l'assistant (Neon, région Francfort). |
+| `CLE_SUIVI` | Mot de passe de `/suivi`, 12 caractères au moins. Sert aussi à compter une voix par personne. |
+| `CRON_SECRET` | Mot de passe du ménage quotidien, 16 caractères au moins. |
+| `YOUTUBE_API_KEY` | Facultatif : recherche de vidéos. |
+
+Publicité, affiliation ou abonnement : passer à l'offre payante de Vercel et publier l'identité complète de l'éditeur.

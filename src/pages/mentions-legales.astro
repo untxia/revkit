@@ -1,0 +1,27 @@
+---
+import { EDITEUR_CONTACT, EDITEUR_NOM } from 'astro:env/server';
+import Page from '../layouts/Page.astro';
+
+export const prerender = true;
+const lien = 'underline underline-offset-2';
+---
+<Page titre="Mentions légales | RevKit" description="Éditeur, hébergeur et sources du site RevKit.">
+  <div class="cadre max-w-225 pt-6">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Mentions légales</h1>
+    <div class="mt-8 max-w-prose space-y-4 [&_h2]:pt-5 [&_h2]:text-2xl [&_h2]:font-bold">
+      <h2>Éditeur</h2>
+      {EDITEUR_NOM
+        ? <p>RevKit est édité à titre non professionnel par {EDITEUR_NOM}, également responsable de la publication.</p>
+        : <p>RevKit est édité par un particulier, à titre non professionnel. Comme le permet l’article 1-1 de la loi n° 2004-575 du 21 juin 2004, son identité n’est pas publiée ; elle est connue de l’hébergeur.</p>}
+      <p>Contact : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}</p>
+      <h2>Hébergeur</h2>
+      <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a class={lien} href="https://vercel.com" rel="noopener">vercel.com</a></p>
+      <h2>Contenus et sources</h2>
+      <p>Années et générations : Wikipédia et Wikidata. Moteurs : <a class={lien} href="https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france" rel="noopener">data.gouv.fr</a> et <a class={lien} href="https://www.data.gouv.fr/datasets/ademe-car-labelling" rel="noopener">ADEME</a>, sous Licence Ouverte. Photos : Wikimedia Commons ; l’auteur et la licence sont indiqués sous chaque photo.</p>
+      <p>Les vidéos restent la propriété de leurs auteurs et sont lues depuis YouTube. Vous êtes l’auteur d’un contenu et souhaitez son retrait ? Écrivez à l’adresse ci-dessus.</p>
+      <p>Les marques et noms de modèles appartiennent à leurs propriétaires. RevKit n’est lié à aucun constructeur.</p>
+      <h2>Limites</h2>
+      <p>Les informations peuvent contenir des erreurs ou être incomplètes. Avant toute intervention, vérifiez les pièces et les couples de serrage dans la documentation du constructeur. En cas de doute, confiez votre voiture à un professionnel.</p>
+    </div>
+  </div>
+</Page>

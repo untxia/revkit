@@ -56,6 +56,7 @@ test('une panne rend la question à la personne', async ({ page }) => {
 test('le serveur refuse les demandes mal formées et le suivi sans mot de passe', async ({ request }) => {
   expect((await request.post('/api/assistant', { data: { messages: [] } })).status()).toBe(400);
   expect((await request.post('/api/assistant', { headers: { 'Content-Type': 'text/plain' }, data: '{}' })).status()).not.toBe(200);
+  expect((await request.get('/api/menage')).status()).toBe(401);
   expect((await request.post('/api/suivi', { data: { cle: 'faux' } })).status()).not.toBe(200);
   expect((await request.post('/api/avis', { data: { id: 'x'.repeat(50_000) } })).ok()).toBe(false);
 });
