@@ -80,5 +80,26 @@ export function chercherCatalogue(question: string, catalogue: Voiture[]): Trouv
   return { marque, voitures: trouvees.map((t) => t.v).sort((a, b) => b.debut - a.debut) };
 }
 
+/** Codes de châssis entre parenthèses : « Série 3 (F30) » donne f30, « Classe A (Type 176) » donne 176. */
+const codes = (nom: string) => [...nom.matchAll(/\(([^)]*)\)/g)].flatMap((x) => mots(x[1])).filter((x) => /^([a-z]\d{1,3}|\d{3})$/.test(x));
+/** « W176 » ou « type 176 », mais pas « 176 ch ». */
+const contientCode = (q: string[], code: string) =>
+  q.some((x, i) => (/^\d/.test(code) ? x.replace(/^[a-z]/, '') === code && (x !== code || q[i - 1] === 'type') : x === code));
+
+/** Le titre d'une vidéo parle-t-il de cette voiture ? Une autre génération ou un autre châssis est refusé. */
+export function titreDeVoiture(titre: string, v: Voiture, catalogue: Voiture[]) {
+  const q = mots(titre);
+  if (contientMarque(q, v.marque) && codes(v.nom).some((c) => contientCode(q, c))) return true;
+  const { voitures } = chercherCatalogue(titre, catalogue);
+  return voitures.some((x) => x.lien === v.lien) && !voitures.some((x) => codes(x.nom).some((c) => contientCode(q, c)));
+}
+
+/** Nom à chercher : le code du châssis reste, « (depuis 2023) » ou « - Nissan Townstar » partent. */
+export const nomCherche = (v: Voiture) =>
+  `${v.marque} ${v.nom.split(' - ')[0].replace(/\(([^)]*)\)/g, (x, dedans: string) => (codes(x).length ? dedans : ''))}`.replace(/\s+/g, ' ').trim();
+
+/** « /voitures/peugeot-308-ii » donne « peugeot-308-ii ». */
+export const slugVoiture = (v: Voiture) => v.lien.split('/').at(-1)!;
+
 export const lienVoiture = (v: Voiture) => ({ titre: `${v.marque} ${v.nom}`, url: v.lien, note: periode(v) });
 export const lienMarque = (marque: string) => ({ titre: `Tous les modèles ${marque}`, url: `/marques/${slug(marque)}` });

@@ -8,6 +8,8 @@ export type Sql = <T = Record<string, unknown>>(texte: string, valeurs?: unknown
 export const JOURS_DEMANDES = 90;
 /** Règle de YouTube : 30 jours au plus sans rafraîchir. https://developers.google.com/youtube/terms/developer-policies */
 export const JOURS_VIDEO = 30;
+/** YouTube permet 100 recherches par jour, comptées de minuit à minuit en Californie. https://developers.google.com/youtube/v3/determine_quota_cost */
+export const RECHERCHES_PAR_JOUR = 90;
 /** Un mot nouveau n'est utilisé qu'après ce nombre de confirmations. */
 export const CONFIRMATIONS = 3;
 
@@ -33,12 +35,17 @@ const SCHEMA = [
     PRIMARY KEY (mot, theme)
   )`,
   'CREATE TABLE IF NOT EXISTS notes (url text PRIMARY KEY, note integer NOT NULL)',
-  `CREATE TABLE IF NOT EXISTS videos_apprises (
-    url text PRIMARY KEY,
+  // Ancienne table : une vidéo n'y servait qu'à une voiture. Son contenu se retrouve par une recherche.
+  'DROP TABLE IF EXISTS videos_apprises',
+  `CREATE TABLE IF NOT EXISTS videos_youtube (
     slug text NOT NULL,
     theme text NOT NULL,
+    url text NOT NULL,
     titre text NOT NULL,
-    le timestamptz NOT NULL DEFAULT now()
+    chaine text NOT NULL,
+    rang integer NOT NULL,
+    le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (slug, theme, url)
   )`,
   // Une personne ne compte qu'une fois par mot et par vidéo. `qui` est une empreinte, jamais une adresse.
   'CREATE TABLE IF NOT EXISTS voix (qui text, sur text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (qui, sur))',
@@ -73,8 +80,8 @@ export function creerMemoire(sql: Sql) {
     (await sql('INSERT INTO voix (qui, sur) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING qui', [qui, sur])).length > 0;
 
   return {
-    /** Tout ce qui a été appris et qui est assez sûr pour servir. */
-    async savoir(): Promise<Savoir> {
+    /** Tout ce qui a été appris et qui est assez sûr pour servir. `slugs` limite les vidéos à ces voitures. */
+    async savoir(slugs: string[] | null = null): Promise<Savoir> {
       await preparer();
       const appris = await sql<{ mot: string; theme: string; fois: number }>('SELECT mot, theme, fois FROM mots_appris ORDER BY mot, fois DESC');
       const surs = new Map<string, IdTheme>();
@@ -84,7 +91,8 @@ export function creerMemoire(sql: Sql) {
         if (appris[i - 1]?.mot !== a.mot && a.fois >= CONFIRMATIONS && a.fois >= second * 2 && connu(a.theme)) surs.set(a.mot, a.theme);
       });
       const notes = await sql<{ url: string; note: number }>('SELECT url, note FROM notes');
-      const videos = await sql<VideoApprise>(`SELECT slug, theme, titre, url FROM videos_apprises WHERE le > now() - interval '${JOURS_VIDEO} days'`);
+      const videos = await sql<VideoApprise>(`SELECT slug, theme, titre, chaine, url FROM videos_youtube
+        WHERE le > now() - interval '${JOURS_VIDEO} days' AND ($1::text[] IS NULL OR slug = ANY($1)) ORDER BY slug, theme, rang`, [slugs]);
       return { appris: surs, notes: new Map(notes.map((n) => [n.url, n.note])), videos: videos.filter((v) => connu(v.theme)) };
     },
 
@@ -124,20 +132,34 @@ export function creerMemoire(sql: Sql) {
         if (await premiereVoix(qui, `avis:${mot}`)) await sql('UPDATE mots_appris SET fois = fois + $3 WHERE mot = $1 AND theme = $2', [mot, d.theme, n]);
     },
 
-    /** Vrai une seule fois par semaine pour un même besoin : évite de répéter une recherche sans résultat. */
+    /** Vidéos trouvées pour une voiture et un sujet, dans l'ordre de YouTube, sans celles que les visiteurs ont écartées. */
+    async videosDe(slug: string, theme: IdTheme) {
+      await preparer();
+      return sql<VideoApprise>(`SELECT v.slug, v.theme, v.titre, v.chaine, v.url FROM videos_youtube v LEFT JOIN notes n ON n.url = v.url
+        WHERE v.slug = $1 AND v.theme = $2 AND v.le > now() - interval '${JOURS_VIDEO} days' AND coalesce(n.note, 0) > -3 ORDER BY v.rang`, [slug, theme]);
+    },
+
+    /** Vrai une seule fois par semaine pour un même besoin, et tant que la limite du jour n'est pas atteinte. */
     async peutChercher(slug: string, theme: IdTheme) {
       await preparer();
       const r = await sql(
-        `INSERT INTO recherches (slug, theme) VALUES ($1, $2)
+        `INSERT INTO recherches (slug, theme) SELECT $1, $2
+         WHERE (SELECT count(*) FROM recherches WHERE le >= date_trunc('day', now() AT TIME ZONE 'America/Los_Angeles') AT TIME ZONE 'America/Los_Angeles') < ${RECHERCHES_PAR_JOUR}
          ON CONFLICT (slug, theme) DO UPDATE SET le = now() WHERE recherches.le < now() - interval '7 days' RETURNING slug`, [slug, theme]);
       return r.length > 0;
     },
 
+    /** YouTube n'a pas répondu : la même recherche pourra être refaite. */
+    async annulerRecherche(slug: string, theme: IdTheme) {
+      await preparer();
+      await sql('DELETE FROM recherches WHERE slug = $1 AND theme = $2', [slug, theme]);
+    },
+
     async apprendreVideos(videos: VideoApprise[]) {
       await preparer();
-      for (const v of videos)
-        await sql(`INSERT INTO videos_apprises (url, slug, theme, titre) VALUES ($1, $2, $3, $4)
-          ON CONFLICT (url) DO UPDATE SET titre = excluded.titre, le = now()`, [v.url, v.slug, v.theme, v.titre.slice(0, 200)]);
+      for (const [rang, v] of videos.entries())
+        await sql(`INSERT INTO videos_youtube (slug, theme, url, titre, chaine, rang) VALUES ($1, $2, $3, $4, $5, $6)
+          ON CONFLICT (slug, theme, url) DO UPDATE SET titre = excluded.titre, chaine = excluded.chaine, rang = excluded.rang, le = now()`, [v.slug, v.theme, v.url, v.titre, v.chaine, rang]);
     },
 
     /** Pour la page de suivi. */
@@ -164,7 +186,8 @@ export function creerMemoire(sql: Sql) {
       await preparer();
       await sql(`DELETE FROM demandes WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
       await sql(`DELETE FROM voix WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
-      await sql(`DELETE FROM videos_apprises WHERE le < now() - interval '${JOURS_VIDEO} days'`);
+      await sql(`DELETE FROM videos_youtube WHERE le < now() - interval '${JOURS_VIDEO} days'`);
+      await sql(`DELETE FROM recherches WHERE le < now() - interval '${JOURS_VIDEO} days'`);
       await sql(`DELETE FROM mots_appris WHERE fois < 1 OR (fois < ${CONFIRMATIONS} AND le < now() - interval '${JOURS_DEMANDES} days')`);
     },
   };

@@ -9,5 +9,6 @@ Site Astro 7 + Tailwind 4, React seulement pour la phrase de recherche et l'assi
 - Ne jamais inventer une donnée de véhicule ou une vidéo : citer une source, ou laisser le champ facultatif vide.
 - Rien de YouTube ne se charge avant un clic.
 - Une nouvelle page `.astro` doit exporter `prerender = true` ; seul `src/pages/api/` tourne sur le serveur.
+- Recherche YouTube : 100 par jour, résultats gardés 30 jours au plus (règles de YouTube). Toujours passer par `videosPour`.
 - Assistant dans `src/lib/assistant/` : interne, sans LLM ; seul `internet.ts` appelle l'extérieur. Il n'apprend que des mots vers des thèmes existants, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
 - Jamais de secret dans le code ; pas de refonte sans demander ; V1 simple d'abord.

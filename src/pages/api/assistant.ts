@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { YOUTUBE_API_KEY } from 'astro:env/server';
 import { z } from 'astro/zod';
-import { chercherVideos } from '../../lib/assistant/internet';
+import { slugVoiture } from '../../lib/assistant/catalogue';
+import { chercherVideos, chercherVideosVoiture } from '../../lib/assistant/internet';
 import { creerLimite } from '../../lib/assistant/limite';
 import { SAVOIR_VIDE, repondre } from '../../lib/assistant/repondre';
-import { empreinte, lireCatalogue, lireJson, lireModeles, memoire, refus } from '../../lib/assistant/serveur';
+import { empreinte, lireCatalogue, lireJson, lireModeles, memoire, rechercheLimitee, refus } from '../../lib/assistant/serveur';
 import { IDS_THEMES, theme } from '../../lib/assistant/themes';
+import { videosPour } from '../../lib/assistant/videos';
 
 export const prerender = false;
 
@@ -34,19 +36,22 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     try { return await action(); } catch (e) { console.error('Assistant :', (e as Error).message); return defaut; }
   };
 
-  let savoir = await sansPanne(() => m.savoir(), SAVOIR_VIDE);
+  let savoir = await sansPanne(() => m.savoir(modeles.map((x) => x.slug)), SAVOIR_VIDE);
   let r = repondre(d, modeles, savoir, catalogue);
 
   const { slug, theme: sujet } = r.reponse.contexte;
   const modele = modeles.find((x) => x.slug === slug);
-  if (YOUTUBE_API_KEY && r.reponse.type === 'vide' && modele && sujet && theme(sujet).genre === 'video') {
-    const cle = YOUTUBE_API_KEY;
-    await sansPanne(async () => {
-      if (!(await m.peutChercher(modele.slug, sujet))) return;
-      await m.apprendreVideos(await chercherVideos(modele, sujet, cle));
-      savoir = await m.savoir();
+  const besoin = r.cherche
+    ? { slug: slugVoiture(r.cherche.voiture), sujet: r.cherche.theme, chercher: (c: string) => chercherVideosVoiture(r.cherche!.voiture, r.cherche!.theme, c, catalogue) }
+    : r.reponse.type === 'vide' && modele && sujet && theme(sujet).genre === 'video'
+      ? { slug: modele.slug, sujet, chercher: (c: string) => chercherVideos(modele, sujet, c) }
+      : undefined;
+  if (besoin) {
+    const videos = await sansPanne(() => videosPour(m, besoin.slug, besoin.sujet, rechercheLimitee(clientAddress, YOUTUBE_API_KEY, besoin.chercher)), []);
+    if (videos.length) {
+      savoir = { ...savoir, videos: [...savoir.videos, ...videos] };
       r = repondre(d, modeles, savoir, catalogue);
-    }, undefined);
+    }
   }
 
   const id = await sansPanne(async () => {

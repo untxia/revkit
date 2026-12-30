@@ -1,5 +1,5 @@
 import { nomModele } from '../recherche';
-import { chercherCatalogue, lienMarque, lienVoiture, type Voiture } from './catalogue';
+import { chercherCatalogue, lienMarque, lienVoiture, slugVoiture, type Voiture } from './catalogue';
 import { comprendre, type Appris, type Modele } from './comprendre';
 import { estPhrase, lireIdentifiant } from './identifiants';
 import { mots, proche } from './texte';
@@ -17,12 +17,16 @@ export type Reponse = {
   contexte: Contexte;
 };
 /** Vidéo trouvée hors du catalogue, quand la recherche sur internet est permise. */
-export type VideoApprise = { slug: string; theme: IdTheme; titre: string; url: string };
+export type VideoApprise = { slug: string; theme: IdTheme; titre: string; chaine: string; url: string };
 export type Savoir = { appris: Appris; notes: ReadonlyMap<string, number>; videos: VideoApprise[] };
 export const SAVOIR_VIDE: Savoir = { appris: new Map(), notes: new Map(), videos: [] };
 
 export type Demande = { question: string; slug?: string; theme?: IdTheme; contexte: Contexte };
-export type Resultat = { reponse: Reponse; inconnus: string[]; viaAppris: string[] };
+export type Resultat = {
+  reponse: Reponse; inconnus: string[]; viaAppris: string[];
+  /** Voiture du catalogue complet et sujet pour lesquels chercher des vidéos. */
+  cherche?: { voiture: Voiture; theme: IdTheme };
+};
 
 const complet = (m: Modele) => `${m.marque} ${nomModele(m)}`;
 const metres = (mm: number) => `${(mm / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} m`;
@@ -42,6 +46,8 @@ function lireThemes(v: Modele['videos'][number]): IdTheme[] {
   return comprendre(v.titre, []).themes.filter((t) => theme(t).genre === 'video' && t !== 'essai');
 }
 
+const noteApprise = (v: VideoApprise) => `${v.chaine ? `${v.chaine}, ` : ''}trouvée sur YouTube, non vérifiée`;
+
 function ressources(m: Modele, t: IdTheme, moteurs: string[], savoir: Savoir) {
   const note = (url: string) => savoir.notes.get(url) ?? 0;
   const catalogue = m.videos.filter((v) => themesVideo(v).includes(t)).map((v) => ({
@@ -54,7 +60,7 @@ function ressources(m: Modele, t: IdTheme, moteurs: string[], savoir: Savoir) {
     ].filter(Boolean).join(', '),
   }));
   const apprises = savoir.videos.filter((v) => v.slug === m.slug && v.theme === t && !catalogue.some((c) => c.url === v.url))
-    .map((v) => ({ titre: v.titre, url: v.url, exact: true, note: 'Trouvée sur YouTube, non vérifiée' }));
+    .map((v) => ({ titre: v.titre, url: v.url, exact: true, note: noteApprise(v) }));
   // Trois avis négatifs de plus que de positifs : on ne propose plus.
   const tout = [...catalogue, ...apprises].filter((v) => note(v.url) > -3).sort((a, b) => note(b.url) - note(a.url));
   const exacts = tout.filter((v) => v.exact);
@@ -104,9 +110,12 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
 
   const c = comprendre(d.question, modeles, savoir.appris);
   const sujets = c.themes.length ? c.themes : d.contexte.theme ? [d.contexte.theme] : [];
-  const ailleurs = d.slug || d.theme ? undefined : horsVideos(d.question, sujets, catalogue, !!c.modele && !c.autreGeneration);
+  const ailleurs = d.slug || d.theme ? undefined : horsVideos(d.question, sujets, catalogue, savoir, !!c.modele && !c.autreGeneration);
   // Les mots d'un nom de voiture ne sont jamais appris comme des sujets : aucun inconnu n'est transmis.
-  if (ailleurs) return sortie({ ...ailleurs, contexte: { theme: sujets.find((t) => theme(t).genre !== 'general') } });
+  if (ailleurs) {
+    const { cherche, ...reponse } = ailleurs;
+    return { ...sortie({ ...reponse, contexte: { theme: sujets.find((t) => theme(t).genre !== 'general') } }), cherche };
+  }
   const modele = modeles.find((m) => m.slug === d.slug) ?? c.modele ?? (c.candidats.length ? undefined : modeles.find((m) => m.slug === d.contexte.slug));
   const memeVoiture = modele?.slug === d.contexte.slug;
   const moteurs = c.moteurs.length ? c.moteurs : memeVoiture ? (d.contexte.moteurs ?? []) : [];
@@ -169,7 +178,7 @@ const PRUDENCE = 'Cette intervention touche à la sécurité : si vous n’avez 
 const TOUTES: Lien = { titre: 'Toutes les voitures', url: '/modeles' };
 
 /** Voiture du catalogue complet, sans vidéo choisie : on donne sa fiche et on dit ce qui manque. */
-function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], dejaCompris: boolean) {
+function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], savoir: Savoir, dejaCompris: boolean): (Pick<Reponse, 'type' | 'texte' | 'liens'> & Pick<Resultat, 'cherche'>) | undefined {
   if (themes.length && themes.every((t) => theme(t).genre === 'general' && t !== 'reference')) return;
   const { marque, voitures } = chercherCatalogue(question, catalogue);
   if (!voitures.length && !marque) return;
@@ -181,14 +190,16 @@ function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], d
   const sujet = themes.find((t) => theme(t).genre === 'video');
   const surFiche = themes.find((t) => t === 'dimensions' || t === 'coffre' || t === 'portes');
   const avec = voitures.some((v) => v.lien.startsWith('/modeles/'));
-  const texte = [voitures.length === 1 ? `Voici la fiche de la ${voitures[0].marque} ${voitures[0].nom}.` : 'Plusieurs voitures correspondent. Laquelle est la vôtre ?'];
+  const cherche = voitures.length === 1 && sujet && !avec ? { voiture: voitures[0], theme: sujet } : undefined;
+  const videos = cherche ? savoir.videos.filter((v) => v.slug === slugVoiture(cherche.voiture) && v.theme === sujet).slice(0, 4) : [];
+  const texte = [videos.length ? `${theme(sujet!).nom}, ${voitures[0].marque} ${voitures[0].nom} :` : voitures.length === 1 ? `Voici la fiche de la ${voitures[0].marque} ${voitures[0].nom}.` : 'Plusieurs voitures correspondent. Laquelle est la vôtre ?'];
   if (surFiche) texte.push(`${theme(surFiche).nom} : je n’ai pas encore cette information pour cette voiture.`);
-  else if (!avec) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche propose des recherches YouTube toutes prêtes.`);
+  else if (!avec && !videos.length) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche permet d’en chercher sur YouTube.`);
   if (sujet && theme(sujet).prudence) texte.push(PRUDENCE);
   if (themes.includes('reference')) texte.push(...GENERAL.reference!);
   return {
-    type: voitures.length > 1 ? ('choix' as const) : (sujet || surFiche) && !avec ? ('vide' as const) : ('reponse' as const),
-    texte, liens: [...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
+    type: voitures.length > 1 ? ('choix' as const) : (sujet || surFiche) && !avec && !videos.length ? ('vide' as const) : ('reponse' as const),
+    cherche, texte, liens: [...videos.map((v) => ({ titre: v.titre, url: v.url, note: noteApprise(v) })), ...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
   };
 }
 
