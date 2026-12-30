@@ -41,7 +41,7 @@ function Bande({ v, ouverte, ouvrir }: { v: Vehicule; ouverte: boolean; ouvrir: 
   return (
     <li ref={forme} data-ouverte={ouverte} className={`bande overflow-hidden bg-ink max-lg:shrink-0 max-lg:self-start max-lg:basis-[84%] max-lg:snap-center max-lg:rounded-ui ${ouverte ? '' : 'max-lg:scale-90 max-lg:opacity-60'}`}>
       <a href={v.lien} onPointerEnter={(e) => e.pointerType === 'mouse' && ouvrir()} onFocus={ouvrir} draggable={false}
-        className="relative block h-full text-surface -outline-offset-4! focus-visible:outline-surface!">
+        className="relative block h-full text-surface -outline-offset-4! focus-visible:outline-surface! focus-visible:after:absolute focus-visible:after:inset-1 focus-visible:after:outline-3 focus-visible:after:outline-surface">
         <span className="bande-photo block max-lg:aspect-3/2">
           {p && <img src={p.src} srcSet={p.src.includes('/960px-') ? `${p.src.replace('/960px-', '/500px-')} 500w, ${p.src} 960w` : undefined} sizes="(min-width: 64rem) 50vw, 84vw" alt="" decoding="async" draggable={false} className="size-full object-contain" />}
         </span>
@@ -133,7 +133,7 @@ export default function Recherche({ marques, vitrine, murs }: { marques: Marque[
             onChange={(t) => setChoix((c) => ({ ...c, tache: t || undefined }))} />
         </h1>
         <p role="status" className={etat === 'panne' ? 'mt-3 font-semibold' : 'sr-only'}>
-          {etat === 'panne' && 'Impossible de charger cette marque. Vérifiez la connexion, puis choisissez-la à nouveau.'}
+          {etat === 'panne' && 'Impossible de charger cette marque. Vérifiez la connexion, puis rechargez la page.'}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button type="submit" disabled={attente} className="min-h-14 cursor-pointer rounded-full bg-primary px-8 text-lg font-semibold text-on-primary max-sm:w-full">

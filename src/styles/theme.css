@@ -118,7 +118,7 @@
   .bande:not([data-ouverte=true]) .bande-photo { height: 100%; width: calc(100cqh * var(--forme, 1.5)); }
   .bande-texte { position: absolute; inset: auto 0 0; }
   .bande[data-ouverte=true] .bande-texte { padding: .7rem 1.25rem; font-size: 1.375rem; line-height: 1.2; }
-  .bande:not([data-ouverte=true]) .bande-texte { top: 0; display: flex; align-items: center; padding: 1rem .25rem; font-size: 1.125rem; line-height: 1.1; writing-mode: vertical-rl; rotate: 180deg; background: linear-gradient(90deg, rgb(17 17 20 / .35), rgb(17 17 20 / .35)), linear-gradient(0deg, transparent 30%, rgb(17 17 20 / .75)); }
+  .bande:not([data-ouverte=true]) .bande-texte { top: 0; display: flex; align-items: center; padding: 1rem .25rem; font-size: 1.125rem; line-height: 1.1; writing-mode: vertical-rl; rotate: 180deg; background: linear-gradient(90deg, rgb(17 17 20 / .55), rgb(17 17 20 / .55)), linear-gradient(0deg, transparent 30%, rgb(17 17 20 / .75)); }
 }
 
 /* Entrée du site (Intro.astro) : voiture dans l'ombre, phares au xénon. Une seule image, éclairée par calques ; deux éclats par appel, jamais plus. */
@@ -146,6 +146,8 @@ html:not([data-entre]):not(:has(#contenu:target)):has(.intro) { overflow: hidden
 .intro-invite { position: absolute; inset: auto 0 calc(env(safe-area-inset-bottom) + 3.25rem); text-align: center; font-size: 1.125rem; font-weight: 600; text-shadow: 0 0 12px #000, 0 0 4px #000; }
 .intro-credit { position: absolute; inset: auto 1rem calc(env(safe-area-inset-bottom) + .75rem); text-align: center; font-size: .75rem; color: #B9BEC9; text-shadow: 0 0 8px #000, 0 0 3px #000; pointer-events: none; }
 .intro-credit a { text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
+.intro-pause { min-height: 1.5rem; margin-left: .75rem; padding: 0 .5rem; text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; cursor: pointer; }
+.intro[data-pause]:not([data-etat]) :is(.feux, .intro-nom) { animation: none; opacity: .72; }
 .eblouissement { position: absolute; inset: 0; background: var(--rk-surface); opacity: 0; pointer-events: none; }
 @media (max-aspect-ratio: 1/1) {
   .intro-voiture { --large: 106vw; bottom: 30svh; }

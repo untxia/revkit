@@ -126,7 +126,7 @@ garder();
 // 3. Auteur, licence et taille.
 await lireInfos(candidats);
 for (const [slug, par] of Object.entries(candidats)) {
-  const vues = choisir(par);
+  const vues = { ...cache.trouvees?.[slug], ...choisir(par) }; // ce que --chercher a trouvé reste
   if (Object.keys(vues).length) sortie[slug] = vues;
   else delete sortie[slug];
 }
@@ -173,21 +173,23 @@ async function completer() {
       const titres = recherches[q] ??= (await api({ list: 'search', srsearch: q, srnamespace: 6, srlimit: 200, srprop: '', srinfo: '' })).query.search.map((x) => x.title);
       for (const t of titres) {
         const brut = t.slice(5).replace(/\.\w+$/, '').replace(/_/g, ' '), p = plat(brut);
-        if (!/\.jpe?g$/i.test(t)) continue;
+        if (!/\.jpe?g$/i.test(t) || (/\bmk\.? ?[\divx]/i.test(brut) && /^Ford/.test(nom))) continue; // les « Mk » de Ford ne suivent pas nos numéros
         const vue = Object.keys(VUES).find((k) => VUES[k].test(p));
         if (!vue || NON.test(vue === 'interieur' ? p.replace(/\b(seats?|steering|instrument|speedometer|gear)\b/g, '') : p) || (vue === 'cote' && /\b(front|rear)\b/.test(p))) continue;
         // « 2015 Renault Clio » : année du modèle. Partout ailleurs, c'est la date de la photo.
         const modele = /^((19|20)\d\d) /.exec(brut)?.[1], sans = brut.replace(/\b(19|20)\d\d([-. ]?\d\d){0,2}\b/g, ' ');
         const slugs = relier(enFrancais(modele ? `${sans} (${modele})` : sans), 2100, 'freins');
         if (slugs.length !== 1) continue;
-        const v = parSlug.get(slugs[0]), sur = modele ? Number(modele) >= v.debut && Number(modele) <= (v.fin ?? 2100) : !v.fin || v.version || v.debut < 1995 || / [IVX]+$|\(/.test(v.nom);
+        const v = parSlug.get(slugs[0]);
+        if (/hybrid|electri|e-tense|e-tech/i.test(brut) && v.debut < 2008) continue;
+        const sur = modele ? Number(modele) >= v.debut && Number(modele) <= (v.fin ?? 2100) : !v.fin || v.version || v.debut < 1995 || / [IVX]+$|\(/.test(v.nom);
         if (sur && t !== titre(v) && !sortie[v.slug]?.[vue]) ((candidats[v.slug] ??= {})[vue] ??= []).push(t);
       }
     }
     for (const par of Object.values(candidats)) for (const k in par) par[k] = par[k].slice(0, 3);
     if (Object.keys(candidats).length) {
       await lireInfos(candidats);
-      for (const [slug, par] of Object.entries(candidats)) { const v = { ...choisir(par), ...sortie[slug] }; if (Object.keys(v).length) sortie[slug] = Object.fromEntries(ORDRE.filter((k) => v[k]).map((k) => [k, v[k]])); }
+      for (const [slug, par] of Object.entries(candidats)) { const plus = choisir(par), v = { ...plus, ...sortie[slug] }; if (Object.keys(plus).length) (cache.trouvees ??= {})[slug] = { ...cache.trouvees?.[slug], ...plus }; if (Object.keys(v).length) sortie[slug] = Object.fromEntries(ORDRE.filter((k) => v[k]).map((k) => [k, v[k]])); }
     }
     if (++n % 50 === 0) { garder(); ecrire(); console.log(n, '/', familles.length, 'modèles'); }
   }

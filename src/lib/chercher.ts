@@ -20,13 +20,15 @@ function note(mot: string, noms: string[], colle: string) {
   return mot.length > 2 && colle.includes(mot) ? 1 : 0;
 }
 
+const separer = (s: string) => s.replace(/(\p{L}{3,})(\d)/gu, '$1 $2');
+
 export function chercher(question: string, entrees: Entree[], max = 8): Entree[] {
   // « clio5 » se lit « clio 5 ».
-  const demandes = mots(question.replace(/(\p{L}{3,})(\d)/gu, '$1 $2')).map(variantes);
+  const demandes = mots(separer(question)).map(variantes);
   if (!demandes.length) return [];
   return entrees
     .map((e) => {
-      const noms = mots(`${e[0]} ${e[3] ?? ''}`), colle = noms.join('');
+      const nom = `${e[0]} ${e[3] ?? ''}`, noms = [...new Set([...mots(nom), ...mots(separer(nom))])], colle = mots(nom).join('');
       const notes = demandes.map((v) => Math.max(...v.map((ms) => Math.min(...ms.map((m) => note(m, noms, colle))))));
       return { e, total: notes.includes(0) ? 0 : notes.reduce((a, b) => a + b, 0), longueur: noms.length };
     })

@@ -10,6 +10,7 @@ describe('barre de recherche', () => {
     ['Renault 5 Turbo 2', '/r5t2', ''], ['Renault Supercinq GT Turbo', '/r5gt', '', '5 GT Turbo Super 5'], ['Audi R8 I', '/r8', ''], ['Renault Clio V', '/clio5', ''], ['Citroën C3 IV', '/c3', ''],
   ];
   const premier = (q: string) => chercher(q, liste)[0]?.[1];
+  test('nom collé à son chiffre', () => { for (const q of ['rav4', 'rav 4', 'toyota rav4']) expect(chercher(q, [['Toyota RAV4', '/rav4', '1994']])).toHaveLength(1); });
   test.each([['205', '/205'], ['gti 205', '/205gti'], ['205gti', '/205gti'], ['208', '/208'], ['golf 8', '/golf8'], ['vw golf 7', '/golf7'], ['r5 turbo 2', '/r5t2'], ['Renault 5 GT Turbo', '/r5gt'], ['R8', '/r8'], ['clio5', '/clio5'], ['citroen c3', '/c3']])('%s', (q, lien) => expect(premier(q)).toBe(lien));
   test('rien pour une question vide ou inconnue', () => {
     for (const q of ['', '  ', '???', 'zzz']) expect(chercher(q, liste)).toEqual([]);

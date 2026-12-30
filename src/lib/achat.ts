@@ -18,7 +18,8 @@ const court = (nom: string) => nom.replace(/\(.*?\)/g, ' ').replace(/\s(?:[IVX]+
 export type Vendeur = { nom: string; quoi: string; url: string };
 export function acheter(v: Pick<Vehicule, 'marque' | 'nom' | 'debut' | 'fin'>, maintenant = new Date().getFullYear()): { neuve: Vendeur[]; occasion: Vendeur[] } {
   const modele = court(v.nom), marque = slug(v.marque), recente = (v.fin ?? maintenant) >= maintenant - 15;
-  const site = v.fin === undefined ? SITES[v.marque] : undefined;
+  // Sans date de fin, une voiture de plus de quinze ans n'est sans doute plus vendue neuve (Peugeot 206).
+  const site = v.fin === undefined && v.debut > maintenant - 15 ? SITES[v.marque] : undefined;
   return {
     neuve: site ? [{ nom: `Site officiel ${v.marque}`, quoi: 'Prix, configurateur et concessionnaires', url: site }] : [],
     occasion: [
