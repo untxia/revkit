@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "essai:cloudflare": "HEBERGEUR=cloudflare cf deploy",
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
