@@ -79,7 +79,7 @@ Variables à créer chez Vercel, jamais dans le code :
 | Nom | Rôle |
 |---|---|
 | `EDITEUR_CONTACT` | Courriel affiché dans les mentions légales. Obligatoire. |
-| `EDITEUR_ADRESSE`, `EDITEUR_TELEPHONE` | Affichés au même endroit. Obligatoires : s'il en manque un, la construction échoue et l'ancienne version reste en ligne. |
+| `EDITEUR_ADRESSE`, `EDITEUR_TELEPHONE` | Donnés seulement au clic sur « Afficher les coordonnées ». Obligatoires : s'il en manque un, la construction échoue et l'ancienne version reste en ligne. |
 | `DATABASE_URL` | Base Postgres de l'assistant (Neon, région Francfort). |
 | `CLE_SUIVI` | Mot de passe de `/suivi`, 12 caractères au moins. Sert aussi à compter une voix par personne. |
 | `CRON_SECRET` | Mot de passe du ménage quotidien, 16 caractères au moins. |

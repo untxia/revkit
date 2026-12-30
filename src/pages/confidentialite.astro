@@ -1,5 +1,5 @@
 ---
-import { EDITEUR_ADRESSE, EDITEUR_CONTACT } from 'astro:env/server';
+import { EDITEUR_CONTACT } from 'astro:env/server';
 import { JOURS_DEMANDES, JOURS_VIDEO } from '../lib/assistant/memoire';
 import Page from '../layouts/Page.astro';
 import { editeur } from '../lib/editeur';
@@ -14,7 +14,7 @@ const lien = 'underline underline-offset-2';
       <p>RevKit fonctionne sans compte, sans publicité et sans mesure d’audience. Il ne dépose aucun cookie.</p>
 
       <h2>Responsable</h2>
-      <p>{editeur.nom} ({editeur.nomCommercial}), {EDITEUR_ADRESSE ?? <strong>adresse à renseigner avant la mise en ligne</strong>}. Pour toute question sur vos données : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}.</p>
+      <p>{editeur.nom} ({editeur.nomCommercial}). Son adresse et son téléphone sont sur la page <a class={lien} href="/mentions-legales">Mentions légales</a>. Pour toute question sur vos données : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}.</p>
 
       <h2>Ce que l’assistant enregistre</h2>
       <ul>

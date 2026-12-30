@@ -150,3 +150,13 @@ test('les fiches et la 3D s’ouvrent hors ligne', async ({ page, context }) => 
   await page.goto('/inconnu');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vous êtes hors ligne');
 });
+
+test('l’adresse et le téléphone n’apparaissent qu’au clic', async ({ page, request }) => {
+  for (const u of ['/mentions-legales', '/confidentialite']) expect(await (await request.get(u)).text()).not.toContain('rue de l’Essai');
+  expect((await request.get('/api/coordonnees')).headers()['x-robots-tag']).toContain('noindex');
+  await page.goto('/mentions-legales');
+  await page.getByRole('link', { name: 'Afficher les coordonnées' }).click();
+  await expect(page.getByText('1 rue de l’Essai, 00000 Essai')).toBeVisible();
+  await expect(page.getByText('00 00 00 00 00')).toBeVisible();
+  await expect(page).toHaveURL(/mentions-legales/);
+});

@@ -1,5 +1,5 @@
 ---
-import { EDITEUR_ADRESSE, EDITEUR_CONTACT, EDITEUR_TELEPHONE } from 'astro:env/server';
+import { EDITEUR_CONTACT } from 'astro:env/server';
 import Page from '../layouts/Page.astro';
 import { editeur } from '../lib/editeur';
 
@@ -11,8 +11,6 @@ const lignes = [
   ['Statut', editeur.statut],
   ['SIREN', editeur.siren],
   ['TVA', editeur.tva],
-  ['Adresse', EDITEUR_ADRESSE],
-  ['Téléphone', EDITEUR_TELEPHONE],
   ['Directeur de la publication', editeur.directeur],
 ];
 ---
@@ -26,9 +24,16 @@ const lignes = [
         {lignes.map(([intitule, valeur]) => (
           <div class="sm:flex sm:gap-4">
             <dt class="text-muted sm:w-56 sm:shrink-0">{intitule}</dt>
-            <dd>{valeur || <strong>à renseigner avant la mise en ligne</strong>}</dd>
+            <dd>{valeur}</dd>
           </div>
         ))}
+        <div class="sm:flex sm:gap-4">
+          <dt class="text-muted sm:w-56 sm:shrink-0">Adresse et téléphone</dt>
+          <dd aria-live="polite" class="whitespace-pre-line">
+            {/* Sans JavaScript, le lien ouvre les coordonnées dans la page. */}
+            <a data-coordonnees href="/api/coordonnees" rel="nofollow" class="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-4 font-semibold hover:bg-ink hover:text-surface">Afficher les coordonnées</a>
+          </dd>
+        </div>
       </dl>
       <p>Contact : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}</p>
       <h2>Hébergeur</h2>
@@ -42,3 +47,16 @@ const lignes = [
     </div>
   </div>
 </Page>
+<script>
+  const lien = document.querySelector<HTMLAnchorElement>('[data-coordonnees]')!;
+  lien.addEventListener('click', async (e) => {
+    e.preventDefault();
+    try {
+      const r = await fetch(lien.href);
+      if (!r.ok) throw new Error(String(r.status));
+      lien.parentElement!.textContent = await r.text();
+    } catch {
+      location.href = lien.href;
+    }
+  });
+</script>
