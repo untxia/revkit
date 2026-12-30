@@ -1056,11 +1056,11 @@
     "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "byd-tang": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/BYD_Tang_DM-p_front_quarter_trimmed_2.jpg/960px-BYD_Tang_DM-p_front_quarter_trimmed_2.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/BYD_Tang_II_EV_facelift_001.jpg/960px-BYD_Tang_II_EV_facelift_001.jpg",
     "largeur": 960,
-    "hauteur": 640,
-    "page": "https://commons.wikimedia.org/wiki/File:BYD_Tang_DM-p_front_quarter_trimmed_2.jpg",
-    "auteur": "BYD Tang DM-p front quarter.jpg : Taylormilan3216 derivative work: Mariordo (…",
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Tang_II_EV_facelift_001.jpg",
+    "auteur": "Quzhouliulian",
     "licence": "CC BY-SA 4.0",
     "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -1342,5 +1342,14 @@
     "auteur": "Quzhouliulian",
     "licence": "CC0",
     "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "mg-j-type": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/1933_White_MG_J2.jpg/960px-1933_White_MG_J2.jpg",
+    "largeur": 960,
+    "hauteur": 736,
+    "page": "https://commons.wikimedia.org/wiki/File:1933_White_MG_J2.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 }
