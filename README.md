@@ -61,7 +61,7 @@ Page `/assistant`. Il tourne dans RevKit, sans modèle de langage ni service d'I
 
 Sur `/voitures/…`, toucher un sujet appelle `/api/videos` : d'abord les vidéos déjà trouvées, sinon une recherche avec l'API officielle YouTube Data v3 (`src/lib/assistant/internet.ts`). Sujets : `src/lib/sujets.ts`.
 
-- **Tri :** seuls les titres qui nomment la bonne voiture et le bon sujet sont gardés. Une autre génération ou un autre châssis est écarté ; un titre sans génération est accepté.
+- **Tri :** seuls les titres qui nomment la bonne voiture et le bon sujet sont gardés. Une autre génération ou un autre châssis est écarté ; un titre sans génération est accepté, avec la mention « génération à vérifier ».
 - **Limite :** YouTube donne 100 recherches par jour. RevKit s'arrête à 90, et à 15 par heure et par adresse. Une recherche sert ensuite à tout le monde pendant 30 jours, durée maximale permise par YouTube.
 - **Sans clé, sans base ou limite atteinte :** un bouton ouvre la recherche sur YouTube.
 - **Clé :** Google Cloud, « YouTube Data API v3 », clé d'API limitée à cette API. À mettre dans `YOUTUBE_API_KEY`, jamais dans le code.

@@ -1,5 +1,5 @@
 import { nomModele } from '../recherche';
-import { chercherCatalogue, lienMarque, lienVoiture, slugVoiture, type Voiture } from './catalogue';
+import { chercherCatalogue, generationAVerifier, lienMarque, lienVoiture, slugVoiture, type Voiture } from './catalogue';
 import { comprendre, type Appris, type Modele } from './comprendre';
 import { estPhrase, lireIdentifiant } from './identifiants';
 import { mots, proche } from './texte';
@@ -46,7 +46,9 @@ function lireThemes(v: Modele['videos'][number]): IdTheme[] {
   return comprendre(v.titre, []).themes.filter((t) => theme(t).genre === 'video' && t !== 'essai');
 }
 
-const noteApprise = (v: VideoApprise) => `${v.chaine ? `${v.chaine}, ` : ''}trouvée sur YouTube, non vérifiée`;
+const NON_VERIFIEE = 'trouvée sur YouTube, non vérifiée';
+const A_VERIFIER = ', génération à vérifier';
+const noteApprise = (v: VideoApprise) => `${v.chaine ? `${v.chaine}, ` : ''}${NON_VERIFIEE}`;
 
 function ressources(m: Modele, t: IdTheme, moteurs: string[], savoir: Savoir) {
   const note = (url: string) => savoir.notes.get(url) ?? 0;
@@ -164,7 +166,9 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
     trouve = true;
     texte.push(r.autreMoteur ? `${theme(t).nom} : rien pour votre moteur, mais voici pour d’autres moteurs de la ${complet(modele)}.` : `${theme(t).nom}, ${complet(modele)} :`);
     if (theme(t).prudence) texte.push(PRUDENCE);
-    liens.push(...r.liens.filter((l) => !liens.some((x) => x.url === l.url)));
+    const voiture = catalogue.find((v) => v.lien === lienFiche.url);
+    const imprecise = (l: Lien) => !!voiture && !!l.note?.endsWith(NON_VERIFIEE) && generationAVerifier(l.titre, voiture, catalogue);
+    liens.push(...r.liens.filter((l) => !liens.some((x) => x.url === l.url)).map((l) => (imprecise(l) ? { ...l, note: l.note + A_VERIFIER } : l)));
   }
   if (themes.includes('reference')) {
     texte.push(...GENERAL.reference!);
@@ -199,7 +203,7 @@ function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], s
   if (themes.includes('reference')) texte.push(...GENERAL.reference!);
   return {
     type: voitures.length > 1 ? ('choix' as const) : (sujet || surFiche) && !avec && !videos.length ? ('vide' as const) : ('reponse' as const),
-    cherche, texte, liens: [...videos.map((v) => ({ titre: v.titre, url: v.url, note: noteApprise(v) })), ...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
+    cherche, texte, liens: [...videos.map((v) => ({ titre: v.titre, url: v.url, note: noteApprise(v) + (generationAVerifier(v.titre, voitures[0], catalogue) ? A_VERIFIER : '') })), ...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
   };
 }
 

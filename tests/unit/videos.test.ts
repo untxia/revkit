@@ -1,7 +1,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { titreDeVoiture, type Voiture } from '../../src/lib/assistant/catalogue';
+import { generationAVerifier, titreDeVoiture, type Voiture } from '../../src/lib/assistant/catalogue';
 import { chercherVideosVoiture } from '../../src/lib/assistant/internet';
 import { RECHERCHES_PAR_JOUR, creerMemoire, type Memoire, type Sql } from '../../src/lib/assistant/memoire';
 import { SAVOIR_VIDE, repondre } from '../../src/lib/assistant/repondre';
@@ -31,6 +31,24 @@ describe('le titre parle-t-il de cette voiture ?', () => {
     ['Mercedes-Benz Classe A (Type 176)', 'Vidange Mercedes Classe A 177 ch', true],
   ])('%s, « %s » : %s', (nom, titre, attendu) => {
     expect(titreDeVoiture(titre, voiture(nom), catalogue)).toBe(attendu);
+  });
+});
+
+describe('la génération est-elle à vérifier ?', () => {
+  test.each([
+    ['Peugeot 308 II', 'Changer les Disques et Plaquettes avant sur Peugeot 308', true],
+    ['Peugeot 308 II', 'Changer les Disques et Plaquettes avant Peugeot 308 2', false],
+    ['Renault Clio IV', 'Vidange Clio 4 0.9 TCe', false],
+    ['BMW Série 3 (F30)', 'vidange BMW série 3 316i', true],
+    ['BMW Série 3 (F30)', 'vidange BMW 330d xd F30 F31 N57', false],
+    ['Mercedes-Benz Classe A (Type 176)', 'Changer batterie MERCEDES CLASSE A W176', false],
+    ['Renault Mégane III', 'Distribution calage 1.5 Dci megane clio', true],
+    ['Peugeot 208 II (depuis 2023)', 'Freins Peugeot 208 2', false],
+    // Une seule fiche pour tout le modèle : rien à préciser.
+    ['Toyota RAV4', 'Essai Toyota RAV4 hybride', false],
+    ['Peugeot 206', 'Remplacer le condenseur de climatisation sur 206', false],
+  ])('%s, « %s » : %s', (nom, titre, attendu) => {
+    expect(generationAVerifier(titre, voiture(nom), catalogue)).toBe(attendu);
   });
 });
 
@@ -125,5 +143,10 @@ describe('assistant', () => {
     expect(reponse.liens.map((l) => l.titre)).toEqual(['Plaquettes 308 II', 'Peugeot 308 II']);
     expect(reponse.texte.join()).toContain('professionnel');
     expect(reponse.texte.join()).not.toContain('pas encore de vidéo');
+    expect(reponse.liens[0].note).not.toContain('génération à vérifier');
+  });
+  test('prévient quand le titre ne donne pas la génération', () => {
+    const video = { slug: 'peugeot-308-ii', theme: 'freins' as const, titre: 'Plaquettes Peugeot 308', chaine: 'Garage', url: 'https://www.youtube.com/watch?v=abc' };
+    expect(demander('freins Peugeot 308 II', [video]).reponse.liens[0].note).toBe('Garage, trouvée sur YouTube, non vérifiée, génération à vérifier');
   });
 });
