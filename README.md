@@ -1,6 +1,6 @@
 # RevKit
 
-On décrit sa voiture dans une phrase et RevKit montre sa fiche. Quatre modèles ont déjà des vidéos et une voiture en 3D à toucher ; les autres ont leur photo réelle, leurs moteurs et des recherches YouTube toutes prêtes. Site pensé d'abord pour le mobile et installable comme une appli.
+On décrit sa voiture dans une phrase et RevKit montre sa fiche. Quatre modèles ont déjà des vidéos et une voiture en 3D à toucher ; les autres ont leur photo réelle, leurs moteurs et une recherche de vidéos YouTube. Site pensé d'abord pour le mobile et installable comme une appli.
 
 ## Lancer le projet
 
@@ -49,13 +49,22 @@ Pour le refaire (Python 3, LibreOffice, environ une heure à cause des limites d
 Page `/assistant`. Il tourne dans RevKit, sans modèle de langage ni service d'IA : il reconnaît la voiture et le sujet, puis répond avec les fiches et les vidéos du site. Il ne converse pas librement.
 
 - **Ce qu'il apprend seul :** quand il ne comprend pas un mot, il propose des sujets. Le même choix par trois personnes différentes et il a retenu le mot. Une personne ne compte qu'une fois par mot et par vidéo. Les avis Oui/Non classent les vidéos ; à -3, une vidéo n'est plus proposée. Il n'apprend jamais un texte écrit par un visiteur.
-- **Ce qu'il cherche sur internet :** avec `YOUTUBE_API_KEY`, il cherche les vidéos qui lui manquent (une fois par semaine et par sujet), garde celles dont le titre nomme la bonne voiture et le bon sujet, et les oublie après 30 jours, comme l'exige YouTube. Pour une pièce, il donne un lien de recherche : aucune référence n'est enregistrée.
+- **Ce qu'il cherche sur internet :** avec `YOUTUBE_API_KEY`, il cherche les vidéos qui lui manquent, pour toutes les voitures (une fois par semaine et par sujet), garde celles dont le titre nomme la bonne voiture et le bon sujet, et les oublie après 30 jours, comme l'exige YouTube. Pour une pièce, il donne un lien de recherche : aucune référence n'est enregistrée.
 - **Suivi :** `/suivi`, ouvert par `CLE_SUIVI`, montre les questions, les sujets qui manquent et les mots appris, avec un bouton pour les oublier.
 - **Où il range tout :** `DOSSIER_DONNEES`, à sauvegarder. Sur un hébergeur sans disque durable (Vercel), donner `DATABASE_URL`.
 - **Vie privée :** questions gardées 90 jours, sans plaque, VIN, courriel ni téléphone. Expliqué sur `/confidentialite`, à mettre à jour si l'assistant enregistre autre chose.
 - **Améliorer sa compréhension :** ajouter des mots dans `src/lib/assistant/themes.ts` et la phrase mal comprise dans `tests/unit/assistant.test.ts`.
 - **Derrière un proxy :** il doit transmettre la vraie adresse des visiteurs (`security.allowedDomains` d'Astro), sinon tous comptent pour une seule personne. Le proxy ou l'hébergeur ajoute aussi les en-têtes de sécurité.
 - **Lancer la version construite :** `node --env-file=.env dist/server/entry.mjs`.
+
+## Vidéos des fiches
+
+Sur `/voitures/…`, toucher un sujet appelle `/api/videos` : d'abord les vidéos déjà trouvées, sinon une recherche avec l'API officielle YouTube Data v3 (`src/lib/assistant/internet.ts`). Sujets : `src/lib/sujets.ts`.
+
+- **Tri :** seuls les titres qui nomment la bonne voiture et le bon sujet sont gardés. Une autre génération ou un autre châssis est écarté ; un titre sans génération est accepté.
+- **Limite :** YouTube donne 100 recherches par jour. RevKit s'arrête à 90, et à 15 par heure et par adresse. Une recherche sert ensuite à tout le monde pendant 30 jours, durée maximale permise par YouTube.
+- **Sans clé, sans base ou limite atteinte :** un bouton ouvre la recherche sur YouTube.
+- **Clé :** Google Cloud, « YouTube Data API v3 », clé d'API limitée à cette API. À mettre dans `YOUTUBE_API_KEY`, jamais dans le code.
 
 ## Plus tard
 
@@ -74,6 +83,6 @@ Variables à créer chez Vercel, jamais dans le code :
 | `DATABASE_URL` | Base Postgres de l'assistant (Neon, région Francfort). |
 | `CLE_SUIVI` | Mot de passe de `/suivi`, 12 caractères au moins. Sert aussi à compter une voix par personne. |
 | `CRON_SECRET` | Mot de passe du ménage quotidien, 16 caractères au moins. |
-| `YOUTUBE_API_KEY` | Facultatif : recherche de vidéos. |
+| `YOUTUBE_API_KEY` | Recherche de vidéos sur les fiches et dans l'assistant. |
 
 Publicité, affiliation ou abonnement : passer à l'offre payante de Vercel et publier l'identité complète de l'éditeur.

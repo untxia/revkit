@@ -1,6 +1,6 @@
 ---
 import { EDITEUR_CONTACT, EDITEUR_NOM } from 'astro:env/server';
-import { JOURS_DEMANDES } from '../lib/assistant/memoire';
+import { JOURS_DEMANDES, JOURS_VIDEO } from '../lib/assistant/memoire';
 import Page from '../layouts/Page.astro';
 
 export const prerender = true;
@@ -24,14 +24,14 @@ const lien = 'underline underline-offset-2';
       <p>Utiliser l’assistant est facultatif : tout le catalogue reste accessible sans lui. Aucune décision vous concernant n’est prise automatiquement.</p>
 
       <h2>Votre adresse IP</h2>
-      <p>Elle est nécessaire pour vous envoyer les pages. L’assistant la garde aussi en mémoire quelques minutes pour limiter les abus. Notre hébergeur peut la conserver dans ses journaux techniques.</p>
+      <p>Elle est nécessaire pour vous envoyer les pages. L’assistant et la recherche de vidéos la gardent aussi en mémoire, une heure environ, pour limiter les abus. Notre hébergeur peut la conserver dans ses journaux techniques.</p>
 
       <h2>Services extérieurs</h2>
       <ul>
         <li><strong>Vercel</strong> (États-Unis) héberge le site. Voir sa <a class={lien} href="https://vercel.com/legal/privacy-policy" rel="noopener">politique de confidentialité</a>.</li>
         <li><strong>Neon</strong> (groupe Databricks, États-Unis) héberge la base de l’assistant, sur des serveurs situés à Francfort, en Allemagne. Voir sa <a class={lien} href="https://neon.com/privacy-guide" rel="noopener">politique de confidentialité</a>.</li>
         <li><strong>Wikimedia</strong> envoie les photos des voitures : votre navigateur les demande directement à ses serveurs, qui reçoivent votre adresse IP. Voir sa <a class={lien} href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">politique de confidentialité</a>.</li>
-        <li><strong>YouTube</strong> (Google) n’est contacté que lorsque vous lancez une vidéo ; Google peut alors déposer des cookies. L’assistant peut aussi chercher des vidéos avec les services de YouTube : il envoie le modèle et le sujet, jamais votre question. Voir les <a class={lien} href="https://www.youtube.com/t/terms" rel="noopener">conditions de YouTube</a> et les <a class={lien} href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité de Google</a>.</li>
+        <li><strong>YouTube</strong> (Google) n’est contacté que lorsque vous lancez une vidéo ; Google peut alors déposer des cookies. RevKit utilise aussi les services API de YouTube pour chercher des vidéos, sur les fiches et dans l’assistant : notre serveur envoie la voiture et le sujet, jamais votre question ni votre adresse. Les résultats sont gardés {JOURS_VIDEO} jours au plus. Voir les <a class={lien} href="https://www.youtube.com/t/terms" rel="noopener">conditions de YouTube</a> et les <a class={lien} href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité de Google</a>.</li>
       </ul>
       <p>Certaines de ces sociétés sont situées aux États-Unis. Les garanties qui encadrent ces transferts sont décrites dans leurs politiques. Nous ne vendons aucune donnée.</p>
 
@@ -40,7 +40,7 @@ const lien = 'underline underline-offset-2';
 
       <h2>Vos droits</h2>
       <p>Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Les questions étant enregistrées sans nom, précisez la date et le texte de la vôtre pour que nous puissions la retrouver. Vous pouvez aussi adresser une réclamation à la <a class={lien} href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
-      <p class="text-sm text-muted">Dernière mise à jour : 29 décembre 2026.</p>
+      <p class="text-sm text-muted">Dernière mise à jour : 30 décembre 2026.</p>
     </div>
   </div>
 </Page>

@@ -26,7 +26,7 @@ test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ pag
   await expect(page).toHaveURL(/moteur=dci-85&zone=moteur/);
 });
 
-test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo est dite', async ({ page }) => {
+test('une voiture du catalogue : photo, moteur choisi, et un lien YouTube si aucune vidéo n’est trouvée', async ({ page }) => {
   await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
   await page.goto('/');
   await page.getByLabel('Marque').selectOption('Peugeot');
@@ -40,8 +40,42 @@ test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo 
   await expect(page.locator('#sous-titre')).toHaveText(`2015, ${moteur}`);
   await expect(page.getByRole('img', { name: /Peugeot 308 II/ })).toBeVisible();
   await expect(page.getByText('Wikimedia Commons')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Pas encore de vidéo choisie' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /^Freins/ })).toHaveAttribute('href', /youtube\.com\/results\?search_query=Peugeot%20308%20II%202015/);
+  await expect(page.getByRole('heading', { name: 'Vidéos' })).toBeVisible();
+  await page.getByRole('button', { name: 'Freins' }).click();
+  await expect(page.locator('#etat')).toContainText('pas de vidéo sûre');
+  await expect(page.getByRole('link', { name: /Chercher sur YouTube/ })).toHaveAttribute('href', /youtube\.com\/results\?search_query=Peugeot%20308%20II%202015/);
+});
+
+test('une voiture du catalogue : vidéos trouvées, lues dans la fiche', async ({ page }) => {
+  const appels: string[] = [];
+  await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ body: 'ok', contentType: 'text/html' }); });
+  await page.route('**/api/videos', (r) => {
+    expect(r.request().postDataJSON()).toEqual({ voiture: 'peugeot-308-ii', sujet: 'freins' });
+    return r.fulfill({ json: { videos: [{ id: 'aaaaaaaaaaa', titre: 'Plaquettes <b>308 II</b>', chaine: 'Garage' }, { id: 'bbbbbbbbbbb', titre: 'Disques 308 II', chaine: '' }] } });
+  });
+  await page.goto('/voitures/peugeot-308-ii');
+  await page.getByRole('button', { name: 'Freins' }).click();
+  await expect(page.locator('#etat')).toHaveText('Freins : 2 vidéos');
+  await expect(page.getByText('confiez-la à un professionnel')).toBeVisible();
+  expect(appels).toEqual([]);
+  await page.getByRole('button', { name: /Plaquettes <b>308 II/ }).click();
+  await expect(page.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/aaaaaaaaaaa/);
+  await page.getByRole('button', { name: /Disques 308 II/ }).click();
+  await expect(page.locator('iframe')).toHaveCount(1);
+});
+
+test('la recherche de vidéos refuse une voiture ou un sujet inconnus', async ({ request }) => {
+  const demander = (data: object) => request.post('/api/videos', { data }).then((r) => r.status());
+  expect(await demander({ voiture: 'inconnue', sujet: 'freins' })).toBe(404);
+  expect(await demander({ voiture: 'peugeot-308-ii', sujet: 'x' })).toBe(400);
+});
+
+test('une panne de la recherche laisse le lien YouTube', async ({ page }) => {
+  await page.route('**/api/videos', (r) => r.fulfill({ status: 503, json: {} }));
+  await page.goto('/voitures/peugeot-308-ii');
+  await page.getByRole('button', { name: 'Vidange' }).click();
+  await expect(page.locator('#etat')).toContainText('ne répond pas');
+  await expect(page.getByRole('link', { name: /Chercher sur YouTube/ })).toHaveAttribute('href', /search_query=Peugeot%20308%20II%20tuto%20vidange/);
 });
 
 test('une marque impossible à charger le dit, sans casser la phrase', async ({ page }) => {
