@@ -4,10 +4,13 @@ import { rechercheCrashTest, rechercheEssais, rechercheReparations } from '../li
 import { relier } from '../lib/crashtests';
 import { ESSAIS } from '../lib/essais';
 import { parMarque } from '../lib/vehicules';
+import { videosDe } from '../lib/videosFiche';
 import CarteVideo from './CarteVideo.astro';
 interface Props { marque: string; nom: string; lien: string }
 const voiture = `${Astro.props.marque} ${Astro.props.nom}`;
-const essais = ESSAIS[voiture] ?? [];
+const trouvees = videosDe(Astro.props.lien.split('/').at(-1)!);
+// Les essais choisis à la main passent devant ceux trouvés par leur titre.
+const essais = [...(ESSAIS[voiture] ?? []), ...trouvees.essais].filter((v, i, l) => l.findIndex((x) => x.youtube === v.youtube) === i).slice(0, 6);
 // Calculé une seule fois pour toutes les fiches.
 const memoire = globalThis as { crashtests?: Promise<ReturnType<typeof relier>> };
 const crash = (await (memoire.crashtests ??= parMarque().then((ms) => relier(ms.flatMap((m) => m.vehicules))))).get(Astro.props.lien);
@@ -17,9 +20,10 @@ const plus = [
 ---
 <section id="essais" class="scroll-mt-4" aria-labelledby="t-essais">
   <h2 id="t-essais" class="text-3xl font-bold tracking-tight sm:text-4xl">Essais et crash-tests en vidéo</h2>
-  {(essais.length > 0 || crash) && (
+  {(essais.length > 0 || crash || trouvees.crash.length > 0) && (
     <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {crash && <CarteVideo youtube={crash.youtube} titre={`Crash-test officiel de ${crash.annee}`} chaine="Euro NCAP" />}
+      {!crash && trouvees.crash.slice(0, 1).map((v) => <CarteVideo {...v} />)}
       {essais.map((v) => <CarteVideo {...v} />)}
     </ul>
   )}

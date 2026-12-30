@@ -35,6 +35,7 @@ Puis ouvrir http://localhost:4321.
 - **Sportives et supercars :** `node scripts/catalogue/sportives.mjs`, après `ecrire.py`. Il ajoute au catalogue les sportives de Wikipédia, les versions sans article (`sportives_versions.txt`) et des voitures récentes oubliées (`oubliees.txt`), puis écrit `src/sportives.json`. Voitures à exclure : `sportives_ecartees.txt` ; catégorie à corriger : `sportives_genres.txt` ; photo à imposer : `photos_choisies.json`. La fiche d’une version ne reprend ni la puissance ni la vitesse du modèle entier.
 - **Filtres de l’accueil :** `src/lib/categories.ts` ; toutes les voitures : `/categories/sportives` et `/categories/supercars`. **Barre de recherche :** `src/lib/chercher.ts`.
 - **Crash-tests :** `node scripts/catalogue/crashtests.mjs` relève les vidéos officielles d’Euro NCAP dans `src/crashtests.json` ; `src/lib/crashtests.ts` les relie à la bonne génération.
+- **Essais et tutos par voiture :** `node --env-file=.env scripts/catalogue/videos.mjs` lit les titres des chaînes de `chaines.txt` et écrit `src/videos.json`. Les règles (marque, modèle, génération, sujet) sont dans `src/lib/videos.ts` : dans le doute, la vidéo n’est pas reliée. Avec `--chercher`, il utilise aussi 90 recherches YouTube par jour pour les voitures sans vidéo. À relancer chaque mois, car YouTube demande de rafraîchir les titres. Mauvaise vidéo : `videos_refusees.txt`.
 - **Futures sorties :** la page `/a-venir` se met à jour seule, toutes les 6 heures, avec Wikipédia (`src/pages/api/a-venir.ts`). Copie de secours : `node scripts/catalogue/avenir.mjs`.
 - **Acheter la voiture :** `src/lib/achat.ts` (site de la marque, Spoticar, annonces). Ce sont des liens de recherche : le stock n’est pas vérifié.
 - **Haut des fiches :** `src/components/Entete.astro`. La voiture est découpée par `scripts/catalogue/detourer.py` (installation en tête du fichier), devant la marque et le nom en lettres de métal ; le néon prend la couleur de la voiture (`teintes.py`). Sans découpe, la photo reste entière et sa teinte vient de `src/lib/teinte.ts`.
@@ -88,6 +89,6 @@ Variables à créer chez Vercel, jamais dans le code :
 | `DATABASE_URL` | Base Postgres de l'assistant (Neon, région Francfort). |
 | `CLE_SUIVI` | Mot de passe de `/suivi`, 12 caractères au moins. Sert aussi à compter une voix par personne. |
 | `CRON_SECRET` | Mot de passe du ménage quotidien, 16 caractères au moins. |
-| `YOUTUBE_API_KEY` | Facultatif : recherche de vidéos. |
+| `YOUTUBE_API_KEY` | Facultatif : recherche de vidéos par l’assistant et par `videos.mjs`. |
 
 Publicité, affiliation ou abonnement : passer à l'offre payante de Vercel et publier l'identité complète de l'éditeur.

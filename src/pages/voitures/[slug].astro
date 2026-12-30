@@ -41,7 +41,7 @@ const branchee = [...energies, ...energiesVitrine(marque, m.nom)].some((e) => e 
 
     <div class="cadre space-y-14 pt-8">
       <Photos slug={m.slug} nom={nom} />
-      <Atelier marque={marque} nom={m.nom} energies={energies} />
+      <Atelier slug={m.slug} marque={marque} nom={m.nom} energies={energies} />
       <Essais marque={marque} nom={m.nom} lien={`/voitures/${m.slug}`} />
       <Caracteristiques slug={m.slug} moteurs={m.moteurs} electrique={electrique} />
       <Accessoires marque={marque} nom={m.nom} branchee={branchee} />

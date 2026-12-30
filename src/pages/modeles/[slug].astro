@@ -91,7 +91,7 @@ const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.i
 
   <section class="mx-auto w-full max-w-350 lg:px-6">
     <div class="bg-surface px-5 py-8 lg:rounded-ui lg:px-8">
-      <div class="mb-14 space-y-14"><Photos slug={id} nom={`${m.marque} ${court}`} /><Atelier marque={m.marque} nom={court} energies={energies} videos={m.videos.map((v) => ({ titre: v.titre, youtube: v.youtube, themes: themesVideo(v) }))} /><Essais marque={m.marque} nom={court} lien={`/modeles/${id}`} /><Achat marque={m.marque} nom={court} debut={m.debut} fin={m.fin} /></div>
+      <div class="mb-14 space-y-14"><Photos slug={id} nom={`${m.marque} ${court}`} /><Atelier slug={id} marque={m.marque} nom={court} energies={energies} videos={m.videos.map((v) => ({ titre: v.titre, youtube: v.youtube, themes: themesVideo(v) }))} /><Essais marque={m.marque} nom={court} lien={`/modeles/${id}`} /><Achat marque={m.marque} nom={court} debut={m.debut} fin={m.fin} /></div>
       <Caracteristiques slug={id} moteurs={m.moteurs} coffreL={m.dimensions.coffreL} electrique={electrique} />
       <div class="mt-14 space-y-14"><Accessoires marque={m.marque} nom={court} branchee={branchee} /></div>
       <p class="mt-6 max-w-prose text-sm text-muted">La voiture en 3D est une forme générique : l’emplacement des pièces est indicatif. Les vidéos ont été choisies d’après leur titre et leur contenu n’a pas encore été relu.</p>

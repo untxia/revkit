@@ -1,0 +1,102 @@
+# Chaînes YouTube en français lues par videos.mjs : identifiant | nom. Ajouter ou retirer une ligne à la main.
+UCID-NICViVhXHTzTDTVXE0w | Auto Plus
+UCssjcJIu2qO0g0_9hWRWa0g | Caradisiac
+UCjfnr-ijeneXpv9xqCPzJGw | auto-doc.fr
+UCajsmjiFKsa2bnubDbOtuDg | automotomagazine
+UCgoxc-VKU0cw9BcM9z_qokg | Frandroid
+UCeeUxr_KaIIaP8jEYmKB95A | Petites Observations Automobiles
+UCprF_K4w20cmZc9l7z46nbg | Ma Clé de 12
+UCWKLJl9RdgmDJDh2H4ZZl8Q | Pratiks
+UC0Dt2F2e-EEIj1vg_hvFTdQ | Automoto
+UCjsgbvUWf6_gYe5Fc4xpSBg | Bevolt
+UCgWMXFq6DWRx6I3yfdrvrlQ | L'argus
+UCeqp0QHgVFGVxQpfl6DAAag | Max BLD
+UCZdbd1-dGRE8m62rMdAHoPA | Mécanique Sportive
+UCdrvggUwkZHgRvXewPIMExQ | VPN Autos
+UCkqQ7ktU06DL8xqiqHdI2rw | FAB-B
+UCWCR2uNXwcXpkafWuaph4XA | Simplement Julien
+UCo2LRlQZmH7PUkKeETRWsYA | Vlog Cars Passion
+UCJgOw5Sr0vsTgCPSwO57fRA | 100 BORNES
+UCVTtYpFOW5BmEtLR8y1CZ2w | L'Automobile Magazine
+UCzOJc_QhY8GSkXBof2nYUNw | Garage, Bagnoles et Rock'n Roll
+UC-UsUTbPzPkTc475TjTsMVA | Test-Cars
+UCdpkFWdrrUz6kWAMuKgfgxQ | AutoAces
+UCYKLIoTEijBhcl5Ddy3kdeQ | AutoVérité
+UCcVYvsDWRU3HWo8r4MUqPzw | St-Cyr Automobiles
+UCbIYb_l3PniemEOPTceU_Vg | FranckMyLife
+UC9iNrxunNH0enuhOnivfdSg | Oscaro
+UC5GDLfLx6VQG_qekA6IvJsw | Auto France Essais
+UCJvnjjGw5PNp_UZIXMGIncg | Louis Leroy
+UCxsD98WJ90933VVsE2VrYLA | Atmo
+UCtlos-IlHJ-I-6bh9OmtFww | SNR Automotive Aftermarket - NTN Europe
+UCu-brsaqdRBdsRKqt4_1gyA | Charging Station
+UCpBZFj40DpN8k4hCdmeAjrQ | Sport Auto
+UC3oa08D95PJp2NEOS0cUF_w | Le Mécano du Net
+UCC8igqzYFoSBQkbznQn1xBQ | CMA Auvergne-Rhône-Alpes
+UCuuqS56uXfsg5e91RTeP3iQ | Elec’Had
+UC0iUa-nBI43vm9Tka_Sl49g | PMS en Auto
+UComAwq0H4jLcZR2sXco0dxg | Les Cylindres
+UCofTio3FiCi08kDJn4BJgYQ | infonumerique
+UCF7n8NsgW8BJlWyIY_tmSnw | Le Nouvel Automobiliste
+UCZLbWTDeN1lhVqhbsjV9VQw | Feu Vert Fr
+UCixsNRNldgsJGTSAvakyC0Q | Auto Mota
+UClzLY5h7zZxE5KL8wNZ9eFQ | Tuto's Tommy
+UCxCsCqsF-K_6aPGhcqSYnNQ | BenAutos
+UCZQ25Q2vtJepO8x6qvFX8rA | Electric Vince
+UCD1SzfJRlLSShks3keiLeWA | Diagnostic Auto
+UCgjWSNtXCpmFI6l7OYoGPgQ | Blinker Belux
+UCmXU3GU-rI9vbZOwJ9XoF1Q | Autogefühl Français
+UCWpGf3TLIVz35WAGsJtjLLQ | BARNES CarJager
+UCvcvykjeiaTGHWuiDHh8x-A | Rasso-Ouest
+UC28omsUWf3AyXrHO4yPEXWQ | Authentiquesautos
+UCzY8K7fRmRqs1EzXFi_-0DQ | Bosch Auto
+UCKs6bSaVlJ6m5iMsIZ5hhVA | FE technico
+UCBDnIq0QQBUWwjcdkwQIqYA | Automobile Renault-Dacia-Alpine
+UCxWEtSo-Egz22h8kU0lz8Qw | GDB
+UCZxkPEWBLp3IrbWiXU7GYUg | La mécanique selon boul  2.0
+UCyqdj9dGBn8MUSWEsKsLpRg | Piston et Savon
+UCwsQtHFlS-LKVn8xJ3TaupQ | Monsieur Pixel
+UCIk4A5Ex3tkodpYBGgWBIJA | Nanoprotection
+UCdQWuSoFuWHVZ06UktgdDRw | Seb BRICOLE
+UCl0ZsjvM2D7vTVOYoqFFufg | Survoltés
+UCNPmYi6dVlHiYNcPc68hM5w | Test E Car
+UCrxwtcuwvOf-NQjuNMuNowA | BNY'S CAR
+UCW4xmko5CUVkpjwVc75DK0A | BACHETO
+UCQ2lq0NreSUW4lkN8G7OThA | CDS Motors
+UCO5r0gKrp0HAy4dm7HegEwg | L'Auto-Journal
+UCH7bcKjLDKR60Xd6kRMYa0Q | Mister-Auto
+UCQzEivu33zhyr75AY7IMw9g | Prestige et Collection
+UCuKe7JViQFvh-Ci5OduIa_g | L'Immatriculée Conception
+UCMtwO4ztj6TZcwg58kz1shw | Le Garage de Mathieu
+UCtZziEbsrapJUDRW2fAa70w | Une Fille Au Volant
+UC3mIkCnLphxCFX4HpemoL1Q | Le prof2méca
+UCsjwGaEf-subb3eV3OMFYuQ | Le Garage D'Artif
+UCB1pdhoaLpaF8R5-tXNeC8w | En Voiture Simon
+UCnN4LfCRSCM-yZ-HnsNqnrQ | ST Mécanique
+UCCT1mGkBK0mNdiY3bN5BlNw | OTL OnTheLimits
+UCLqHDLAL0HcESqOPP2BHz9Q | YOUNGTIMERS LA CHAÎNE
+UCoahG_eth0ZtUCP1gqaSDFQ | Vintage AMTC
+UC1k7DdFmi5YbJYBA6vRqoLQ | Umokele
+UCCNhfgMv3fmxpmsSIEXAYTw | CRANK
+UC8IK4lRK9MCk2xUlOgpK4Bw | La mécanique facile
+UCPO_4nOZiJq4rPXcSgMCt3g | Paco le mécano
+UCZ7bIOBgKmZmKf7knGP_ULw | Build All
+UCRsCv-RAtMJ0MgYlqQ85JxA | LEOLU Hubert
+UC2ksq9p8snbevwfhbHquWZg | LATYPIC03
+UCb9JIRNBKGsQ3FFkEmfX7LQ | by car maniac
+UC71Zo1-ePQhL-ojxXcBG9cg | France ATTELAGE
+UCoA-m5iyqs1K_fgyq1qT_hg | Laurent THERY (Laurent13401)
+UCpZNlYg4bdch3RfXTWgyqww | Polybidouille
+UC_LvcTrfVqg3ZEktuH0cWxg | Trident Lyon
+UCCANnThbYnY8fjA0kmVU8UA | la mecanique pour tous
+UCQhshjceQgk_J2gpv2V4N6w | Vroomly
+UCyK-4dwFkYouUGLeWtjnrCg | VoitureTV
+UC1DtD_duIbzQfOlFe1SsImg | Alain LT
+UCf1Oy71pjzNd20dxRe2GirA | TwinsRider
+UCe72DKMGzd4RJ_sgtoK7i6g | France Casse
+UCDCgD80gf5_D3z9ryUxznAQ | Boum2805
+UCFfKZ5MXEJbp7YNt65NplWg | Serrer Les Boulons
+UCFJh4KkelIyDfmMlkpsGcRQ | UTILE
+UCzpF04yPnhxdarmLSu_fjDA | Mécanique 29
+UCI166ne2l63xjaPSCwXxAzg | MécaBro
+UC_GmTkRaayrYc2QhNJO_QcQ | Diag-Auto

@@ -1,15 +1,19 @@
 ---
 import { PAR_PLAQUE, RAPPEL, estElectrique, tachesPour } from '../lib/atelier';
+import { videosDe } from '../lib/videosFiche';
 import Lecteur from './Lecteur.astro';
 
 interface Props {
+  slug: string;
   marque: string;
   nom: string;
   energies: string[];
   /** Vidéos de cette voiture choisies par RevKit, avec les sujets qu'elles traitent. */
-  videos?: { titre: string; youtube: string; themes: string[] }[];
+  videos?: { titre: string; youtube: string; themes: string[]; chaine?: string }[];
 }
-const { marque, nom, energies, videos = [] } = Astro.props;
+const { slug, marque, nom, energies } = Astro.props;
+const choisies = Astro.props.videos ?? [];
+const videos = [...choisies, ...videosDe(slug).tutos.filter((v) => !choisies.some((x) => x.youtube === v.youtube))];
 const electrique = estElectrique(marque, nom, energies);
 ---
 <section id="atelier" class="scroll-mt-4" data-voiture={`${marque} ${nom}`} data-videos={JSON.stringify(videos)} aria-labelledby="atelier-titre">
@@ -62,7 +66,7 @@ const electrique = estElectrique(marque, nom, energies);
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const racine = $('#atelier');
-  const videos: { titre: string; youtube: string; themes: string[] }[] = JSON.parse(racine.dataset.videos!);
+  const videos: { titre: string; youtube: string; themes: string[]; chaine?: string }[] = JSON.parse(racine.dataset.videos!);
   const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-tache]')];
   const dialogue = $<HTMLDialogElement>('#piece');
   let active: IdTache | undefined;
@@ -128,8 +132,8 @@ const electrique = estElectrique(marque, nom, energies);
     $('#atelier-tache').textContent = t.action;
     $('#atelier-prudence').hidden = !theme(id).prudence;
     $('#atelier-videos').replaceChildren(
-      ...videos.filter((x) => x.themes.includes(id)).map((x) => carteVideo(x, 'Pour votre modèle')),
-      ...tutosPour(racine.dataset.voiture!, id).map((x) => carteVideo(x, `${x.exact ? 'Pour votre modèle' : 'Méthode générale'}, par ${x.chaine}`)),
+      ...videos.filter((x) => x.themes.includes(id)).map((x) => carteVideo(x, `Pour votre modèle${x.chaine ? `, par ${x.chaine}` : ''}`)),
+      ...tutosPour(racine.dataset.voiture!, id).filter((x) => !videos.some((v) => v.youtube === x.youtube)).map((x) => carteVideo(x, `${x.exact ? 'Pour votre modèle' : 'Méthode générale'}, par ${x.chaine}`)),
     );
     $<HTMLAnchorElement>('#atelier-plus').href = rechercheVideos(v, id);
     $('#atelier-pieces').replaceChildren(...t.pieces.map(cartePiece));
