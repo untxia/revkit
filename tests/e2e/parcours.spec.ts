@@ -5,7 +5,7 @@ const video = (page: Page, nom: RegExp) => page.locator('#videos').getByRole('bu
 const sceneChargee = (page: Page) => expect(page.locator('#scene')).toHaveAttribute('data-pret', '', { timeout: 15000 });
 
 test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   await expect(page.getByLabel('Marque')).toHaveValue('Renault');
   await page.getByLabel('Modèle').selectOption({ label: 'Clio V' });
   await page.getByLabel('Ce que je veux faire').selectOption('');
@@ -30,7 +30,7 @@ test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ pag
 
 test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo est dite', async ({ page }) => {
   await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
-  await page.goto('/');
+  await page.goto('/#contenu');
   await page.getByLabel('Marque').selectOption('Peugeot');
   await page.getByLabel('Modèle').selectOption({ label: '308 II' });
   await page.getByLabel('Année').selectOption('2015');
@@ -81,7 +81,7 @@ test('les boutons de tâche montrent tout leur texte', async ({ page }) => {
 });
 
 test('la voiture ouverte du mur est entière, avec ou sans filtre', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   const mur = page.getByRole('region', { name: 'Showroom' });
   for (const filtre of ['Toutes', 'Électrique et hybride rechargeable', 'Essence', 'Diesel', 'Sportive', 'Supercar et hypercar']) {
     await mur.getByRole('button', { name: filtre, exact: true }).click();
@@ -161,7 +161,7 @@ test('atelier : vidéos choisies, tâche inconnue, voiture électrique', async (
 
 test('showroom : agrandir au survol ou au doigt, ouvrir au clic', async ({ page, isMobile }) => {
   await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
-  await page.goto('/');
+  await page.goto('/#contenu');
   const mur = page.getByRole('region', { name: 'Showroom' });
   const bande = (nom: string) => mur.getByRole('listitem').filter({ has: page.getByRole('link', { name: nom }) });
   await expect(bande('Renault 5 électrique')).toHaveAttribute('data-ouverte', 'true');
@@ -177,7 +177,7 @@ test('showroom : agrandir au survol ou au doigt, ouvrir au clic', async ({ page,
 
 test('showroom : filtres, et voiture de la phrase ajoutée au mur', async ({ page }) => {
   await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
-  await page.goto('/');
+  await page.goto('/#contenu');
   const mur = page.getByRole('region', { name: 'Showroom' });
   const bande = (nom: string) => mur.getByRole('listitem').filter({ has: page.getByRole('link', { name: nom }) });
   await expect(page.getByLabel('Modèle')).toBeEnabled();
@@ -200,7 +200,7 @@ test('showroom : filtres, et voiture de la phrase ajoutée au mur', async ({ pag
 });
 
 test('barre de recherche : trouver une voiture par son nom et l’ouvrir', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   const champ = page.getByRole('combobox', { name: 'Chercher une voiture' });
   const trouvees = page.getByRole('listbox', { name: 'Voitures trouvées' }).getByRole('option');
@@ -218,7 +218,7 @@ test('barre de recherche : trouver une voiture par son nom et l’ouvrir', async
 });
 
 test('filtre sportive, puis la page de toutes les sportives', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   const mur = page.getByRole('region', { name: 'Showroom' });
   await mur.getByRole('button', { name: 'Sportive', exact: true }).click();
@@ -237,7 +237,7 @@ test('futures sorties : la copie de secours est remplacée par la liste du jour'
 test('une marque impossible à charger le dit, sans casser la phrase', async ({ page, context }) => {
   // Sur le contexte : la copie hors ligne du site peut faire la demande à la place de la page.
   await context.route('**/catalogue/peugeot.json', (r) => r.fulfill({ status: 500 }));
-  await page.goto('/');
+  await page.goto('/#contenu');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0); // la phrase est prête
   await page.getByLabel('Marque').selectOption('Peugeot');
   await expect(page.getByText('Impossible de charger cette marque')).toBeVisible();
@@ -315,7 +315,7 @@ test('pas de débordement horizontal ni d’erreur', async ({ page }) => {
 });
 
 test('les fiches et la 3D s’ouvrent hors ligne', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 15000 }).toBe(true);
   await context.setOffline(true);
@@ -324,4 +324,30 @@ test('les fiches et la 3D s’ouvrent hors ligne', async ({ page, context }) => 
   await sceneChargee(page);
   await page.goto('/inconnu');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vous êtes hors ligne');
+});
+
+test('entrée : la voiture fait un appel de phares, éblouit et ouvre l’accueil, une fois par visite', async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && erreurs.push(m.text()));
+  await page.goto('/');
+  const entrer = page.getByRole('link', { name: /RevKit.*Touchez la voiture pour entrer/ });
+  await expect(entrer).toBeVisible();
+  // Le site derrière la voiture ne prend ni le clavier ni le clic.
+  await expect(page.locator('body > header')).toHaveJSProperty('inert', true);
+  await expect(page.locator('#contenu')).toHaveJSProperty('inert', true);
+  await entrer.press('Enter');
+  await expect(page.locator('#intro')).toHaveAttribute('data-etat', 'appel');
+  await expect(page.locator('#intro')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Assistant' }).click();
+  await page.getByRole('link', { name: 'RevKit', exact: true }).click();
+  await expect(page.getByLabel('Marque')).toBeVisible();
+  await expect(page.locator('#intro')).toHaveCount(0);
+  expect(erreurs).toEqual([]);
+});
+
+test('entrée : animations réduites, aucun éclat', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.intro-entree').click();
+  await expect(page.locator('#intro')).toHaveCount(0, { timeout: 500 });
 });

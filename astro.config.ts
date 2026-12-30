@@ -74,7 +74,7 @@ export default defineConfig({
       },
       includeManifestIcons: false,
       workbox: {
-        globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
+        globPatterns: ['**/*.{html,js,css,woff2,png,svg}', 'intro/*.webp'],
         // Le catalogue complet est trop gros pour être téléchargé d'avance : gardé au fil des visites.
         // La page 404 répond avec un statut 404, ce qui ferait échouer l'installation hors ligne.
         globIgnores: ['voitures/**', 'marques/**', 'suivi/**', '404.html'],

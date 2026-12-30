@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Intro from '../components/Intro.astro';
 import Recherche from '../components/Recherche';
 import { parMarque } from '../lib/vehicules';
 import { CATEGORIES } from '../lib/categories';
@@ -23,6 +24,8 @@ const murs = CATEGORIES.map(({ id, nom, contient, mur, page }) => ({
 }));
 ---
 <Page fond="surface" titre="RevKit : vidéos et pièces pour votre voiture" description="Dites votre voiture et ce que vous voulez faire : RevKit montre les tutos, les essais et où acheter les pièces. Électriques, hybrides et thermiques.">
+  <script is:inline slot="tete" src="/intro.js"></script>
+  <Intro slot="entree" />
   <Recherche client:load marques={marques} vitrine={vitrine} murs={murs} />
   <noscript><p class="cadre mt-4">La recherche a besoin de JavaScript. Toutes les voitures sont dans <a class="underline" href="/modeles">Tous les modèles</a>.</p></noscript>
 </Page>

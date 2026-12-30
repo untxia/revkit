@@ -19,7 +19,7 @@ Réunir dans une seule version le design « Radio », le catalogue complet et l'
 7. Haut des fiches en métal et néon, voiture découpée devant : fait. Découpe (`detourer.py`) et photos par vue (`vues.mjs`) de tout le catalogue à terminer, puis contrôler les découpes à l’œil. Logo : Alpine seulement.
 8. Vraies voitures 3D : voir le point 2 ; restent environ 1 030 fiches sans modèle fidèle (dont Alpine A290 et Renault 5 électrique).
 9. Toutes les sportives et supercars, filtres, barre de recherche, crash-tests officiels, futures sorties, liens d’achat : construit le 30/12/2026, à relire. Vidéos : clé YouTube en place, 956 voitures avec un essai et 258 avec des tutos de leur génération ; relancer `videos.mjs --chercher` un autre jour pour en ajouter, et `videos.mjs` chaque mois.
-4. Accueil : maquette « Showroom » choisie et construite sur la même branche, à relire.
+4. Accueil : maquette « Showroom » choisie et construite sur la même branche, à relire. Entrée du site (Aventador dans l’ombre, appel de phares, éblouissement) et logo RevKit construits le 30/12/2026, à valider.
 
 ## Agents
 | Agent | Mission | Livrable | Statut |

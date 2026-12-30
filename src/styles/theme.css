@@ -120,3 +120,47 @@
   .bande[data-ouverte=true] .bande-texte { padding: .7rem 1.25rem; font-size: 1.375rem; line-height: 1.2; }
   .bande:not([data-ouverte=true]) .bande-texte { top: 0; display: flex; align-items: center; padding: 1rem .25rem; font-size: 1.125rem; line-height: 1.1; writing-mode: vertical-rl; rotate: 180deg; background: linear-gradient(90deg, rgb(17 17 20 / .35), rgb(17 17 20 / .35)), linear-gradient(0deg, transparent 30%, rgb(17 17 20 / .75)); }
 }
+
+/* Entrée du site (Intro.astro) : voiture dans l'ombre, phares au xénon. Une seule image, éclairée par calques ; deux éclats par appel, jamais plus. */
+.logo-revkit { display: inline-flex; align-items: baseline; font-family: var(--font-title); font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.logo-revkit svg { height: .7em; width: auto; margin-right: -.045em; overflow: visible; }
+.logo-revkit > span { transform: skewX(-10deg); transform-origin: 0 80%; }
+.aiguille { fill: var(--rk-accent); }
+
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #000; color: #FFFFFF; --rk-focus: #FFFFFF; }
+html[data-entre] .intro:not([data-etat]), html:has(#contenu:target) .intro:not([data-etat]) { display: none; }
+html:not([data-entre]):not(:has(#contenu:target)):has(.intro) { overflow: hidden; }
+.intro-entree { position: absolute; inset: 0; display: block; cursor: pointer; }
+.intro-entree:focus-visible { outline-offset: -6px; }
+.intro-nom { position: absolute; inset: calc(env(safe-area-inset-top) + 1.5svh) 0 auto; display: flex; justify-content: center; font-size: min(25vw, 27svh); color: #C9D2E3; animation: nom-eclaire 7s 2.2s infinite both; }
+.intro-voiture { --large: min(108vw, 134svh); position: absolute; bottom: -2svh; left: 50%; width: var(--large); aspect-ratio: 1490 / 870; margin-left: calc(var(--large) / -2); }
+.intro-voiture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.intro-voiture .ombre { filter: brightness(.17) saturate(.75); }
+.intro-voiture .reflet { top: 97%; transform: scaleY(-1); filter: brightness(.12) blur(3px); mask-image: linear-gradient(0deg, #000, transparent 45%); }
+.feux { position: absolute; inset: 0; animation: xenon 2.2s both, veille 7s 2.2s infinite; }
+.intro-voiture .lueur { filter: brightness(.95) saturate(.9); mask-image: radial-gradient(34% 46% at 11% 47%, #000, transparent), radial-gradient(34% 46% at 89% 46%, #000, transparent); }
+.intro-voiture .phares { filter: brightness(1.35) contrast(1.1); clip-path: polygon(5.2% 34.5%, 15.1% 41.1%, 17.6% 43.4%, 17.4% 47.4%, 10.2% 54.7%, 4.8% 53.1%, 5.2% 34.5%, 94.5% 33.3%, 84.7% 40.2%, 82.1% 42.8%, 82.3% 46.4%, 89.8% 54%, 95.3% 52.3%, 94.5% 33.3%); }
+.halo { position: absolute; width: 46%; aspect-ratio: 1; translate: -50% -50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(50% 1.6% at 50% 50%, rgb(190 215 255 / .8), transparent), radial-gradient(closest-side, rgb(244 249 255 / .95), rgb(170 202 255 / .5) 14%, rgb(96 146 255 / .16) 42%, transparent); }
+.halo-gauche { left: 10.4%; top: 46%; } .halo-droit { left: 89.6%; top: 45%; }
+.intro-invite { position: absolute; inset: auto 0 calc(env(safe-area-inset-bottom) + 3.25rem); text-align: center; font-size: 1.125rem; font-weight: 600; text-shadow: 0 0 12px #000, 0 0 4px #000; }
+.intro-credit { position: absolute; inset: auto 1rem calc(env(safe-area-inset-bottom) + .75rem); text-align: center; font-size: .75rem; color: #B9BEC9; text-shadow: 0 0 8px #000, 0 0 3px #000; pointer-events: none; }
+.intro-credit a { text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
+.eblouissement { position: absolute; inset: 0; background: var(--rk-surface); opacity: 0; pointer-events: none; }
+@media (max-aspect-ratio: 1/1) {
+  .intro-voiture { --large: 106vw; bottom: 30svh; }
+  .intro-nom { top: auto; bottom: calc(30svh + 59vw); font-size: 27vw; }
+}
+
+.intro[data-etat=appel] .feux { animation: appel .75s both; }
+.intro[data-etat=appel] .halo { animation: eblouir .6s .75s cubic-bezier(.6, 0, .9, .4) both; }
+.intro[data-etat=appel] .eblouissement { animation: blanc .4s .95s ease-in both; }
+.intro[data-etat=arrivee] { background: none; pointer-events: none; }
+.intro[data-etat=arrivee] > :not(.eblouissement) { display: none; }
+.intro[data-etat=arrivee] .eblouissement { animation: blanc .9s ease-out reverse both; }
+@keyframes xenon { 0%, 28% { opacity: 0; } 32% { opacity: .5; } 38% { opacity: .12; } 62% { opacity: .5; } 100% { opacity: .72; } }
+@keyframes veille { 0%, 78%, 100% { opacity: .72; } 81% { opacity: 1; } 84% { opacity: .08; } 88% { opacity: 1; } 92% { opacity: .08; } }
+@keyframes nom-eclaire { 0%, 78%, 100% { opacity: .55; } 81%, 88% { opacity: 1; } 84%, 92% { opacity: .3; } }
+@keyframes appel { 0% { opacity: .5; } 20%, 40% { opacity: 1; } 60% { opacity: .08; } 85%, 100% { opacity: 1; } }
+@keyframes eblouir { to { transform: scale(9); } }
+@keyframes blanc { from { opacity: 0; } to { opacity: 1; } }

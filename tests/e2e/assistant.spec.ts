@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('question, suite de conversation, avis', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#contenu');
   await page.getByRole('link', { name: 'Assistant' }).click();
   await page.getByRole('button', { name: 'Vidange Clio 5 TCe 100' }).click();
   const fil = page.getByRole('log');

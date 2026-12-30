@@ -42,6 +42,7 @@ Puis ouvrir http://localhost:4321.
 - **Photos par vue :** `node scripts/catalogue/vues.mjs` cherche avant, arrière, côté, intérieur, coffre et portes ouvertes sur Wikimedia Commons. Les scripts reprennent où ils se sont arrêtés ; compter plusieurs heures. Ne jamais en lancer deux à la fois : [Wikimedia limite les robots](https://w.wiki/4wJS).
 - **Coffre en 7 et 5 places :** `src/lib/coffres.ts`. **Autonomie et réservoirs :** `src/lib/autonomie.ts` (essence, diesel, GPL et hybride : calcul, plein ÷ consommation).
 - **Essais en vidéo :** `src/lib/essais.ts`. **Accessoires, boutiques Tesla et prix d’attelage :** `src/lib/accessoires.ts`, relevés le 29/12/2026.
+- **Entrée du site :** `src/components/Intro.astro`, montrée une fois par visite. Pour la revoir : nouvel onglet. **Logo :** `src/components/Logo.astro`.
 - **Mur de l’accueil :** `src/lib/vitrine.ts`, voitures les plus vendues d’abord, avec l’énergie de chacune et les sources. Photos et années viennent du catalogue.
 - **Tâches et pièces** (« changer les freins », vendeurs) : `src/lib/atelier.ts`, partagé par les fiches et l’assistant. Ce sont des liens de recherche : aucune référence ni compatibilité n’est affirmée. `?tache=freins` ouvre une fiche sur cette tâche.
 - **Zones à toucher** (moteur, freins, pneus, batterie, clim) : `src/lib/zones.ts`. Chaque vidéo indique la sienne avec `zone` dans le fichier de son modèle.
