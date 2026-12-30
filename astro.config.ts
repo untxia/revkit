@@ -3,6 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { champsManquants, editeur } from './src/lib/editeur';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as pwa } from '@vite-pwa/astro';
@@ -17,6 +18,8 @@ const site = process.env.PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` 
 // Un site public doit dire comment joindre son éditeur : mieux vaut un échec qu'une mise en ligne incomplète.
 if (process.env.VERCEL_ENV === 'production' && !process.env.EDITEUR_CONTACT)
   throw new Error('EDITEUR_CONTACT est vide : ajoutez l’adresse de contact affichée dans les mentions légales.');
+if (process.env.VERCEL_ENV === 'production' && champsManquants(editeur).length)
+  throw new Error(`Mentions légales incomplètes (src/lib/editeur.ts) : ${champsManquants(editeur).join(', ')}.`);
 
 export default defineConfig({
   site,
@@ -45,7 +48,6 @@ export default defineConfig({
       DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CLE_SUIVI: envField.string({ context: 'server', access: 'secret', optional: true, min: 12 }),
       CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true, min: 16 }),
-      EDITEUR_NOM: envField.string({ context: 'server', access: 'public', optional: true }),
       EDITEUR_CONTACT: envField.string({ context: 'server', access: 'public', optional: true }),
       YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },

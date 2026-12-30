@@ -1,6 +1,7 @@
 ---
-import { EDITEUR_CONTACT, EDITEUR_NOM } from 'astro:env/server';
+import { EDITEUR_CONTACT } from 'astro:env/server';
 import Page from '../layouts/Page.astro';
+import { editeur, lignesEditeur } from '../lib/editeur';
 
 export const prerender = true;
 const lien = 'underline underline-offset-2';
@@ -10,9 +11,15 @@ const lien = 'underline underline-offset-2';
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Mentions légales</h1>
     <div class="mt-8 max-w-prose space-y-4 [&_h2]:pt-5 [&_h2]:text-2xl [&_h2]:font-bold">
       <h2>Éditeur</h2>
-      {EDITEUR_NOM
-        ? <p>RevKit est édité à titre non professionnel par {EDITEUR_NOM}, également responsable de la publication.</p>
-        : <p>RevKit est édité par un particulier, à titre non professionnel. Comme le permet l’article 1-1 de la loi n° 2004-575 du 21 juin 2004, son identité n’est pas publiée ; elle est connue de l’hébergeur.</p>}
+      <p>RevKit est un site gratuit. Il est publié par :</p>
+      <dl class="space-y-2">
+        {lignesEditeur(editeur).map(([intitule, valeur]) => (
+          <div class="sm:flex sm:gap-4">
+            <dt class="text-muted sm:w-56 sm:shrink-0">{intitule}</dt>
+            <dd>{valeur || <strong>à compléter</strong>}</dd>
+          </div>
+        ))}
+      </dl>
       <p>Contact : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}</p>
       <h2>Hébergeur</h2>
       <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a class={lien} href="https://vercel.com" rel="noopener">vercel.com</a></p>
