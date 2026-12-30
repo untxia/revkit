@@ -1,10 +1,20 @@
 ---
-import { EDITEUR_CONTACT } from 'astro:env/server';
+import { EDITEUR_ADRESSE, EDITEUR_CONTACT, EDITEUR_TELEPHONE } from 'astro:env/server';
 import Page from '../layouts/Page.astro';
-import { editeur, lignesEditeur } from '../lib/editeur';
+import { editeur } from '../lib/editeur';
 
 export const prerender = true;
 const lien = 'underline underline-offset-2';
+const lignes = [
+  ['Nom', editeur.nom],
+  ['Nom commercial', editeur.nomCommercial],
+  ['Statut', editeur.statut],
+  ['SIREN', editeur.siren],
+  ['TVA', editeur.tva],
+  ['Adresse', EDITEUR_ADRESSE],
+  ['Téléphone', EDITEUR_TELEPHONE],
+  ['Directeur de la publication', editeur.directeur],
+];
 ---
 <Page titre="Mentions légales | RevKit" description="Éditeur, hébergeur et sources du site RevKit.">
   <div class="cadre max-w-225 pt-6">
@@ -13,10 +23,10 @@ const lien = 'underline underline-offset-2';
       <h2>Éditeur</h2>
       <p>RevKit est un site gratuit. Il est publié par :</p>
       <dl class="space-y-2">
-        {lignesEditeur(editeur).map(([intitule, valeur]) => (
+        {lignes.map(([intitule, valeur]) => (
           <div class="sm:flex sm:gap-4">
             <dt class="text-muted sm:w-56 sm:shrink-0">{intitule}</dt>
-            <dd>{valeur || <strong>à compléter</strong>}</dd>
+            <dd>{valeur || <strong>à renseigner avant la mise en ligne</strong>}</dd>
           </div>
         ))}
       </dl>

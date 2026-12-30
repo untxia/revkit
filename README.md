@@ -78,12 +78,13 @@ Variables à créer chez Vercel, jamais dans le code :
 
 | Nom | Rôle |
 |---|---|
-| `EDITEUR_CONTACT` | Adresse affichée dans les mentions légales. Obligatoire : sans elle, la construction échoue. |
+| `EDITEUR_CONTACT` | Courriel affiché dans les mentions légales. Obligatoire. |
+| `EDITEUR_ADRESSE`, `EDITEUR_TELEPHONE` | Affichés au même endroit. Obligatoires : s'il en manque un, la construction échoue et l'ancienne version reste en ligne. |
 | `DATABASE_URL` | Base Postgres de l'assistant (Neon, région Francfort). |
 | `CLE_SUIVI` | Mot de passe de `/suivi`, 12 caractères au moins. Sert aussi à compter une voix par personne. |
 | `CRON_SECRET` | Mot de passe du ménage quotidien, 16 caractères au moins. |
 | `YOUTUBE_API_KEY` | Recherche de vidéos sur les fiches et dans l'assistant. |
 
-Identité de la société : `src/lib/editeur.ts`. S'il manque un champ obligatoire, la construction du site public échoue et l'ancienne version reste en ligne.
+Le reste de l'identité (nom, statut, SIREN) est dans `src/lib/editeur.ts`.
 
 Publicité, affiliation ou abonnement : passer à l'offre payante de Vercel.
