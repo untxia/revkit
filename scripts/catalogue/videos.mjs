@@ -24,7 +24,7 @@ const chaines = lignes('chaines.txt').map((l) => l.split('|').map((x) => x.trim(
 const titres = lire(TITRES, {});
 if (!HORS) {
   if (!CLE) throw new Error('YOUTUBE_API_KEY manque dans .env');
-  await enParallele(chaines, 6, async ([id]) => {
+  await enParallele(chaines, 6, async ([id]) => { try {
     const c = titres[id] ?? { videos: [] }, tout = !c.date || Date.now() - c.date > MOIS, connus = new Set(tout ? [] : c.videos.map((v) => v[0])), neufs = [];
     for (let page = ''; page !== undefined; ) {
       const j = await api('playlistItems', { part: 'snippet', maxResults: 50, playlistId: `UU${id.slice(2)}`, ...(page && { pageToken: page }) });
@@ -33,7 +33,7 @@ if (!HORS) {
       page = lot.length ? j.nextPageToken : undefined;
     }
     titres[id] = { date: tout ? Date.now() : c.date, videos: tout ? neufs : [...neufs, ...c.videos] };
-  });
+  } catch (e) { console.log(id, e.message); } }); // quota atteint : les titres déjà lus restent
   fs.writeFileSync(TITRES, JSON.stringify(titres));
 }
 const vite = await createServer({ configFile: false, server: { middlewareMode: true, watch: null, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
@@ -54,8 +54,8 @@ if (process.argv.includes('--chercher') && !HORS) {
     if (rang < 0 || (!v.france && !v.version && v.debut >= 2001)) return [];
     const nom = `${v.marque} ${v.nom.replace(/[()]/g, ' ').replace(/\b(Type|depuis)\b/g, ' ')}`.replace(/\s+/g, ' ').trim();
     return [
-      ...(siens.some((l) => l.genre === 'essai') ? [] : [{ cle: `${v.slug} essai`, q: `essai ${nom}`, note: rang * 2 + (ancien ? 25 : 0) }]),
-      ...(neuf || ancien || v.version || siens.some((l) => l.genre !== 'essai') ? [] : [{ cle: `${v.slug} tuto`, q: `tuto changer ${nom}`, note: rang * 3 + (v.debut < 1995 || v.debut > 2020 ? 20 : 0) }]),
+      ...(siens.some((l) => l.genre === 'essai') ? [] : [{ cle: `${v.slug} essai`, q: `essai ${nom}`, note: 60 + rang * 2 + (ancien ? 25 : 0) }]),
+      ...(neuf || ancien || v.version || siens.some((l) => l.genre !== 'essai') ? [] : [{ cle: `${v.slug} tuto`, q: `tuto changer remplacer ${nom}`, note: rang * 3 + (v.debut < 1995 || v.debut > 2020 ? 20 : 0) }]),
     ];
   }).filter((x) => !recherches[x.cle]).sort((x, y) => x.note - y.note);
   console.log(file.length, 'recherches utiles, 90 aujourd’hui');

@@ -10,10 +10,10 @@ Site Astro 7 + Tailwind 4, React seulement pour la phrase de recherche et l'assi
 - Sportives, versions (GTI, RS) et voitures oubliées : `scripts/catalogue/sportives.mjs`, à lancer après `ecrire.py` ; listes à la main dans `sportives_*.txt` et `oubliees.txt`. Filtres : `src/lib/categories.ts`. Crash-tests : `src/crashtests.json`. Futures sorties : `src/lib/avenir.ts`. Achat : `src/lib/achat.ts`.
 - Un seul script Wikimedia à la fois, avec des pauses (https://w.wiki/4wJS).
 - Vraies voitures en 3D : `src/modeles3d.json`, généré par `scripts/catalogue/modeles3d.mjs` (lecteur Sketchfab, au clic) ; mauvais modèle : `modeles3d_refuses.json`.
-- Photos par vue : `src/vues.json`, généré par `scripts/catalogue/vues.mjs`.
+- Photos par vue : `src/vues.json`, généré par `scripts/catalogue/vues.mjs`, puis `vues.mjs --chercher`.
 - Toute photo affiche son auteur et sa licence.
 - Ne jamais inventer une donnée de véhicule ou une vidéo : citer une source, ou laisser le champ facultatif vide.
-- Essais et tutos par voiture : `src/videos.json`, généré par `scripts/catalogue/videos.mjs` (règles : `src/lib/videos.ts`, chaînes : `chaines.txt`, refus : `videos_refusees.txt`).
+- Essais et tutos par voiture : `src/videos.json`, généré par `scripts/catalogue/videos.mjs` (règles : `src/lib/videos.ts`, noms de code : `src/lib/generations.ts`, chaînes : `chaines.txt`, refus : `videos_refusees.txt`).
 - Rien de YouTube ni de Sketchfab ne se charge avant un clic.
 - Une nouvelle page `.astro` doit exporter `prerender = true` ; seul `src/pages/api/` tourne sur le serveur.
 - Assistant dans `src/lib/assistant/` : interne, sans LLM ; seul `internet.ts` appelle l'extérieur. Il n'apprend que des mots vers des thèmes existants, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
