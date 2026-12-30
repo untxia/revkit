@@ -1,0 +1,6 @@
+{
+  "marque": "Rossion",
+  "modeles": [
+    {"slug":"rossion-q1","nom":"Q1","debut":2008,"wikipedia":"Rossion Q1","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Rossion_Q1.JPG/960px-Rossion_Q1.JPG","largeur":960,"hauteur":613,"page":"https://commons.wikimedia.org/wiki/File:Rossion_Q1.JPG","auteur":"Sir Stig","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

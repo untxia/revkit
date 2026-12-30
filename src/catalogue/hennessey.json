@@ -1,0 +1,8 @@
+{
+  "marque": "Hennessey",
+  "modeles": [
+    {"slug":"hennessey-venom-f5","nom":"Venom F5","debut":2021,"wikipedia":"Hennessey Venom F5","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/2022_Hennessey_Venom_F5_Roadster_6.6_Front.jpg/960px-2022_Hennessey_Venom_F5_Roadster_6.6_Front.jpg","largeur":960,"hauteur":481,"page":"https://commons.wikimedia.org/wiki/File:2022_Hennessey_Venom_F5_Roadster_6.6_Front.jpg","auteur":"Vauxford","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"hennessey-venom-f5-revolution","nom":"Venom F5 Revolution","debut":2023,"wikipedia":"Hennessey Venom F5 Revolution","france":false,"moteurs":[]},
+    {"slug":"hennessey-venom-gt","nom":"Venom GT","debut":2011,"fin":2017,"wikipedia":"Hennessey Venom GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Hennessey_Venom_GT.JPG/960px-Hennessey_Venom_GT.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Hennessey_Venom_GT.JPG","auteur":"Mystfire","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]}
+  ]
+}

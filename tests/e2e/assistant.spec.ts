@@ -5,8 +5,10 @@ test('question, suite de conversation, avis', async ({ page }) => {
   await page.getByRole('link', { name: 'Assistant' }).click();
   await page.getByRole('button', { name: 'Vidange Clio 5 TCe 100' }).click();
   const fil = page.getByRole('log');
-  await expect(fil.getByRole('link', { name: /Fiche Renault Clio/ })).toHaveAttribute('href', '/modeles/renault-clio-5');
+  // La toute première question crée la mémoire de l'assistant : 4 à 5 s, une seule fois par dossier de données.
+  await expect(fil.getByRole('link', { name: /Fiche Renault Clio/ })).toHaveAttribute('href', '/modeles/renault-clio-5', { timeout: 15000 });
   await expect(fil.getByRole('link', { name: /YouTube/ }).first()).toBeVisible();
+  await expect(fil.getByRole('link', { name: /Google Shopping : Filtre à huile/ })).toHaveAttribute('href', /Renault\+Clio\+V/);
   await expect(page.getByLabel('Votre question')).toBeFocused();
   const avis = page.waitForResponse('**/api/avis');
   await fil.getByRole('button', { name: 'Oui' }).click();

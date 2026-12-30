@@ -1,0 +1,6 @@
+{
+  "marque": "Neckar",
+  "modeles": [
+    {"slug":"neckar-st-trop","nom":"St Trop","debut":1964,"fin":1966,"wikipedia":"Neckar St Trop","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Neckar_St_Trop.jpg/960px-Neckar_St_Trop.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Neckar_St_Trop.jpg","auteur":"Webby rr","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

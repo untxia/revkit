@@ -1,0 +1,8 @@
+{
+  "marque": "Buick",
+  "modeles": [
+    {"slug":"buick-grand-national","nom":"Grand National","debut":1982,"fin":1987,"wikipedia":"Buick Grand National","version":true,"france":false,"moteurs":[]},
+    {"slug":"buick-reatta","nom":"Reatta","debut":1988,"fin":1991,"wikipedia":"Buick Reatta","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Buick_Reatta_coupe.jpg/960px-Buick_Reatta_coupe.jpg","largeur":960,"hauteur":446,"page":"https://commons.wikimedia.org/wiki/File:Buick_Reatta_coupe.jpg","auteur":"IFCAR","licence":"Public domain"},"moteurs":[]},
+    {"slug":"buick-riviera","nom":"Riviera","debut":1949,"fin":1999,"wikipedia":"Buick Riviera","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/1965_Buick_Riviera_%2814344695097%29_%28cropped%29.jpg/960px-1965_Buick_Riviera_%2814344695097%29_%28cropped%29.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:1965_Buick_Riviera_(14344695097)_(cropped).jpg","auteur":"Greg Gjerdingen from Willmar, USA","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

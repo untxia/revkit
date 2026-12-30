@@ -1,0 +1,6 @@
+{
+  "marque": "Eunos",
+  "modeles": [
+    {"slug":"eunos-cosmo","nom":"Cosmo","debut":1990,"fin":1996,"wikipedia":"Eunos Cosmo","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/EUNOS_COSMO_3rotor.jpg/960px-EUNOS_COSMO_3rotor.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:EUNOS_COSMO_3rotor.jpg","auteur":"名古屋太郎","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

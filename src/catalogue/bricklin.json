@@ -1,0 +1,6 @@
+{
+  "marque": "Bricklin",
+  "modeles": [
+    {"slug":"bricklin-sv-1","nom":"SV-1","debut":1974,"fin":1976,"wikipedia":"Bricklin SV-1","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bricklin_SV-1_AMI.jpg/960px-Bricklin_SV-1_AMI.jpg","largeur":960,"hauteur":706,"page":"https://commons.wikimedia.org/wiki/File:Bricklin_SV-1_AMI.jpg","auteur":"Thomas doerfer","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

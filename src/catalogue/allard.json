@@ -1,0 +1,7 @@
+{
+  "marque": "Allard",
+  "modeles": [
+    {"slug":"allard-j1","nom":"J1","debut":1946,"fin":1947,"wikipedia":"Allard J1","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/1946_Allard_J1_%22White_Challenger%22_Monterey_2011_M.Miwa.jpg/960px-1946_Allard_J1_%22White_Challenger%22_Monterey_2011_M.Miwa.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:1946_Allard_J1_%22White_Challenger%22_Monterey_2011_M.Miwa.jpg","auteur":"Motohide Miwa from USA","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"allard-j2","nom":"J2","debut":1949,"fin":1951,"wikipedia":"Allard J2","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/1951_Allard_J2_Knebworth_OldtimerFest_August_2010.jpg/960px-1951_Allard_J2_Knebworth_OldtimerFest_August_2010.jpg","largeur":960,"hauteur":454,"page":"https://commons.wikimedia.org/wiki/File:1951_Allard_J2_Knebworth_OldtimerFest_August_2010.jpg","auteur":"Charles01","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

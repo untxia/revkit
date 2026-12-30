@@ -1,0 +1,6 @@
+{
+  "marque": "Drako",
+  "modeles": [
+    {"slug":"drako-gte","nom":"GTE","debut":2019,"fin":2019,"wikipedia":"Drako GTE","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Drako_Motors%27_Drako_GTE.png/960px-Drako_Motors%27_Drako_GTE.png","largeur":960,"hauteur":684,"page":"https://commons.wikimedia.org/wiki/File:Drako_Motors%27_Drako_GTE.png","auteur":"Dgd2005","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

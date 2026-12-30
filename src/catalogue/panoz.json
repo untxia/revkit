@@ -1,0 +1,8 @@
+{
+  "marque": "Panoz",
+  "modeles": [
+    {"slug":"panoz-aiv-roadster","nom":"AIV Roadster","debut":2000,"fin":2000,"wikipedia":"Panoz AIV Roadster","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Panoz_Roadster.jpg/960px-Panoz_Roadster.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:Panoz_Roadster.jpg","auteur":"Nate Grigg","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]},
+    {"slug":"panoz-avezzano","nom":"Avezzano","debut":2017,"fin":2017,"wikipedia":"Panoz Avezzano","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Panoz_Avezzano_racecar_2_%28cropped%29.jpg/960px-Panoz_Avezzano_racecar_2_%28cropped%29.jpg","largeur":960,"hauteur":623,"page":"https://commons.wikimedia.org/wiki/File:Panoz_Avezzano_racecar_2_(cropped).jpg","auteur":"MIDWST.BLUR","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"panoz-esperante","nom":"Esperante","debut":2000,"fin":2007,"wikipedia":"Panoz Esperante","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Panoz_Esperante_front_quarter.jpg/960px-Panoz_Esperante_front_quarter.jpg","largeur":960,"hauteur":718,"page":"https://commons.wikimedia.org/wiki/File:Panoz_Esperante_front_quarter.jpg","auteur":"User:BillWeiss","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

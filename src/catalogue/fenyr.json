@@ -1,0 +1,6 @@
+{
+  "marque": "Fenyr",
+  "modeles": [
+    {"slug":"fenyr-supersport","nom":"SuperSport","debut":2015,"wikipedia":"Fenyr SuperSport","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Fenyr_Supersport_II_Genf_2018.jpg/960px-Fenyr_Supersport_II_Genf_2018.jpg","largeur":960,"hauteur":484,"page":"https://commons.wikimedia.org/wiki/File:Fenyr_Supersport_II_Genf_2018.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

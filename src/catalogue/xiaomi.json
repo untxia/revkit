@@ -1,0 +1,6 @@
+{
+  "marque": "Xiaomi",
+  "modeles": [
+    {"slug":"xiaomi-su7","nom":"SU7","debut":2023,"wikipedia":"Xiaomi SU7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Xiaomi_SU7_Max_001.jpg/960px-Xiaomi_SU7_Max_001.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Max_001.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "marque": "Mitsuoka",
+  "modeles": [
+    {"slug":"mitsuoka-himiko","nom":"Himiko","debut":2009,"wikipedia":"Mitsuoka Himiko","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Mitsuoka_Himiko_Roadster_%282014%29_1Y7A6208.jpg/960px-Mitsuoka_Himiko_Roadster_%282014%29_1Y7A6208.jpg","largeur":960,"hauteur":760,"page":"https://commons.wikimedia.org/wiki/File:Mitsuoka_Himiko_Roadster_(2014)_1Y7A6208.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"mitsuoka-orochi","nom":"Orochi","debut":2006,"fin":2014,"wikipedia":"Mitsuoka Orochi","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Mitsuoka_car_2.jpg/960px-Mitsuoka_car_2.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Mitsuoka_car_2.jpg","auteur":"Pvcba","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

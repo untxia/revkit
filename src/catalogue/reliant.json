@@ -1,0 +1,6 @@
+{
+  "marque": "Reliant",
+  "modeles": [
+    {"slug":"reliant-scimitar","nom":"Scimitar","debut":1964,"fin":1986,"wikipedia":"Reliant Scimitar","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Reliant_Scimitar_GTE_%281975%29_-_14041277835.jpg/960px-Reliant_Scimitar_GTE_%281975%29_-_14041277835.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Reliant_Scimitar_GTE_(1975)_-_14041277835.jpg","auteur":"SG2012","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "marque": "Ginetta",
+  "modeles": [
+    {"slug":"ginetta-f400","nom":"F400","debut":2010,"fin":2010,"wikipedia":"Ginetta F400","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Farbio_GTS.jpg/960px-Farbio_GTS.jpg","largeur":960,"hauteur":582,"page":"https://commons.wikimedia.org/wiki/File:Farbio_GTS.jpg","auteur":"Brian Snelson","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"ginetta-g4","nom":"G4","debut":1962,"fin":1962,"wikipedia":"Ginetta G4","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/GinettaG4.jpg/960px-GinettaG4.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:GinettaG4.jpg","auteur":"Liftarn","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]},
+    {"slug":"ginetta-g56","nom":"G56","debut":2021,"wikipedia":"Ginetta G56","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/-62%2C_2021_Ginetta_G56_GT4%2C_Grand_Touring_Open_class_%2852824800894%29.jpg/960px--62%2C_2021_Ginetta_G56_GT4%2C_Grand_Touring_Open_class_%2852824800894%29.jpg","largeur":960,"hauteur":768,"page":"https://commons.wikimedia.org/wiki/File:-62,_2021_Ginetta_G56_GT4,_Grand_Touring_Open_class_(52824800894).jpg","auteur":"Robert Yorde from Ohio, USA","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

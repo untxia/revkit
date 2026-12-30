@@ -1,0 +1,15 @@
+---
+import { caracteristiques } from '../lib/caracteristiques';
+import { COFFRES } from '../lib/coffres';
+interface Props { slug: string; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
+const { slug, scene = false, coffre = false } = Astro.props;
+const c = caracteristiques(slug);
+const sections = [
+  ...(scene ? [['scene', 'Voiture en 3D']] : []), ['photos', 'Photos'], ['atelier', 'Vidéos et pièces'], ['essais', 'Essais et crash-tests'], ['moteurs', 'Moteurs'], ['autonomie', 'Autonomie'],
+  ...(coffre || c.coffre || COFFRES[slug] ? [['coffre', 'Coffre']] : []), ...(c.longueur || c.largeur || c.hauteur || c.poids ? [['dimensions', 'Taille']] : []),
+  ['pneus', 'Pneus'], ['phares', 'Phares'], ['accessoires', 'Accessoires'], ['attelage', 'Attelage'], ['acheter', 'Acheter'],
+];
+---
+<nav aria-label="Dans cette fiche" class="cadre mt-2 flex gap-6 overflow-x-auto [scrollbar-width:none]">
+  {sections.map(([id, texte]) => <a href={`#${id}`} class="flex min-h-11 shrink-0 items-center font-semibold underline decoration-primary decoration-3 underline-offset-8 -outline-offset-3!">{texte}</a>)}
+</nav>

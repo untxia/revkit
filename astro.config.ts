@@ -27,7 +27,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: https://upload.wikimedia.org",
         "font-src 'self' data:",
-        'frame-src https://www.youtube-nocookie.com',
+        'frame-src https://www.youtube-nocookie.com https://sketchfab.com',
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
@@ -79,7 +79,7 @@ export default defineConfig({
         // La page 404 répond avec un statut 404, ce qui ferait échouer l'installation hors ligne.
         globIgnores: ['voitures/**', 'marques/**', 'suivi/**', '404.html'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
-        ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
+        ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/, /^tache$/],
         navigateFallback: null,
         runtimeCaching: [
           {

@@ -1,0 +1,6 @@
+{
+  "marque": "Aspid",
+  "modeles": [
+    {"slug":"aspid-ss","nom":"SS","debut":2008,"wikipedia":"Aspid SS","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Aspid_-_Flickr_-_Alan_D_%281%29.jpg/960px-Aspid_-_Flickr_-_Alan_D_%281%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Aspid_-_Flickr_-_Alan_D_(1).jpg","auteur":"Alan_D from Crawley, United Kingdom","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

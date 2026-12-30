@@ -1,0 +1,6 @@
+{
+  "marque": "Swallow",
+  "modeles": [
+    {"slug":"swallow-doretti","nom":"Doretti","debut":1954,"fin":1955,"wikipedia":"Swallow Doretti","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Swallow_Doretti_-_Flickr_-_exfordy_%281%29.jpg/960px-Swallow_Doretti_-_Flickr_-_exfordy_%281%29.jpg","largeur":960,"hauteur":669,"page":"https://commons.wikimedia.org/wiki/File:Swallow_Doretti_-_Flickr_-_exfordy_(1).jpg","auteur":"Brian Snelson from Hockley, Essex, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

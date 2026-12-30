@@ -1,0 +1,6 @@
+{
+  "marque": "Caterham",
+  "modeles": [
+    {"slug":"caterham-seven","nom":"Seven","debut":1973,"wikipedia":"Caterham Seven","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/1997_Caterham_Supersport.jpg/960px-1997_Caterham_Supersport.jpg","largeur":960,"hauteur":663,"page":"https://commons.wikimedia.org/wiki/File:1997_Caterham_Supersport.jpg","auteur":"Calreyn88","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

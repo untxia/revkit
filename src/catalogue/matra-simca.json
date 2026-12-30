@@ -1,0 +1,6 @@
+{
+  "marque": "Matra-Simca",
+  "modeles": [
+    {"slug":"matra-simca-bagheera","nom":"Bagheera","debut":1973,"fin":1980,"wikipedia":"Matra-Simca Bagheera","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Matra-Simca_Bagheera_5312888.jpg/960px-Matra-Simca_Bagheera_5312888.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Matra-Simca_Bagheera_5312888.jpg","auteur":"Reinhold Möller","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

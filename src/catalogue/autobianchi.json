@@ -1,0 +1,7 @@
+{
+  "marque": "Autobianchi",
+  "modeles": [
+    {"slug":"autobianchi-a112-abarth","nom":"A112 Abarth","debut":1971,"fin":1978,"wikipedia":"Autobianchi A112 Abarth","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Autobianchi_A112_Abarth_black_and_grey.JPG/960px-Autobianchi_A112_Abarth_black_and_grey.JPG","largeur":960,"hauteur":704,"page":"https://commons.wikimedia.org/wiki/File:Autobianchi_A112_Abarth_black_and_grey.JPG","auteur":"Corvettec6r","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"autobianchi-stellina","nom":"Stellina","debut":1963,"fin":1965,"wikipedia":"Autobianchi Stellina","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/a/af/Autobianchi_Stellina_spyder.jpg","largeur":960,"hauteur":576,"page":"https://commons.wikimedia.org/wiki/File:Autobianchi_Stellina_spyder.jpg","auteur":"Riceburner75","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,182 @@
+---
+import { PAR_PLAQUE, RAPPEL, estElectrique, tachesPour } from '../lib/atelier';
+import Lecteur from './Lecteur.astro';
+
+interface Props {
+  marque: string;
+  nom: string;
+  energies: string[];
+  /** Vidéos de cette voiture choisies par RevKit, avec les sujets qu'elles traitent. */
+  videos?: { titre: string; youtube: string; themes: string[] }[];
+}
+const { marque, nom, energies, videos = [] } = Astro.props;
+const electrique = estElectrique(marque, nom, energies);
+---
+<section id="atelier" class="scroll-mt-4" data-voiture={`${marque} ${nom}`} data-videos={JSON.stringify(videos)} aria-labelledby="atelier-titre">
+  <h2 id="atelier-titre" class="text-3xl font-bold tracking-tight sm:text-4xl">Que voulez-vous faire ?</h2>
+  <form class="mt-4 flex max-w-160 gap-2">
+    <input name="tache" aria-label="Ce que vous voulez faire" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Changer les freins" class="h-13 min-w-0 flex-1 rounded-full border-2 border-control bg-surface px-5 placeholder:text-muted" />
+    <button class="h-13 cursor-pointer rounded-full bg-primary px-6 font-semibold text-on-primary">Chercher</button>
+  </form>
+  <div id="taches" role="group" aria-label="Tâches courantes" class="mt-4 flex flex-wrap gap-2">
+    {tachesPour(electrique).map((t) => (
+      <button type="button" data-tache={t.id} aria-pressed="false" class="min-h-11 cursor-pointer rounded-full bg-bg px-4 py-2 text-left leading-tight font-semibold hover:bg-line aria-pressed:bg-primary aria-pressed:text-on-primary">{t.action}</button>
+    ))}
+  </div>
+  <p id="atelier-message" role="status" class="mt-3 empty:hidden"></p>
+
+  <div id="atelier-resultat" hidden class="mt-8 scroll-mt-4">
+    <h3 id="atelier-tache" class="text-2xl font-semibold sm:text-3xl"></h3>
+    <p id="atelier-prudence" class="mt-2 max-w-prose">Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.</p>
+    <h4 class="mt-6 font-title text-xl font-semibold">Vidéos</h4>
+    <ul id="atelier-videos" class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    <p class="mt-3 text-sm text-muted">Tutos choisis d’après leur titre, sans relecture de leur contenu. <a id="atelier-plus" class="inline-block py-1.5 text-ink underline underline-offset-2" target="_blank" rel="noopener">Plus de vidéos pour cette voiture, sur YouTube</a></p>
+    <h4 class="mt-8 font-title text-xl font-semibold">Pièces</h4>
+    <ul id="atelier-pieces" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"></ul>
+  </div>
+
+  <dialog id="piece" aria-labelledby="piece-nom" class="m-auto max-h-[92svh] w-[min(44rem,100vw)] max-w-none overflow-y-auto bg-surface p-5 text-ink backdrop:bg-ink/80 sm:rounded-ui sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="piece-nom" class="text-3xl font-bold tracking-tight"></h2>
+      <button type="button" data-fermer class="min-h-11 shrink-0 cursor-pointer rounded-full bg-bg px-5 font-semibold">Fermer</button>
+    </div>
+    <div id="piece-photo" class="mt-4 empty:hidden"></div>
+    <p id="piece-role" class="mt-4 max-w-prose"></p>
+    <h3 class="mt-6 text-xl font-semibold">Les types qui existent</h3>
+    <dl id="piece-types" class="mt-2"></dl>
+    <h3 class="mt-6 text-xl font-semibold">À vérifier avant d’acheter</h3>
+    <p id="piece-verifier" class="mt-2 max-w-prose"></p>
+    <h3 class="mt-6 text-xl font-semibold">Prix et vendeurs</h3>
+    <p id="piece-vendeurs" class="mt-3 flex flex-wrap gap-2"></p>
+    <p class="mt-3 text-sm">Avec votre plaque : {PAR_PLAQUE.map((v, i) => <>{i > 0 && ', '}<a class="inline-block py-1.5 font-semibold underline underline-offset-2" href={v.url} target="_blank" rel="noopener">{v.nom}</a></>)}</p>
+    <p class="mt-1 text-sm text-muted">{RAPPEL}</p>
+  </dialog>
+</section>
+<Lecteur />
+<script>
+  import { estTache, lireTache, rechercheVideos, tache, vendeurs, type IdTache } from '../lib/atelier';
+  import { theme } from '../lib/assistant/themes';
+  import { PIECES_DETACHEES, photoPiece } from '../lib/pieces';
+  import type { Photo } from '../lib/recherche';
+  import { tutosPour } from '../lib/tutos';
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const racine = $('#atelier');
+  const videos: { titre: string; youtube: string; themes: string[] }[] = JSON.parse(racine.dataset.videos!);
+  const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-tache]')];
+  const dialogue = $<HTMLDialogElement>('#piece');
+  let active: IdTache | undefined;
+
+  function el<K extends keyof HTMLElementTagNameMap>(nom: K, classe = '', ...contenu: (Node | string)[]) {
+    const e = document.createElement(nom);
+    e.className = classe;
+    e.append(...contenu);
+    return e;
+  }
+  function lien(texte: string, url: string, classe: string, precision = '') {
+    const a = el('a', classe, texte);
+    Object.assign(a, { href: url, target: '_blank', rel: 'noopener' });
+    if (precision) a.append(el('span', 'sr-only', precision));
+    return a;
+  }
+  function image(p: Photo, classe: string) {
+    const i = el('img', classe);
+    Object.assign(i, { src: p.src, width: p.largeur, height: p.hauteur, alt: '', loading: 'lazy', decoding: 'async' });
+    return i;
+  }
+  const credit = (p: Photo) => el('p', 'mt-1 text-xs text-muted wrap-anywhere', 'Photo : ', lien(p.auteur, p.page, 'underline underline-offset-2'), ', ', p.lienLicence ? lien(p.licence, p.lienLicence, 'underline underline-offset-2') : p.licence);
+
+  function dire(texte: string, aide = false) {
+    $('#atelier-message').replaceChildren(texte);
+    if (!aide) return;
+    const a = el('a', 'font-semibold underline underline-offset-2', 'Demander à l’assistant');
+    a.href = '/assistant';
+    $('#atelier-message').append(' ', a);
+  }
+
+  /** Année et moteur choisis, donnés par la fiche. */
+  const voiture = () => [racine.dataset.voiture, racine.dataset.precis].filter(Boolean).join(' ');
+
+  function carteVideo(v: { youtube: string; titre: string }, sous: string) {
+    const b = el('button', 'group flex aspect-video w-full cursor-pointer flex-col justify-between rounded-2xl bg-ink p-4 text-left text-surface transition-colors hover:bg-primary sm:p-5');
+    b.type = 'button';
+    b.dataset.lire = v.youtube;
+    b.dataset.titre = v.titre;
+    const rond = el('span', 'grid size-13 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-110');
+    rond.innerHTML = '<svg viewBox="0 0 24 24" class="ml-0.5 size-6" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+    b.append(rond, el('span', '', el('span', 'block font-title text-xl leading-tight font-semibold', v.titre), el('span', 'mt-1 block text-sm', sous)));
+    return el('li', '', b);
+  }
+  function cartePiece(nom: string) {
+    const p = photoPiece(nom), n = PIECES_DETACHEES[nom].types.length;
+    const b = el('button', 'group block w-full cursor-pointer text-left');
+    b.type = 'button';
+    b.dataset.piece = nom;
+    const cadre = el('span', 'grid aspect-4/3 place-items-center overflow-hidden rounded-2xl bg-bg p-4 text-center font-title text-lg font-semibold text-muted');
+    if (p) { cadre.classList.remove('p-4'); cadre.append(image(p, 'size-full object-cover transition-transform duration-500 group-hover:scale-105')); }
+    else cadre.append('Pas encore de photo');
+    b.append(cadre, el('span', 'mt-2 block font-title text-lg leading-tight font-semibold', nom), el('span', 'block text-sm underline underline-offset-2', `Voir les ${n} types`));
+    const li = el('li', 'min-w-0', b);
+    if (p) li.append(credit(p));
+    return li;
+  }
+
+  function montrer(id: IdTache) {
+    active = id;
+    const t = tache(id), v = voiture();
+    for (const b of boutons) b.setAttribute('aria-pressed', String(b.dataset.tache === id));
+    $('#atelier-tache').textContent = t.action;
+    $('#atelier-prudence').hidden = !theme(id).prudence;
+    $('#atelier-videos').replaceChildren(
+      ...videos.filter((x) => x.themes.includes(id)).map((x) => carteVideo(x, 'Pour votre modèle')),
+      ...tutosPour(racine.dataset.voiture!, id).map((x) => carteVideo(x, `${x.exact ? 'Pour votre modèle' : 'Méthode générale'}, par ${x.chaine}`)),
+    );
+    $<HTMLAnchorElement>('#atelier-plus').href = rechercheVideos(v, id);
+    $('#atelier-pieces').replaceChildren(...t.pieces.map(cartePiece));
+    $('#atelier-resultat').hidden = false;
+    dire('');
+  }
+  function ouvrirPiece(nom: string) {
+    const p = PIECES_DETACHEES[nom], ph = photoPiece(nom);
+    $('#piece-nom').textContent = nom;
+    $('#piece-photo').replaceChildren(...(ph ? [image(ph, 'max-h-80 w-full rounded-2xl bg-bg object-contain'), credit(ph)] : []));
+    $('#piece-role').textContent = p.role;
+    $('#piece-types').replaceChildren(...p.types.map((t) => el('div', 'border-t border-line py-3', el('dt', 'font-semibold', t.nom), el('dd', '', t.texte))));
+    $('#piece-verifier').textContent = p.verifier;
+    $('#piece-vendeurs').replaceChildren(...vendeurs(voiture(), nom).map((x) => lien(x.nom, x.url, 'grid min-h-12 place-items-center rounded-full bg-primary px-5 font-semibold text-on-primary', ` : ${nom}, nouvel onglet`)));
+    dialogue.showModal();
+    dialogue.scrollTop = 0;
+  }
+
+  racine.addEventListener('click', (e) => {
+    const cible = e.target as Element;
+    const id = cible.closest<HTMLElement>('[data-tache]')?.dataset.tache;
+    const piece = cible.closest<HTMLElement>('[data-piece]')?.dataset.piece;
+    if (estTache(id)) montrer(id);
+    if (piece) ouvrirPiece(piece);
+    if (cible === dialogue || cible.closest('[data-fermer]')) dialogue.close();
+  });
+  racine.querySelector('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = lireTache(new FormData(e.currentTarget as HTMLFormElement).get('tache') as string);
+    if (id && boutons.some((b) => b.dataset.tache === id)) {
+      montrer(id);
+      $('#atelier-resultat').scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    active = undefined;
+    $('#atelier-resultat').hidden = true;
+    for (const b of boutons) b.setAttribute('aria-pressed', 'false');
+    if (id) dire(`${tache(id).action} : une voiture électrique n’en a pas besoin.`);
+    else dire('Je n’ai pas reconnu cette tâche. Choisissez-en une ci-dessus, ou posez la question autrement.', true);
+  });
+  // La fiche a changé d'année ou de moteur : les recherches suivent.
+  racine.addEventListener('precis', () => { if (active) montrer(active); });
+
+  const demandee = new URLSearchParams(location.search).get('tache');
+  const connue = boutons.some((b) => b.dataset.tache === demandee);
+  // Toujours une tâche ouverte : on voit tout de suite à quoi ressemblent les vidéos et les pièces.
+  montrer(connue && estTache(demandee) ? demandee : 'freins');
+  // Venu de l'accueil avec une tâche : aller à la réponse, après les scripts de la fiche.
+  if (connue) addEventListener('load', () => $('#atelier-resultat').scrollIntoView());
+</script>

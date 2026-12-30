@@ -1,0 +1,156 @@
+---
+/**
+ * Haut d'une fiche. Voiture découpée : décor sombre, marque et nom en lettres de métal qui dépassent en haut, voiture devant.
+ * Sinon : la photo entière, son double flou en fond, et le nom et les chiffres posés devant.
+ * La teinte du texte vient de la photo ; sans script ou sans photo, il reste clair sur fond sombre.
+ */
+import { createHash } from 'node:crypto';
+import MASQUES from '../masques.json';
+import { LOGOS } from '../lib/logos';
+import { avecUnite, caracteristiques, metres, plage } from '../lib/caracteristiques';
+import type { Photo } from '../lib/recherche';
+
+interface Props { slug: string; marque: string; nom: string; periode: string; photo?: Photo; autonomie?: string; coffre?: string; /** Pour les scripts de la fiche. */ idPeriode?: string }
+const { slug, marque, nom, periode, photo: p, autonomie, coffre, idPeriode } = Astro.props;
+const c = caracteristiques(slug);
+/** Cadre de la voiture dans la photo, en parts de sa taille. Le masque est dans `public/masques` (scripts/catalogue/detourer.py). */
+const decoupe = (MASQUES as Record<string, { photo: string; cadre: number[]; teinte?: number }>)[slug];
+// Une découpe faite sur une autre photo ne va pas : `photo` est l'empreinte de celle qui a servi.
+const masque = p && decoupe?.photo === createHash('sha1').update(p.src).digest('hex').slice(0, 8) ? decoupe : undefined;
+const [x0, y0, x1, y1] = masque ? masque.cadre : [0, 0, 1, 1];
+const logo = LOGOS[marque];
+const [, base, precision] = nom.match(/^(.*?)(?: \((.*)\))?$/)!;
+const source = p && { src: p.src, srcset: p.src.includes('/960px-') ? `${p.src.replace('/960px-', '/500px-')} 500w, ${p.src} 960w` : undefined, sizes: '(min-width: 64rem) 70vw, 100vw', width: p.largeur, height: p.hauteur, decoding: 'async' as const };
+const petite = p?.src.replace('/960px-', '/500px-');
+/** « Sortie : 2024 », ou « 2012 – 2019 » quand elle n'est plus produite. */
+const sortie = periode.startsWith('depuis ') ? `Sortie : ${periode.slice(7)}` : periode.replace(' à ', ' – ');
+const chiffres = ([
+  [autonomie?.startsWith('≈') ? 'Autonomie, un plein' : 'Autonomie', autonomie], ['Longueur', c.longueur && metres(c.longueur)], ['Poids', c.poids && plage(c.poids, 'kg')],
+  ['Puissance', c.puissance && c.puissance.length < 24 ? avecUnite(c.puissance, 'ch') : undefined], ['Vitesse', c.vitesse && plage(c.vitesse, 'km/h')], ['Coffre', coffre],
+] as const).filter((x) => x[1]);
+---
+{masque && p ? (
+  <header id="entete" data-teinte={masque.teinte} data-forme={((x1 - x0) * p.largeur) / ((y1 - y0) * p.hauteur)} class="entete-3d">
+    <div class="decor" aria-hidden="true"><img src={petite} alt="" decoding="async" /></div>
+    <h1 class="titre-3d" data-plan="2">
+      <span class="ligne-marque" data-ligne>
+        {logo && (
+          <svg class="logo-3d" viewBox={`${logo.cadre[0] - 6} ${logo.cadre[1] - 5} ${logo.cadre[2] + 12} ${logo.cadre[3] + 16}`} aria-hidden="true">
+            <defs><linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" class="metal-1" /><stop offset=".38" class="metal-2" /><stop offset=".52" class="metal-3" /><stop offset="1" class="metal-2" /></linearGradient></defs>
+            {[10, 8.5, 7, 5.5, 4, 2.5, 1].map((n) => <path d={logo.trace} transform={`translate(${n * 0.35} ${n})`} class="logo-cote" />)}
+            <path d={logo.trace} class="logo-neon" /><path d={logo.trace} fill="url(#metal)" />
+          </svg>
+        )}
+        <span class="metal" data-t={marque}>{marque}</span>{' '}
+      </span>
+      <span class="ligne-nom" data-ligne><span class="metal" data-t={base}>{base}</span></span>
+      {precision && <span class="sr-only">{` (${precision})`}</span>}
+    </h1>
+    <div class="voiture-3d" data-plan="1">
+      <svg viewBox={`${x0 * p.largeur} ${y0 * p.hauteur} ${(x1 - x0) * p.largeur} ${(y1 - y0) * p.hauteur}`} role="img" aria-label={`${marque} ${nom}, photo réelle`}>
+        <mask id="silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width={p.largeur} height={p.hauteur}><image href={`/masques/${slug}.webp`} width={p.largeur} height={p.hauteur} preserveAspectRatio="none" /></mask>
+        <image href={p.src} width={p.largeur} height={p.hauteur} preserveAspectRatio="none" mask="url(#silhouette)" />
+      </svg>
+    </div>
+    <div class="pied-3d" data-plan="3">
+      <p class="sortie" aria-hidden="true"><span class="metal" data-t={sortie}>{sortie}</span>{precision && <span class="precision-3d">{precision}</span>}</p>
+      <p id={idPeriode} data-discret class="sr-only">{periode}</p>
+      {chiffres.length > 0 && <dl>{chiffres.map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+    </div>
+  </header>
+) : (
+<header id="entete" data-photo={petite} class="entete relative isolate overflow-hidden bg-ink text-surface">
+  {p && <img src={petite} alt="" aria-hidden="true" decoding="async" class="absolute inset-0 -z-20 size-full scale-125 object-cover opacity-70 blur-2xl" />}
+  <div class="grid grid-cols-1 lg:h-[clamp(28rem,calc(100svh-13.25rem),54rem)] lg:grid-rows-1">
+    <div data-plan="2" class="ombre-texte pointer-events-none relative z-2 px-5 pt-5 lg:col-start-1 lg:row-start-1 lg:self-start lg:pt-8 lg:pl-[max(2rem,calc((100vw-87.5rem)/2+2rem))]">
+      <h1 class:list={['teinte max-w-[11ch] leading-[.88]! font-extrabold tracking-[-.045em] wrap-anywhere', base.length > 12 ? 'text-[clamp(2.75rem,6.5vw,7rem)]' : 'text-[clamp(4rem,10vw,10.5rem)]']}>
+        <span class="mb-2 block text-[clamp(1.75rem,3.4vw,3.5rem)] leading-none tracking-[-.03em] text-surface">{marque}{' '}</span>{base}{precision && <span class="mt-3 block text-[clamp(1.25rem,2vw,2rem)] leading-tight tracking-tight">{` (${precision})`}</span>}
+      </h1>
+      <p id={idPeriode} class="mt-3 text-xl font-semibold first-letter:uppercase">{periode}</p>
+    </div>
+    {p ? (
+      <div data-plan="1" class="-mt-6 max-lg:row-start-2 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:flex lg:h-full lg:min-h-0 lg:items-end lg:justify-end">
+        <img {...source} alt={`${marque} ${nom}, photo réelle`} fetchpriority="high" class="photo-fondue h-auto w-full lg:h-full lg:w-auto lg:max-w-[78vw] lg:object-contain lg:object-right-bottom" />
+      </div>
+    ) : <p class="px-5 py-8 lg:col-start-1 lg:row-start-1 lg:self-center lg:justify-self-end lg:pr-20">Pas encore de photo réutilisable pour cette voiture.</p>}
+    {chiffres.length > 0 && (
+      <dl data-plan="3" class="ombre-texte relative z-4 -mt-5 grid grid-cols-2 gap-x-6 gap-y-3 px-5 pb-6 max-lg:row-start-3 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:flex lg:flex-wrap lg:gap-x-12 lg:self-end lg:px-[max(2rem,calc((100vw-87.5rem)/2+2rem))] lg:pb-7">
+        {chiffres.map(([k, x]) => <div><dt class="text-sm font-semibold">{k}</dt><dd class="teinte font-title text-2xl leading-tight font-bold lg:text-[clamp(1.6rem,2.2vw,2.5rem)]">{x}</dd></div>)}
+      </dl>
+    )}
+  </div>
+</header>
+)}
+{p && <p class="px-5 pt-2 text-xs text-muted lg:px-8">Photo : <a class="underline underline-offset-2" href={p.page} rel="noopener">{p.auteur}</a>, {p.lienLicence ? <a class="underline underline-offset-2" href={p.lienLicence} rel="noopener">{p.licence}</a> : p.licence}, Wikimedia Commons{masque && ', voiture découpée et décor ajouté'}{masque && logo && <>. <a class="underline underline-offset-2" href={logo.source} rel="noopener">Logo {marque}</a> : marque de son propriétaire</>}</p>}
+<script>
+  import { teinteDominante } from '../lib/teinte';
+  const entete = document.querySelector<HTMLElement>('#entete')!;
+
+  // La couleur la plus présente dans la photo donne sa teinte au texte, toujours assez claire pour être lue.
+  const colorer = (teinte: string) => { entete.style.setProperty('--teinte', teinte); entete.dataset.coloree = ''; };
+  if (entete.dataset.teinte) colorer(entete.dataset.teinte);
+  if (entete.dataset.photo) {
+    const i = new Image();
+    i.crossOrigin = 'anonymous';
+    i.onload = () => {
+      const t = Object.assign(document.createElement('canvas'), { width: 48, height: 32 });
+      const g = t.getContext('2d', { willReadFrequently: true });
+      if (!g) return;
+      g.drawImage(i, 0, 0, 48, 32);
+      const teinte = teinteDominante(g.getImageData(0, 0, 48, 32).data);
+      if (teinte !== undefined) colorer(String(teinte));
+    };
+    i.src = entete.dataset.photo;
+  }
+
+  // Chaque ligne du nom géant prend toute la largeur ; la voiture se cale devant le bas des lettres.
+  const titre = entete.querySelector<HTMLElement>('.titre-3d');
+  if (titre) {
+    const [ligneMarque, ligneNom] = titre.querySelectorAll<HTMLElement>('[data-ligne]');
+    const pied = entete.querySelector<HTMLElement>('.pied-3d')!;
+    const forme = Number(entete.dataset.forme);
+    const px = (nom: string, v: number) => entete.style.setProperty(nom, `${Math.round(v)}px`);
+    const ajuster = () => {
+      const large = matchMedia('(min-width: 64rem)').matches;
+      const l = entete.clientWidth, h = entete.clientHeight, place = l * (large ? 0.93 : 0.9);
+      const taille = (e: HTMLElement, max: number) => {
+        e.style.fontSize = '100px';
+        const ajuste = (place / e.offsetWidth) * 100, t = Math.min(max, ajuste);
+        e.style.fontSize = `${t}px`;
+        // Les noms courts sont élargis plutôt que laissés au milieu.
+        e.style.transform = `scaleX(${Math.min(1.5, ajuste / t)})`;
+        return t;
+      };
+      // Hauteur d'une majuscule : 0,7 fois la taille du texte.
+      const m = taille(ligneMarque, large ? h * 0.2 : l * 0.24) * 0.7;
+      const n = taille(ligneNom, large ? h * 0.5 : l * 0.5) * 0.7;
+      px('--bord', m * 0.62);
+      px('--cache', n * 0.5);
+      if (!large) return;
+      const bas = h - pied.offsetHeight * 0.84, nomEn = ligneNom.offsetTop + titre.offsetTop;
+      const hauteur = Math.min(bas - nomEn - n * 0.36, (l * 0.62) / forme);
+      px('--voiture', hauteur);
+      px('--bas', h - bas);
+      px('--descente', Math.max(0, bas - hauteur - nomEn - n * 0.5));
+    };
+    ajuster();
+    document.fonts.ready.then(ajuster);
+    addEventListener('resize', ajuster);
+  }
+
+  // Profondeur : le texte et la photo glissent un peu l'un devant l'autre avec la souris.
+  if (matchMedia('(hover: hover) and (min-width: 64rem) and (prefers-reduced-motion: no-preference)').matches) {
+    const plans = [...entete.querySelectorAll<HTMLElement>('[data-plan]')];
+    const bouger = (x: number, y: number) => {
+      for (const p of plans) {
+        const n = p.dataset.plan === '1' ? -7 : Number(p.dataset.plan) * 6;
+        p.style.transform = `translate3d(${x * n}px, ${y * n * 0.6}px, 0)`;
+      }
+    };
+    entete.addEventListener('pointermove', (e) => {
+      const r = entete.getBoundingClientRect();
+      bouger(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2);
+    });
+    entete.addEventListener('pointerleave', () => bouger(0, 0));
+  }
+</script>

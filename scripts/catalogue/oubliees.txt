@@ -1,0 +1,63 @@
+# Voitures récentes absentes de Wikidata sous leur titre français, relevées le 30/12/2026 dans les catégories « Automobile des années 1990 » à « 2020 » de Wikipédia.
+# marque | nom | article Wikipédia (fr) | début | fin (vide : encore produite) | sportive ou supercar (facultatif)
+Cupra|Born|Cupra Born|2021|
+Cupra|Raval|Cupra Raval|2026|
+Alfa Romeo|Tonale|Alfa Romeo Tonale|2022|
+Aston Martin|DBR22|Aston Martin DBR22|2022||supercar
+Aston Martin|DBS GT Zagato|Aston Martin DBS GT Zagato|2020|2020|supercar
+Aston Martin|Valen|Aston Martin Valen|2026||supercar
+Audi|A5 III|Audi A5 III|2024|
+Bentley|Continental GT II|Bentley Continental GT II|2017||sportive
+Bentley|Flying Spur I|Bentley Flying Spur I|2013|2019
+Bentley|Flying Spur II|Bentley Flying Spur II|2019|
+BMW|i3 (2026)|BMW i3 (2026)|2026|
+BMW|M5 (F90)|BMW M5 (F90)|2017|2023|sportive
+BMW|M5 (G90)|BMW M5 (G90)|2024||sportive
+BMW|Série 2 (F22/F23)|BMW Série 2 (F22/F23)|2013|2021
+BMW|Série 4 Gran Coupé II|BMW Série 4 Gran Coupé II|2021|
+BMW|X2 I|BMW X2 I|2018|2023
+Bugatti|Bolide|Bugatti Bolide|2024|2025|supercar
+Chevrolet|Aveo II|Chevrolet Aveo II|2011|
+Chevrolet|SS|Chevrolet SS|2013|2017|sportive
+Citroën|C3 Aircross II|Citroën C3 Aircross II|2024|
+Citroën|C4 SpaceTourer|Citroën C4 SpaceTourer|2013|2022
+Dacia|Spring I|Dacia Spring I|2021|2026
+Dacia|Spring II|Dacia Spring II|2026|
+Dacia|Striker|Dacia Striker|2026|
+DS|4 I|DS 4 I|2011|2018
+Ferrari|F12tdf|Ferrari F12tdf|2015|2017|supercar
+Ferrari|FXX|Ferrari FXX|2005|2007|supercar
+Fiat|Qubo|Fiat Qubo|2007|2024
+Honda|e:Ny1|Honda e:Ny1|2023|
+Hyundai|Kona II|Hyundai Kona II|2023|
+Jeep|Wagoneer S|Jeep Wagoneer S|2024|
+Lamborghini|Fenomeno|Lamborghini Fenomeno|2025||supercar
+Lamborghini|Invencible et Autentica|Lamborghini Invencible et Autentica|2024|2024|supercar
+Land Rover|Range Rover Evoque II|Land Rover Range Rover Evoque II|2018|
+Lynk & Co|Z20|Lynk & Co Z20|2024|
+Maserati|GranTurismo II|Maserati GranTurismo II|2023||sportive
+McLaren|750S|McLaren 750S|2023||supercar
+McLaren|GTS|McLaren GTS|2024||supercar
+McLaren|Sabre|McLaren Sabre|2020||supercar
+Mercedes-Benz|AMG PureSpeed|Mercedes-AMG PureSpeed|2024||supercar
+Mercedes-Benz|Classe G I|Mercedes-Benz Classe G I|1990|2018
+Mercedes-Benz|Classe G II|Mercedes-Benz Classe G II|2018|
+Mercedes-Benz|Classe GLA (Type 156)|Mercedes-Benz Classe GLA (Type 156)|2014|2020
+MG|3 III|MG 3 III|2024|
+MG|Cyberster|MG Cyberster|2024||sportive
+MG|HS II|MG HS II|2024|
+MG|TF|MG TF|2002|2011|sportive
+Morgan|Super 3|Morgan Super 3|2022||sportive
+Nissan|Pixo II|Nissan Pixo II|2026|
+Opel|Vectra GTS V8|Opel Vectra GTS V8|2004|2005|sportive
+Peugeot|3008 I|Peugeot 3008 I|2009|2020
+Peugeot|Rifter|Peugeot Rifter|2018|
+Porsche|911 GT1|Porsche 911 GT1|1996|1998|supercar
+Porsche|Cayenne Coupé|Porsche Cayenne Coupé|2019|
+Renault|Mégane R.S. 275 Trophy-R|Renault Mégane R.S. 275 Trophy-R|2014|2014|sportive
+Rolls-Royce|Ghost I|Rolls-Royce Ghost I|2010|2020
+Škoda|Peaq|Škoda Peaq|2026|
+Suzuki|Swift III|Suzuki Swift III|2016|2024
+Suzuki|Swift IV|Suzuki Swift IV|2023|
+Volkswagen|ID. Buzz|Volkswagen ID. Buzz|2022|
+Volkswagen|XL1|Volkswagen XL1|2013|2013

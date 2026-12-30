@@ -1,0 +1,7 @@
+{
+  "marque": "SCG",
+  "modeles": [
+    {"slug":"scg-003","nom":"003","debut":2018,"wikipedia":"SCG 003","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/2017-03-07_Geneva_Motor_Show_1307.JPG/960px-2017-03-07_Geneva_Motor_Show_1307.JPG","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:2017-03-07_Geneva_Motor_Show_1307.JPG","auteur":"Norbert Aepli, Switzerland","licence":"CC BY 4.0","lienLicence":"https://creativecommons.org/licenses/by/4.0"},"moteurs":[]},
+    {"slug":"scg-004","nom":"004","debut":2020,"wikipedia":"SCG 004","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/2020_Glickenhaus_SCG_004C_in_New_Canaan%2C_front_right_%28doors_open%29.jpg/960px-2020_Glickenhaus_SCG_004C_in_New_Canaan%2C_front_right_%28doors_open%29.jpg","largeur":960,"hauteur":668,"page":"https://commons.wikimedia.org/wiki/File:2020_Glickenhaus_SCG_004C_in_New_Canaan,_front_right_(doors_open).jpg","auteur":"Mr.choppers","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

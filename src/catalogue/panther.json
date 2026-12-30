@@ -1,0 +1,6 @@
+{
+  "marque": "Panther",
+  "modeles": [
+    {"slug":"panther-j-72","nom":"J.72","debut":1972,"fin":1981,"wikipedia":"Panther J.72","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Panther_J72_of_1972.JPG/960px-Panther_J72_of_1972.JPG","largeur":960,"hauteur":591,"page":"https://commons.wikimedia.org/wiki/File:Panther_J72_of_1972.JPG","auteur":"GTHO","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

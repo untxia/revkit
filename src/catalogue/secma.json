@@ -1,0 +1,7 @@
+{
+  "marque": "Secma",
+  "modeles": [
+    {"slug":"secma-f16","nom":"F16","debut":2008,"wikipedia":"Secma F16","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Secma_F16_Sport_-_Flickr_-_exfordy.jpg/960px-Secma_F16_Sport_-_Flickr_-_exfordy.jpg","largeur":960,"hauteur":691,"page":"https://commons.wikimedia.org/wiki/File:Secma_F16_Sport_-_Flickr_-_exfordy.jpg","auteur":"Brian Snelson from Hockley, Essex, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"secma-f16-turbo","nom":"F16 Turbo","debut":2016,"wikipedia":"Secma F16 Turbo","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/2016-03-01_Geneva_Motor_Show_G258.JPG/960px-2016-03-01_Geneva_Motor_Show_G258.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:2016-03-01_Geneva_Motor_Show_G258.JPG","auteur":"Ghoster","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

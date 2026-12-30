@@ -1,0 +1,6 @@
+{
+  "marque": "Siata",
+  "modeles": [
+    {"slug":"siata-daina","nom":"Daina","debut":1950,"fin":1958,"wikipedia":"Siata Daina","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/1951_Siata_Gran_Sport_%285986215701%29.jpg/960px-1951_Siata_Gran_Sport_%285986215701%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:1951_Siata_Gran_Sport_(5986215701).jpg","auteur":"dave_7 from Lethbridge, Canada","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

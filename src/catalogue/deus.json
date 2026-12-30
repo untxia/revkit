@@ -1,0 +1,6 @@
+{
+  "marque": "Deus",
+  "modeles": [
+    {"slug":"deus-vayanne","nom":"Vayanne","debut":2025,"wikipedia":"Deus Vayanne","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Deus_Vayanne%2C_front_NYIAS_2022.jpg/960px-Deus_Vayanne%2C_front_NYIAS_2022.jpg","largeur":960,"hauteur":580,"page":"https://commons.wikimedia.org/wiki/File:Deus_Vayanne,_front_NYIAS_2022.jpg","auteur":"Kevauto","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

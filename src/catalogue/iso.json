@@ -1,0 +1,6 @@
+{
+  "marque": "Iso",
+  "modeles": [
+    {"slug":"iso-grifo","nom":"Grifo","debut":1965,"fin":1974,"wikipedia":"Iso Grifo","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Iso_grifo.jpg/960px-Iso_grifo.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Iso_grifo.jpg","auteur":"Sottotono","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

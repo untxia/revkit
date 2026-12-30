@@ -29,6 +29,10 @@ const catalogue = defineCollection({
         debut: z.number().int(),
         /** Vide : encore produite selon Wikipédia. */
         fin: z.number().int().optional(),
+        /** `fin` est celle de la génération : celle de cette version n'est pas confirmée. */
+        finIncertaine: z.boolean().optional(),
+        /** Version d'un modèle (GTI, RS…) : `wikipedia` est l'article du modèle entier. */
+        version: z.boolean().optional(),
         /** Titre de l'article qui donne les années. Vide : années relevées dans les fichiers officiels. */
         wikipedia: z.string().optional(),
         /** Vrai si le modèle figure dans un fichier officiel français (2001-2015, ADEME). */

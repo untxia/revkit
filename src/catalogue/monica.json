@@ -1,0 +1,6 @@
+{
+  "marque": "Monica",
+  "modeles": [
+    {"slug":"monica-560","nom":"560","debut":1973,"fin":1975,"wikipedia":"Monica 560","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Monica_1973_vorne_schr%C3%A4g.JPG/960px-Monica_1973_vorne_schr%C3%A4g.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Monica_1973_vorne_schr%C3%A4g.JPG","auteur":"Buch-t","licence":"Public domain"},"moteurs":[]}
+  ]
+}

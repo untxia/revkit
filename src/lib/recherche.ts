@@ -1,4 +1,6 @@
 export type Moteur = { id: string; nom: string; energie: string; puissanceCh?: number; debut?: number; fin?: number };
+/** L'auteur et la licence doivent toujours être affichés. */
+export type Photo = { src: string; largeur: number; hauteur: number; page: string; auteur: string; licence: string; lienLicence?: string };
 export type Vehicule = {
   marque: string;
   /** « Clio V », sans la marque. */
@@ -9,9 +11,10 @@ export type Vehicule = {
   /** Vide : encore produite. */
   fin?: number;
   moteurs: Moteur[];
+  photo?: Photo;
 };
 export type Marque = { nom: string; slug: string };
-export type Choix = { lien: string; annee: string; moteur: string };
+export type Choix = { lien: string; annee: string; moteur: string; tache?: string };
 
 export const slug = (s: string) =>
   s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -49,5 +52,6 @@ export function changerAnnee(v: Vehicule, avant: Choix, annee: string): Choix {
 export function lienFiche(c: Choix): string {
   const q = new URLSearchParams({ annee: c.annee });
   if (c.moteur) q.set('moteur', c.moteur);
+  if (c.tache) q.set('tache', c.tache);
   return `${c.lien}?${q}`;
 }

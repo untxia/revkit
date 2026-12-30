@@ -1,0 +1,6 @@
+{
+  "marque": "Artega",
+  "modeles": [
+    {"slug":"artega-gt","nom":"GT","debut":2010,"fin":2012,"wikipedia":"Artega GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Artega_GT.jpg/960px-Artega_GT.jpg","largeur":960,"hauteur":576,"page":"https://commons.wikimedia.org/wiki/File:Artega_GT.jpg","auteur":"Zölle","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,182 @@
+---
+/** La voiture en détail : moteurs à ouvrir, dimensions, pneus, phares, sécurité. */
+import { autonomie } from '../lib/autonomie';
+import { avecUnite, caracteristiques, enLitres, lirePneu, metres, plage } from '../lib/caracteristiques';
+import { COFFRES } from '../lib/coffres';
+import type { Moteur } from '../lib/recherche';
+import { RELEVES } from '../lib/releves';
+
+interface Props { slug: string; moteurs: Moteur[]; /** Valeurs de la fiche faite à la main, prioritaires. */ coffreL?: number; electrique: boolean }
+const { slug, moteurs, coffreL, electrique } = Astro.props;
+const c = caracteristiques(slug);
+const r = RELEVES[slug];
+const auto = autonomie(slug, c, moteurs, electrique);
+const places = COFFRES[slug];
+const coffre = places?.configs ?? (coffreL || c.coffre ? [{ places: 'Volume', litres: coffreL ? `${coffreL} L` : enLitres(c.coffre!) }] : []);
+const energies = [...new Set(moteurs.map((m) => m.energie))];
+const wiki = c.article && `https://fr.wikipedia.org/wiki/${encodeURIComponent(c.article.replaceAll(' ', '_'))}`;
+
+type Ligne = [string, string | undefined];
+const remplies = (l: Ligne[]) => l.filter((x): x is [string, string] => !!x[1]);
+const detail = (m: Moteur) => {
+  const d = c.details?.[m.id];
+  return remplies([
+    ['Puissance', m.puissanceCh ? `${m.puissanceCh} ch` : undefined],
+    ['Énergie', m.energie],
+    ['Boîte de vitesses', d?.boites?.join(', ')],
+    ['Cylindrée', d?.cylindreeCm3 && plage(d.cylindreeCm3, 'cm³')],
+    ['Consommation', d?.consoL && plage(d.consoL, 'L/100 km')],
+    ['Consommation électrique', d?.consoKwh && plage(d.consoKwh, 'kWh/100 km')],
+    ['Autonomie électrique', d?.autonomieKm && plage(d.autonomieKm, 'km')],
+    ['Autonomie calculée', auto.calculs.find((x) => x.id === m.id)?.km],
+    ['CO₂', d?.co2 && plage(d.co2, 'g/km')],
+    ['Poids', d?.poidsKg && plage(d.poidsKg, 'kg')],
+    ['Puissance fiscale', d?.chevauxFiscaux && plage(d.chevauxFiscaux, 'CV')],
+    ['Années', m.debut ? `${m.debut} à ${m.fin}` : undefined],
+  ]);
+};
+const dimensions = remplies([
+  ['Longueur', c.longueur && metres(c.longueur)], ['Largeur', c.largeur && metres(c.largeur)], ['Hauteur', c.hauteur && metres(c.hauteur)],
+  ['Entre les roues', c.empattement && metres(c.empattement)], ['Poids', c.poids && plage(c.poids, 'kg')],
+]);
+const conduite = remplies([
+  ['Puissance', c.puissance && avecUnite(c.puissance, 'ch')], ['Couple', c.couple && avecUnite(c.couple, 'Nm')], ['Vitesse maximale', c.vitesse && plage(c.vitesse, 'km/h')], ['0 à 100 km/h', c.acceleration && plage(c.acceleration, 's')],
+  ['Consommation', c.conso && !/^0(,0)?$/.test(c.conso) ? avecUnite(c.conso, electrique ? 'kWh/100 km' : 'L/100 km') : undefined], ['Roues motrices', c.transmission], ['Boîtes de vitesses', c.boite],
+  ['Freins', c.freins], ['Suspension', c.suspension], ['Carrosserie', c.carrosserie], ['Euro NCAP', c.ncap === undefined ? undefined : `${c.ncap} étoile${c.ncap > 1 ? 's' : ''} sur 5${c.ncapAnnee ? ` (test ${c.ncapAnnee})` : ''}`],
+]);
+const pneus: { taille: string; note?: string }[] = r?.pneus ?? (c.pneus ?? []).map((taille) => ({ taille }));
+const exemple = pneus[0]?.taille ?? '205/55 R16';
+const lu = lirePneu(exemple);
+const phares = r?.phares ? [r.phares] : c.phares;
+---
+<div class="space-y-14">
+  <section id="moteurs" class="scroll-mt-4" aria-labelledby="t-moteurs">
+    <h2 id="t-moteurs" class="text-3xl font-bold tracking-tight sm:text-4xl">Moteurs</h2>
+    {moteurs.length > 0 ? (<>
+      <p class="mt-2">Touchez un moteur pour voir ses chiffres.</p>
+      {energies.map((e) => (<>
+        <h3 class="mt-6 text-xl font-semibold">{e}</h3>
+        <div class="mt-2 grid items-start gap-x-8 lg:grid-cols-2">
+          {moteurs.filter((m) => m.energie === e).map((m) => (
+            <details name="moteurs" data-moteur={m.id} data-nom={m.nom} class="group border-t border-line">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 font-title text-lg font-semibold group-open:text-primary [&::-webkit-details-marker]:hidden">
+                {m.nom}
+                <svg viewBox="0 0 24 24" class="size-5 shrink-0 transition-transform group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+              </summary>
+              <dl class="grid grid-cols-2 gap-x-6 gap-y-3 pb-5 sm:grid-cols-3">
+                {detail(m).map(([k, x]) => <div><dt class="text-sm text-muted">{k}</dt><dd class="font-semibold">{x}</dd></div>)}
+              </dl>
+              {c.details?.[m.id]
+                ? <p class="pb-4 text-sm text-muted">Mesures officielles ({c.details[m.id].norme}), toutes versions de ce moteur ; en vrai, on consomme souvent plus.</p>
+                : <p class="pb-4 text-sm text-muted">Consommation et boîte non trouvées dans les fichiers officiels pour ce moteur.</p>}
+            </details>
+          ))}
+        </div>
+      </>))}
+    </>) : c.moteurs ? (
+      <ul class="mt-4 grid gap-x-8 lg:grid-cols-2">
+        {c.moteurs.map((l) => /:$/.test(l) || /^(essence|diesel|hybrides?|électriques?|gpl)$/i.test(l)
+          ? <li class="pt-5 font-title text-xl font-semibold lg:col-span-2">{l.replace(/\s*:$/, '')}</li>
+          : <li class="border-t border-line py-3">{l}</li>)}
+      </ul>
+    ) : <p class="mt-2">Pas encore de moteur trouvé pour cette voiture.</p>}
+  </section>
+
+  <section id="autonomie" class="scroll-mt-4" aria-labelledby="t-autonomie">
+    <h2 id="t-autonomie" class="text-3xl font-bold tracking-tight sm:text-4xl">Autonomie</h2>
+    {auto.publiee && (<>
+      <p class="mt-3 font-title text-3xl font-semibold sm:text-4xl">{auto.publiee.km}</p>
+      <p class="mt-1 max-w-prose">{auto.publiee.note ? `Autonomie annoncée, ${auto.publiee.note}.` : electrique ? 'Autonomie annoncée, selon la batterie et la version.' : 'Autonomie annoncée. Si la voiture existe en électrique ou en hybride rechargeable, ce chiffre compte l’électricité seule.'} En vrai, elle baisse sur autoroute et par temps froid.</p>
+    </>)}
+    {auto.electriques.length > 0 && (
+      <dl class="mt-4 grid gap-x-8 lg:grid-cols-2">
+        {auto.electriques.map((x) => <div class="flex justify-between gap-4 border-t border-line py-3"><dt>{x.nom}</dt><dd class="shrink-0 font-semibold">{x.km}, électrique</dd></div>)}
+      </dl>
+    )}
+    {!electrique && (
+      <div id="calcul-autonomie" class="mt-5">
+        <p class="max-w-prose">Kilomètres avec un plein, calculés avec la consommation {auto.calculs.length > 0 ? 'trouvée pour cette voiture' : 'que vous indiquez'}.</p>
+        <div class="mt-3 flex flex-wrap items-end gap-4">
+          <label class="font-semibold">Réservoir, en litres<input id="reservoir" type="number" inputmode="decimal" min="5" max="200" value={auto.reservoir.litres} class="mt-1 block h-12 w-32 rounded-full border-2 border-control bg-surface px-5" /></label>
+          {auto.calculs.length === 0 && <label class="font-semibold">Litres aux 100 km<input id="conso" type="number" inputmode="decimal" min="1" max="40" step="0.1" class="mt-1 block h-12 w-32 rounded-full border-2 border-control bg-surface px-5" /></label>}
+          {auto.calculs.length === 0 && <output id="km" for="reservoir conso" class="pb-1 font-title text-3xl font-semibold"></output>}
+        </div>
+        <p class="mt-2 text-sm text-muted">{auto.reservoir.source ? <>Réservoir de {auto.reservoir.litres} L ({auto.reservoir.note}), selon <a class="underline underline-offset-2" href={auto.reservoir.source.url} rel="noopener">{auto.reservoir.source.nom}</a>.</> : 'Réservoir supposé de 50 L : mettez le vôtre, il est dans le manuel.'}</p>
+        {auto.calculs.length > 0 && (
+          <dl class="mt-4 grid gap-x-8 lg:grid-cols-2">
+            {auto.calculs.map((x) => <div class="flex justify-between gap-4 border-t border-line py-3"><dt>{x.nom}{x.energie && <span class="block text-sm text-muted">{x.energie}</span>}</dt><dd data-conso={x.conso.join(' ')} class="shrink-0 font-semibold">{x.km}</dd></div>)}
+          </dl>
+        )}
+        {energies.includes('GPL') && <p class="mt-3 text-sm text-muted">GPL : calcul au gaz seul. Mettez la taille du réservoir de gaz, qui se remplit à 80 % ; le réservoir d’essence s’ajoute.</p>}
+        {energies.includes('Hybride rechargeable') && <p class="mt-3 text-sm text-muted">Hybride rechargeable : pas de calcul au plein, car la consommation officielle suppose une batterie toujours chargée.</p>}
+      </div>
+    )}
+    {electrique && !auto.publiee && auto.electriques.length === 0 && <p class="mt-2 max-w-prose">Pas encore d’autonomie vérifiée pour cette électrique.</p>}
+    {auto.publiee?.source && <p class="mt-2 text-sm text-muted">Source : <a class="underline underline-offset-2" href={auto.publiee.source.url} rel="noopener">{auto.publiee.source.nom}</a></p>}
+  </section>
+
+  {coffre.length > 0 && (
+    <section id="coffre" class="scroll-mt-4" aria-labelledby="t-coffre">
+      <h2 id="t-coffre" class="text-3xl font-bold tracking-tight sm:text-4xl">Coffre, en litres</h2>
+      <dl class="mt-5 grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {coffre.map((x) => <div class:list={['border-t-3 border-primary pt-2', coffre.length === 1 && 'sm:col-span-2 lg:col-span-4']}><dt>{x.places}</dt><dd class="font-title text-2xl leading-tight font-semibold sm:text-3xl">{x.litres}</dd></div>)}
+      </dl>
+      <p class="mt-4 max-w-prose text-sm text-muted">{places ? <>{places.note} Relevé chez {places.sources.map((s, i) => <>{i > 0 && ', '}<a class="underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></>)}. La façon de mesurer change un peu d’une source à l’autre.</> : 'La plus grande valeur est en général celle des sièges arrière rabattus.'}</p>
+    </section>
+  )}
+
+  {dimensions.length > 0 && (
+    <section id="dimensions" class="scroll-mt-4" aria-labelledby="t-dimensions">
+      <h2 id="t-dimensions" class="text-3xl font-bold tracking-tight sm:text-4xl">Taille et poids</h2>
+      <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-3">
+        {dimensions.map(([k, x]) => <div class="border-t-3 border-primary pt-2"><dt>{k}</dt><dd class="font-title text-2xl leading-tight font-semibold sm:text-3xl">{x}</dd></div>)}
+      </dl>
+      <p class="mt-4 text-sm text-muted">Deux valeurs : la plus petite et la plus grande selon la version. La largeur peut compter les rétroviseurs.</p>
+    </section>
+  )}
+
+  <section id="pneus" class="scroll-mt-4" aria-labelledby="t-pneus">
+    <h2 id="t-pneus" class="text-3xl font-bold tracking-tight sm:text-4xl">Pneus</h2>
+    {pneus.length > 0 ? (<>
+      <ul class="mt-5 flex flex-wrap gap-3">
+        {pneus.map((p) => <li class="rounded-2xl bg-bg px-5 py-3"><span class="block font-title text-2xl font-semibold">{p.taille}</span>{p.note && <span class="text-sm">{p.note}</span>}</li>)}
+      </ul>
+      <p class="mt-3 max-w-prose">{r ? 'Tailles relevées pour ce modèle ; d’autres versions peuvent en avoir d’autres.' : 'Tailles citées dans l’article Wikipédia, souvent pour une version précise.'}</p>
+    </>) : <p class="mt-2 max-w-prose">Pas encore de taille vérifiée pour cette voiture. Elle est écrite sur le flanc de vos pneus et sur l’étiquette de la portière du conducteur.</p>}
+    <p class="mt-3 max-w-prose">Comment lire {exemple}{pneus.length === 0 && ' (exemple)'} : {lu.largeur} mm de large, un flanc haut de {lu.flanc} % de cette largeur, une jante de {lu.jante} pouces. Avant d’acheter, comparez avec l’étiquette de la portière.</p>
+  </section>
+
+  <section id="phares" class="scroll-mt-4" aria-labelledby="t-phares">
+    <h2 id="t-phares" class="text-3xl font-bold tracking-tight sm:text-4xl">Phares</h2>
+    {phares ? phares.map((s) => <p class="mt-3 max-w-prose">{r?.phares ? s : `« ${s} »`}</p>)
+      : <p class="mt-2 max-w-prose">Pas encore d’information vérifiée sur les phares de cette voiture. Le type d’ampoule (H7, H4, LED…) est écrit sur l’ampoule et dans le manuel.</p>}
+  </section>
+
+  {conduite.length > 0 && (
+    <section id="technique" class="scroll-mt-4" aria-labelledby="t-technique">
+      <h2 id="t-technique" class="text-3xl font-bold tracking-tight sm:text-4xl">Sur la route</h2>
+      <dl class="mt-4 grid gap-x-8 lg:grid-cols-2">
+        {conduite.map(([k, x]) => <div class="grid grid-cols-[9rem_1fr] gap-4 border-t border-line py-3"><dt class="text-muted">{k}</dt><dd class="font-semibold wrap-anywhere">{x}</dd></div>)}
+      </dl>
+    </section>
+  )}
+
+  <p class="text-sm text-muted">
+    {wiki && <>Taille, poids, coffre, autonomie et valeurs « Sur la route »{!r?.phares && c.phares && ', citations sur les phares'} : article <a class="underline underline-offset-2" href={wiki} rel="noopener">{c.article}</a> de Wikipédia, <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a>. </>}
+    {c.details && <>Chiffres des moteurs : <a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france" rel="noopener">data.gouv.fr</a> et <a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/ademe-car-labelling" rel="noopener">ADEME</a>, Licence Ouverte. </>}
+    {r && <>Pneus{r.phares && ' et phares'} : {r.sources.map((s, i) => <>{i > 0 && ', '}<a class="underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></>)}.</>}
+  </p>
+</div>
+<script>
+  import { kmParPlein, plage } from '../lib/caracteristiques';
+  const reservoir = document.querySelector<HTMLInputElement>('#reservoir');
+  const conso = document.querySelector<HTMLInputElement>('#conso');
+  function calculer() {
+    const litres = reservoir!.valueAsNumber;
+    const km = (c: [number, number]) => (litres >= 5 && litres <= 200 && c[0] >= 1 ? `≈ ${plage(kmParPlein(c, litres), 'km')}` : 'Réservoir à préciser');
+    for (const d of document.querySelectorAll<HTMLElement>('[data-conso]')) d.textContent = km(d.dataset.conso!.split(' ').map(Number) as [number, number]);
+    if (conso) document.querySelector('#km')!.textContent = conso.value ? km([conso.valueAsNumber, conso.valueAsNumber]) : '';
+  }
+  reservoir?.addEventListener('input', calculer);
+  conso?.addEventListener('input', calculer);
+</script>

@@ -1,0 +1,6 @@
+{
+  "marque": "Hispano-Suiza",
+  "modeles": [
+    {"slug":"hispano-suiza-carmen","nom":"Carmen","debut":2019,"wikipedia":"Hispano-Suiza Carmen","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Hispano-Suiza_Carmen_Genf_2019_1Y7A5641.jpg/960px-Hispano-Suiza_Carmen_Genf_2019_1Y7A5641.jpg","largeur":960,"hauteur":641,"page":"https://commons.wikimedia.org/wiki/File:Hispano-Suiza_Carmen_Genf_2019_1Y7A5641.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

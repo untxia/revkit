@@ -1,0 +1,6 @@
+{
+  "marque": "Wanderer",
+  "modeles": [
+    {"slug":"wanderer-w25k","nom":"W25K","debut":1936,"fin":1939,"wikipedia":"Wanderer W25K","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Saxony_Classic_Rallye_2010_-_Wanderer_W25_1937_%28aka%29.jpg/960px-Saxony_Classic_Rallye_2010_-_Wanderer_W25_1937_%28aka%29.jpg","largeur":960,"hauteur":539,"page":"https://commons.wikimedia.org/wiki/File:Saxony_Classic_Rallye_2010_-_Wanderer_W25_1937_(aka).jpg","auteur":"André Karwath aka Aka","licence":"CC BY-SA 2.5","lienLicence":"https://creativecommons.org/licenses/by-sa/2.5"},"moteurs":[]}
+  ]
+}

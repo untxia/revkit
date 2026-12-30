@@ -1,0 +1,20 @@
+{
+  "tesla-model-y": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Tesla_Model_Y_%282025%29_Auto_Zuerich_2025_DSC_3545.jpg/960px-Tesla_Model_Y_%282025%29_Auto_Zuerich_2025_DSC_3545.jpg",
+    "largeur": 960,
+    "hauteur": 587,
+    "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_Auto_Zuerich_2025_DSC_3545.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "leapmotor-t03": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Leapmotor_T03_005.jpg/960px-Leapmotor_T03_005.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_005.jpg",
+    "auteur": "Jengtingchen",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}

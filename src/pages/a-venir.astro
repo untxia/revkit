@@ -1,0 +1,14 @@
+---
+import AVenir from '../components/AVenir';
+import Page from '../layouts/Page.astro';
+import depart from '../a-venir.json';
+
+export const prerender = true;
+---
+<Page fond="surface" titre="Futures sorties de voitures | RevKit" description="Les voitures qui vont bientôt sortir et les dernières annonces des constructeurs, mises à jour toutes seules.">
+  <div class="cadre pt-3">
+    <h1 class="text-[clamp(2.75rem,8vw,6rem)] leading-[.95]! font-bold tracking-[-.04em]">Futures sorties</h1>
+    <AVenir client:load depart={depart} />
+    <p class="mt-10 text-sm text-muted">Voitures et années : <a class="underline underline-offset-2" href="https://en.wikipedia.org/wiki/Category:Upcoming_car_models" rel="noopener">Wikipédia en anglais</a>, licence <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a>. L’année est celle du début de production prévu : elle peut changer, et la voiture peut ne pas être vendue en France. Annonces : titres des sites cités, choisis automatiquement.</p>
+  </div>
+</Page>

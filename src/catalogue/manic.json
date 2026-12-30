@@ -1,0 +1,6 @@
+{
+  "marque": "Manic",
+  "modeles": [
+    {"slug":"manic-gt","nom":"GT","debut":1969,"fin":1971,"wikipedia":"Manic GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Manic_GT_vue_%C2%BE_avant_%28cropped%29.jpg/960px-Manic_GT_vue_%C2%BE_avant_%28cropped%29.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:Manic_GT_vue_%C2%BE_avant_(cropped).jpg","auteur":"Agent Komodo","licence":"CC BY 4.0","lienLicence":"https://creativecommons.org/licenses/by/4.0"},"moteurs":[]}
+  ]
+}

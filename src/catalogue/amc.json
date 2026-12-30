@@ -1,0 +1,6 @@
+{
+  "marque": "AMC",
+  "modeles": [
+    {"slug":"amc-javelin","nom":"Javelin","debut":1968,"fin":1974,"wikipedia":"AMC Javelin","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/8/89/1968_AMC_Javelin_base_model_red-NJ.jpg","largeur":960,"hauteur":539,"page":"https://commons.wikimedia.org/wiki/File:1968_AMC_Javelin_base_model_red-NJ.jpg","auteur":"CZmarlin — Christopher Ziemnowicz, releases all rights but a photo credit wou…","licence":"Public domain"},"moteurs":[]}
+  ]
+}

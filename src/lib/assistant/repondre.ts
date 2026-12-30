@@ -1,3 +1,4 @@
+import { estElectrique, estTache, tache, type IdTache } from '../atelier';
 import { nomModele } from '../recherche';
 import { chercherCatalogue, lienMarque, lienVoiture, type Voiture } from './catalogue';
 import { comprendre, type Appris, type Modele } from './comprendre';
@@ -15,6 +16,8 @@ export type Reponse = {
   liens: Lien[];
   boutons: Bouton[];
   contexte: Contexte;
+  /** Tâche reconnue sur une voiture précise : affiche où trouver des vidéos et acheter les pièces. */
+  atelier?: { voiture: string; tache: IdTache };
 };
 /** Vidéo trouvée hors du catalogue, quand la recherche sur internet est permise. */
 export type VideoApprise = { slug: string; theme: IdTheme; titre: string; url: string };
@@ -29,7 +32,7 @@ const metres = (mm: number) => `${(mm / 1000).toLocaleString('fr-FR', { minimumF
 
 /** Thèmes d'une vidéo du catalogue, lus dans son titre. */
 const lus = new Map<string, IdTheme[]>();
-function themesVideo(v: Modele['videos'][number]): IdTheme[] {
+export function themesVideo(v: Modele['videos'][number]): IdTheme[] {
   // Relire tous les titres à chaque question bloquait le serveur près d'une seconde.
   const cle = `${v.type}|${v.zone ?? ''}|${v.titre}`;
   if (!lus.has(cle)) lus.set(cle, lireThemes(v));
@@ -162,7 +165,13 @@ export function repondre(d: Demande, modeles: Modele[], savoir: Savoir = SAVOIR_
     liens.push(...precis.filter((t) => theme(t).genre === 'video' && t !== 'essai').map((t) => chercherPiece(modele, t)));
     trouve ||= liens.length > 0;
   }
-  return fin({ type: trouve ? 'reponse' : 'vide', texte, liens: [...liens, lienFiche], boutons: trouve ? [] : parTheme(dispo(modele)) });
+  return fin({ type: trouve ? 'reponse' : 'vide', texte, atelier: atelier(modele.marque, nomModele(modele), modele.moteurs.map((x) => x.energie), precis), liens: [...liens, lienFiche], boutons: trouve ? [] : parTheme(dispo(modele)) });
+}
+
+/** Rien pour une tâche qui n'existe pas sur cette voiture, comme la vidange d'une électrique. */
+function atelier(marque: string, nom: string, energies: string[], themes: IdTheme[]): Reponse['atelier'] {
+  const id = themes.find(estTache);
+  return id && !(tache(id).thermique && estElectrique(marque, nom, energies)) ? { voiture: `${marque} ${nom}`, tache: id } : undefined;
 }
 
 const PRUDENCE = 'Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.';
@@ -183,12 +192,13 @@ function horsVideos(question: string, themes: IdTheme[], catalogue: Voiture[], d
   const avec = voitures.some((v) => v.lien.startsWith('/modeles/'));
   const texte = [voitures.length === 1 ? `Voici la fiche de la ${voitures[0].marque} ${voitures[0].nom}.` : 'Plusieurs voitures correspondent. Laquelle est la vôtre ?'];
   if (surFiche) texte.push(`${theme(surFiche).nom} : je n’ai pas encore cette information pour cette voiture.`);
-  else if (!avec) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche propose des recherches YouTube toutes prêtes.`);
+  else if (!avec) texte.push(`${sujet ? `${theme(sujet).nom} : je` : 'Je'} n’ai pas encore de vidéo choisie pour cette voiture. Sa fiche propose des recherches de vidéos et de pièces toutes prêtes.`);
   if (sujet && theme(sujet).prudence) texte.push(PRUDENCE);
   if (themes.includes('reference')) texte.push(...GENERAL.reference!);
   return {
     type: voitures.length > 1 ? ('choix' as const) : (sujet || surFiche) && !avec ? ('vide' as const) : ('reponse' as const),
-    texte, liens: [...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
+    texte, atelier: voitures.length === 1 ? atelier(voitures[0].marque, voitures[0].nom, [], themes) : undefined,
+    liens: [...voitures.slice(0, 6).map(lienVoiture), ...(voitures.length > 6 ? [lienMarque(voitures[0].marque)] : [])],
   };
 }
 

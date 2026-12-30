@@ -1,0 +1,7 @@
+{
+  "marque": "Aion Hyper",
+  "modeles": [
+    {"slug":"aion-hyper-gt","nom":"GT","debut":2023,"wikipedia":"Aion Hyper GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Aion_Hyper_GT_003.jpg/960px-Aion_Hyper_GT_003.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Aion_Hyper_GT_003.jpg","auteur":"JustAnotherCarDesigner","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"aion-hyper-ssr","nom":"SSR","debut":2023,"wikipedia":"Aion Hyper SSR","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/e/ef/Aion_Hyper_SSR_01.jpg","largeur":960,"hauteur":719,"page":"https://commons.wikimedia.org/wiki/File:Aion_Hyper_SSR_01.jpg","auteur":"Make Chiffon great again","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

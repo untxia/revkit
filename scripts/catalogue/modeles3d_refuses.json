@@ -1,0 +1,746 @@
+{
+ "ac-ace": [
+  "0a729791976b43ef96cc4a25002d4b1b"
+ ],
+ "alfa-romeo-155": [
+  "9ddd7288e623478685443145e0705cdf"
+ ],
+ "alfa-romeo-156": [
+  "e6ab1dc0e79a48a781467e9052560a99",
+  "cc04910feae84c6ca5e86b650a44a88e"
+ ],
+ "alfa-romeo-1900": [
+  "cb5b3d46ed6347938345f78fb5495ff5"
+ ],
+ "alfa-romeo-33": [
+  "15938b7dd7a6443f8456f08a6a9f7e7c"
+ ],
+ "alfa-romeo-alfetta-gtv": [
+  "35efb1bbf60d40f7af73936295320d83"
+ ],
+ "alfa-romeo-giulia-gta": [
+  "e9bafd6230f84749be038c106ca25d02"
+ ],
+ "alfa-romeo-spider": [
+  "4887bed21a244bf2a04718071b8f6261"
+ ],
+ "apex-ap-0": [
+  "6e71087805674d1882f7b3e8ce11e0da"
+ ],
+ "aston-martin-one-77": [
+  "a4a7516eb4ad461fb6e4de58ff028113"
+ ],
+ "aston-martin-virage-v12": "tous",
+ "audi-100-iii": [
+  "44dd9b238f4f4cceaac9916f73b74c2e"
+ ],
+ "audi-80-iii": [
+  "5781d39624d340ffb5e06ce7005ca51b"
+ ],
+ "audi-80-iv": [
+  "5781d39624d340ffb5e06ce7005ca51b"
+ ],
+ "audi-a4-ii": [
+  "85e67233e9c64723869a96d9a6c66757"
+ ],
+ "audi-a6-ii": [
+  "4fd525cfce5e4b25b84be6776475d24c"
+ ],
+ "audi-a6-iii": [
+  "4fd525cfce5e4b25b84be6776475d24c"
+ ],
+ "audi-a8-i": [
+  "d8314e28f7654837b23abc4e19bae35d"
+ ],
+ "audi-a8-iii": [
+  "6319ff062c6f4e21871775d888a77500"
+ ],
+ "audi-a8-iv": [
+  "44f95a01a6774b07b3a7fb7fa5bafc7b"
+ ],
+ "audi-a8l": [
+  "c59acf920c2b4be2b39b337aa9b96702"
+ ],
+ "audi-cabriolet": [
+  "a73c89e96fa541f7b1f2a7e8df2e51b7"
+ ],
+ "audi-q5-ii": [
+  "feed105b37ad4b65b6841604f2428468"
+ ],
+ "audi-quattro": [
+  "886137732aed4174a46863bd0a49f691"
+ ],
+ "audi-r8-type-4s": [
+  "68e525eb6e3c4476b09da2c498afb81b"
+ ],
+ "audi-s3": [
+  "9c3afd8e62c7486b81d7d2d258f02c5b",
+  "0d39356a855c46578b265b4023bb2e73"
+ ],
+ "audi-tts": [
+  "140dda12dd2644bc953b02058b62320d"
+ ],
+ "bmw-m3-e90-e92": [
+  "867fe7c171e2427b82fbb03a760a45f5",
+  "37642b6bb80545789f2549f340f7ef78"
+ ],
+ "bmw-serie-1-f20": [
+  "270908ee2fd645328983ff85d19aa7b5",
+  "b421934dc71d4f3688b7ad69eed748da"
+ ],
+ "bmw-serie-2-g42": [
+  "eed0ea04fff747489b0595af2c6a4d53"
+ ],
+ "bmw-serie-3-e36": [
+  "762b90efd3dc413cb61c3e3c8097b8ac"
+ ],
+ "bmw-serie-3-e46": [
+  "7f060f9d44b74c34a5184399a6cfc6d7",
+  "2999936a393340c0a389c6bd31961a63",
+  "dc847838a5c84d94ab3a138c0f89191b"
+ ],
+ "bmw-serie-5-f10": [
+  "124325f980584b10b147c4aec85f9b0a"
+ ],
+ "bmw-serie-7-e38": [
+  "ff3d4b9cc7b6425f86cd7bca9c5f7ac6"
+ ],
+ "bristol-fighter": [
+  "b10ead76a11b4343994d1bf1ff576d44",
+  "93101574ae0e4933adf6925664b8f594",
+  "e6fbb6dd0b05446883db21e70cb5180b"
+ ],
+ "chevrolet-camaro": [
+  "dfad2dbf7db0401bb4cad60f657ff765"
+ ],
+ "chevrolet-camaro-cinquieme-generation": [
+  "5576af25919c463eacea4aa7f607dd0b"
+ ],
+ "chevrolet-corvette-c6": [
+  "bf18bb0effd54728a32a06aa1da75a54",
+  "45c41f5c4a4a4c1daf4142a2dba057b9"
+ ],
+ "chevrolet-monza": [
+  "20b4085300c442dc9c2acd5fbd5c80e6"
+ ],
+ "chevrolet-tahoe": [
+  "1dd78851ba384230a8d21385be473f3b"
+ ],
+ "citroen-c4-2010": [
+  "e330880f272449709c36050a393e1574"
+ ],
+ "citroen-c4-picasso-i": [
+  "2513579c85ab48e88dca71c8791d4fbe",
+  "159599add4944239a1274009de5257fe"
+ ],
+ "citroen-jumper": "tous",
+ "citroen-saxo": [
+  "4b5c440854be4053af333c2d47be0124"
+ ],
+ "citroen-xsara": [
+  "63deba7a2fc64aaca367f541593a319d"
+ ],
+ "dacia-duster-ii": [
+  "f1fc758c7616402b8598db9345da55d4"
+ ],
+ "dacia-logan-ii": [
+  "5870ef488734415bb74eb8f3232d42aa"
+ ],
+ "dacia-sandero-ii": [
+  "0d740619a6d747feab2977fa32a3c9da"
+ ],
+ "daewoo-lanos": [
+  "6d3a833124a74fd4a7e68452834b902e"
+ ],
+ "daewoo-leganza": [
+  "e07358c82c2a44a1a926ae6ace2b562f"
+ ],
+ "datsun-240z": [
+  "b52a72137cb14ee5917443b369817670"
+ ],
+ "dodge-charger": [
+  "ffb8bead6c2642bbbd02a71b0b19e5b9"
+ ],
+ "dodge-viper-zb-i": [
+  "f14c18476a0542178c6d0ca9a751e425",
+  "b4234b7970fa464faaecaf637acb0912",
+  "e984e36cabe943e1b953a276f145ecdf"
+ ],
+ "ferrari-330": [
+  "12c0ab94827c4e8e81ae79d312582676"
+ ],
+ "ferrari-512-bb": [
+  "cda0bcafdb714d6db720182aba6a15f3"
+ ],
+ "ferrari-599-gto": [
+  "14b4f6d9f84d4e30be52a2158685d3ff"
+ ],
+ "ferrari-california": [
+  "81d3f595620f4a999e7970606019697f",
+  "875c75a692fe495babbbe79820d1dcc7"
+ ],
+ "ferrari-f12-berlinetta": [
+  "f400aff0f46247bea0d7dbb3d7c47487"
+ ],
+ "ferrari-ff": [
+  "25f754cfe78a4ec2855f702136ed519c"
+ ],
+ "fiat-126": [
+  "0947973befb44a738272e0b6f457448a"
+ ],
+ "fiat-600-2023": "tous",
+ "fiat-abarth-595": [
+  "4fb5ffae29e04abe946e0f365555fe3a"
+ ],
+ "fiat-coupe": [
+  "2cd853389bf747329c29614ce4516372"
+ ],
+ "fiat-ducato-i": [
+  "b52eea677b32415e893e39c2fcb76163",
+  "c624d5ad2f5242fa8f94efad9a47b9d7"
+ ],
+ "fiat-mille": [
+  "502bba5e9d9c4369bc1acd36fc5f5022"
+ ],
+ "fiat-multipla": [
+  "158f2b9cb8d6418cb64d8262ee270b04",
+  "971e30d00fc046ebbaa0f33dea33c498"
+ ],
+ "fiat-scudo": [
+  "90178a9b33394a8b800f517d8df52435"
+ ],
+ "fiat-tipo-1988": [
+  "6fe2143b1da94f0ca053e934b54ede51"
+ ],
+ "fiat-topolino-2023": [
+  "ffca68deb2c74beda5ef5f729949c5cb"
+ ],
+ "ford-capri": [
+  "a8821371a98a4ccbad0beee12fd4f3e9",
+  "e0d4099f172144a690b21719ff90065d",
+  "c25ad61daa814cabaa03bd69db4d7adc"
+ ],
+ "ford-escort": [
+  "fcd01841db40413a97b495c2a55159fe"
+ ],
+ "ford-escort-rs-cosworth": [
+  "c01027fc5bbd4e5ea7f0ef17a5e06147",
+  "2a7f4cfddf734b3880444aad32c8b083"
+ ],
+ "ford-fiesta-xr2": [
+  "430612bf44f24752b4c4a907cbca23a7"
+ ],
+ "ford-focus-quatrieme-generation": [
+  "cfc8156424454f69a4c1bbe86e318e85"
+ ],
+ "ford-fusion-europe": [
+  "63e41ae2e64f433bb12aae11a2a76b78"
+ ],
+ "ford-maverick-2021": [
+  "2638ec54385441da8a096094052ae045"
+ ],
+ "ford-mondeo-i": [
+  "a012e5189f254a8880505febaf38f996"
+ ],
+ "ford-mondeo-ii": [
+  "a012e5189f254a8880505febaf38f996"
+ ],
+ "ford-mondeo-iv": [
+  "5b41db25ecd44b34a41b6d5e05e0cafe"
+ ],
+ "ford-mustang-septieme-generation": [
+  "754d0865531a4ce6a5872afa9bac74ec"
+ ],
+ "ford-mustang-sixieme-generation": [
+  "c3be292e50774be98bac9de749579d80",
+  "f436838e1873456894328bc25fb029e6"
+ ],
+ "ford-puma-2019": [
+  "b66d0653ceec4a9dbe9e51ef6e0153ce"
+ ],
+ "ford-s-max": [
+  "6afccb04c49b47bc9d98a38b69788106"
+ ],
+ "ford-thunderbird-dixieme-generation": [
+  "ad865066583c4d769c4011e251619ad4"
+ ],
+ "gta-spano": [
+  "09e1fa5f85a74e6f80ca906d5eb77702"
+ ],
+ "hispano-suiza-carmen": [
+  "4e908b0610cc4aedb80e562ba5863a42"
+ ],
+ "honda-beat": [
+  "ea276e5f45a240f4b8f7ca48ac167068"
+ ],
+ "honda-civic-type-r-ek9": [
+  "382f78083aef442591d52c78af726b35"
+ ],
+ "honda-legend": [
+  "d2f4eed9cbae4b879d44d00b85152213"
+ ],
+ "honda-nsx-ii": [
+  "49a04d3d1a8b4f419e3f305ac694c345",
+  "06191f5bef694146bd0472af4af8b7b9"
+ ],
+ "honda-prelude": [
+  "548730581a29415a878f063452cad9d6"
+ ],
+ "honda-prologue": [
+  "1314f05a0a514c46af9cd29559aaf869"
+ ],
+ "honda-s2000": [
+  "1daea6b886c34945bbb54c74dd6ef362"
+ ],
+ "hyundai-atos": [
+  "1ce87a0268ee478fbf5f8ed20b852020"
+ ],
+ "hyundai-i10": [
+  "392c09589156423eabcf8cd011b2c755"
+ ],
+ "hyundai-i20": [
+  "c1f8bb74d4ef4ec9aa56a6ad159476c3"
+ ],
+ "hyundai-i20-n": [
+  "ed61e7bd2fdb498aa97cb389b1440633"
+ ],
+ "hyundai-i40": [
+  "e16c8ca01be54f39b1667fad85efb1c7"
+ ],
+ "hyundai-inster": [
+  "844e365ab8484103a8b5dabe1ffe32ed"
+ ],
+ "hyundai-ix20": [
+  "0b05f778662d4ad9afcb6332ecab3e1e"
+ ],
+ "hyundai-tucson": [
+  "e239ad27c5854f4189fe467ffb1ec303",
+  "b16f223aaa974c4d85ae2c89e082082b",
+  "07a0a7d1a23f4225bb39d4e1f8319580"
+ ],
+ "jaguar-x-type": [
+  "af91bc0243b746a3b9e715e4fdb3859f"
+ ],
+ "jaguar-xjr": [
+  "b71ee24c729d46a6b1c0a9be242e30a2",
+  "53b6db301db74cd782fef79d6a164b89",
+  "e29dea67568243b384a8dc5e8a5f8f83"
+ ],
+ "jaguar-xk-coupe": [
+  "96a02fdf15e448768c6115bb6711a8b7"
+ ],
+ "jeep-avenger": [
+  "dbcdbe947a6844bdbdf2506c7bc1baee"
+ ],
+ "jeep-cherokee": [
+  "6a553a57776746dcb8761ff5ce6aab5f"
+ ],
+ "jeep-renegade": [
+  "13c4d0fbbfb542c0b0614459d2f12324"
+ ],
+ "jensen-interceptor": [
+  "4c426c8a0abc4581a0292043751fac1c"
+ ],
+ "kia-carnival": [
+  "ab0623b403b3471b844c518de9c3ee3b",
+  "85cc817cc9984fafb879760df5af3ae8"
+ ],
+ "kia-ev6-gt": [
+  "776181e22d694282b90c50969298b84c"
+ ],
+ "kia-optima": [
+  "6fc788c08348419d92588f2f541c5b50"
+ ],
+ "kia-soul": [
+  "66a5ec05ce244032a925b875fd4fbde1"
+ ],
+ "kia-soul-ev": [
+  "6d8db9c8156c4fbc9804014c11211b61"
+ ],
+ "kia-stinger": [
+  "b1493e68069f4b869743de7a4220a4f4"
+ ],
+ "lamborghini-gallardo": [
+  "86691e28bae34cffa896b148c895e58d",
+  "1f3815542f584e688550dcea39fe93f0"
+ ],
+ "lamborghini-huracan": [
+  "1d3809ea5a6749d9864ec4c32511d716"
+ ],
+ "lamborghini-jarama": [
+  "e82d8d35e9d4415daeeaf7939408dddc"
+ ],
+ "lancia-beta-montecarlo": [
+  "9d64e5d22b3c48b6a7f1213012eb848e"
+ ],
+ "lancia-delta-1979": [
+  "67a043ac43864fcbb07ddc983e09dc2a"
+ ],
+ "land-rover-freelander-ii": [
+  "5b90538391b641d48205cc2bae1205db"
+ ],
+ "land-rover-range-rover-l460": [
+  "74dfbfd36dd3419cb935ce832e67957d"
+ ],
+ "lexus-lc": [
+  "3f6118da005a457a9ce6d737e5d1e37d"
+ ],
+ "lotus-esprit": [
+  "79fef7f8b1174bf69305e8c28431d26d"
+ ],
+ "lotus-evija": [
+  "f424ad6f28284d1d89d9136b0ad0b905",
+  "08a63708118946bab77df8f212ac8f1e"
+ ],
+ "maserati-coupe": [
+  "74aee65cea5a463e881f2090d1cacd6b"
+ ],
+ "maybach-maybach": "tous",
+ "mazda-cx-7": [
+  "0941c4e2a80d4c4fa0fe37bdbd2f8225",
+  "ba5538b55ebc44c1ac3d347fa16678d1"
+ ],
+ "mazda-rx-8": [
+  "0741fd5bec5e4c6cb1cf2774763d1601"
+ ],
+ "mclaren-gt": [
+  "9557e03120d7408a882e2943189f4ee9",
+  "ba51d43b69694668a04ed3926ecf5459"
+ ],
+ "mercedes-benz-classe-a-type-176": [
+  "6be1b585d88f45ff9be1daa7b8adcb5b"
+ ],
+ "mercedes-benz-classe-c-type-204": [
+  "825c7c8e9c424052b440f116fb8ac03f"
+ ],
+ "mercedes-benz-classe-c-type-205": [
+  "825c7c8e9c424052b440f116fb8ac03f"
+ ],
+ "mercedes-benz-classe-cla-type-117": [
+  "cfad96d57543486f8d666510ee8c95f1"
+ ],
+ "mercedes-benz-classe-clk": [
+  "6748dd7c61824ddfa9065b351d683f8e",
+  "49624cd1dcb1430c86ae39b588c05de8",
+  "16d21f0e7cd8445e819c38bc7298aaf3",
+  "8a6225c4455947c2a05e9e6783e36bbb"
+ ],
+ "mercedes-benz-classe-clk-type-208": "tous",
+ "mercedes-benz-classe-e-type-210": [
+  "09935d77eb61486fb1fb4d56d3e08012"
+ ],
+ "mercedes-benz-classe-e-type-211": [
+  "f330f311282f4bc99f6e82cc6792352a",
+  "bd7515d11ec349d68eefabe3ab01928f"
+ ],
+ "mercedes-benz-classe-e-type-214": [
+  "739d0a68cadb4723a3bda83e7b661adc",
+  "2489c286cb984592a7a24678ab3ca432"
+ ],
+ "mercedes-benz-classe-gle-type-167": [
+  "1038fbd56eef423cbfd9370008d7dd8f",
+  "c89f1841c813458b8c8aabfbd72c76ac"
+ ],
+ "mercedes-benz-classe-s-type-217": [
+  "fb77b9ea3c154b1088f7b60750dfe18f"
+ ],
+ "mercedes-benz-classe-s-type-220": [
+  "7691c0ceec0e46619036127f904a98a2",
+  "b6e1b7ea76234f2ab9057b1f199b4b76"
+ ],
+ "mercedes-benz-classe-s-type-221": [
+  "b6e1b7ea76234f2ab9057b1f199b4b76"
+ ],
+ "mercedes-benz-eqs-suv": [
+  "835cd1fb7fc14e6d9fa83991b534c201"
+ ],
+ "mercedes-benz-one": [
+  "31e09c5fe7a04ef2b47f998485de9cf6"
+ ],
+ "mercedes-benz-s": [
+  "6125a32ee10048ca96eee0c28b9c8b6c"
+ ],
+ "mg-3-iii": [
+  "5df65610f0b74e95ab93a9b5b24c5a5c"
+ ],
+ "mini-cooper-2023": "tous",
+ "mini-mini-2014-2023": [
+  "c4a97baaadda487faa7ed90ecd1b057d"
+ ],
+ "mitsubishi-colt": [
+  "ee74e29b583a420a9dbf84ab54c4427e",
+  "2ce57a5f63c74df09bf97e933081e150"
+ ],
+ "mitsubishi-fto": [
+  "c8bae21837a9423ca2d060cd7580254f"
+ ],
+ "mitsubishi-lancer": [
+  "6beaf46d972648a6bd368da1d7e8c0be"
+ ],
+ "mitsubishi-pajero": [
+  "85bed21c6b4a48da88a216d4e6d28790"
+ ],
+ "morgan-aero-8": [
+  "da6e09bf350b4e6490386e7e238b528e"
+ ],
+ "nissan-300zx": [
+  "2207c2ef47834f6bb5927d9fb4031918"
+ ],
+ "nissan-350z": [
+  "c881a7e4285c42c2b359abf525fa7c95",
+  "5b41f9a218624deaa1202efb6ff5a779",
+  "e19711795c5d4fa3a6446a8846425724"
+ ],
+ "nissan-gt-r": [
+  "2749e883ce5443d680c0fe104a6f37c4",
+  "883cf78fadef4d698e50d2c1ae3f59c2",
+  "7a8935637933417d907e09cd09086ad2"
+ ],
+ "nissan-juke": [
+  "d0649b08bdaf4348a8dffcfb8e27bab5"
+ ],
+ "nissan-maxima": [
+  "811124ee6f37407aa5ae37ceb9be8e4f"
+ ],
+ "nissan-murano": [
+  "51b6f9e6f6194645be446e5e14dfddc4"
+ ],
+ "nissan-nv": [
+  "93675de7f3784e3dab3ff0c17b879590"
+ ],
+ "nissan-patrol": "tous",
+ "nissan-primera": [
+  "86d6e128925d40f99dc66139c0c1bf67"
+ ],
+ "nissan-skyline-r34": [
+  "7b142ea3376e4811a326256c59bbc7a2"
+ ],
+ "nissan-x-trail": [
+  "30663a0fbc9e4e32b6f7adacca2b603c",
+  "79b3a67ab7954bb8ac00f9e95bb1560f"
+ ],
+ "opel-astra-h": [
+  "06235fb76ab3403dbb0410c05cc3046d"
+ ],
+ "opel-insignia-a": [
+  "ef481fbb93d84acca4f7b6b2f4c81db7"
+ ],
+ "opel-insignia-opc": [
+  "b0cab0a018cc4e26beb2483f9db8103c"
+ ],
+ "opel-kadett-e": [
+  "ebfcbe8a80464f2aa65fb19c90070647",
+  "0f5ad1c1fd4a41259775aaac5d748f81"
+ ],
+ "opel-vivaro": [
+  "a6f5e130d65d4e438bdeba0f7c0a3e1f",
+  "e809e4970d404b7283af06e16aa63cd0"
+ ],
+ "peugeot-205": [
+  "67397a7d2165432cae3660abb6ef02f6"
+ ],
+ "peugeot-207": [
+  "81bec8dfaf914b57a3ca5775458f9a47"
+ ],
+ "peugeot-208-i": [
+  "6b1702763de542f68fed562f69d76fbb",
+  "e564b1d9486d4c818b97b301303c08bf",
+  "fab3ced2543f4e3282ec1f8eb52d9a9e",
+  "b021f9008b3d46f1954c23d9f028f8ba"
+ ],
+ "peugeot-607": [
+  "bb8a01a450d1408cb10f8c7c7146c33e"
+ ],
+ "plymouth-fury": [
+  "16369b3b5b1649a28b89c804b71088ea",
+  "48b0b58d0de9428e8a8951e234b4ca32"
+ ],
+ "plymouth-road-runner": [
+  "6c445908197f407d91a8d79f25498981"
+ ],
+ "pontiac-lemans": [
+  "cc7b987b09f741a09eb437ad2a5b7078",
+  "4d0eeaa8b68048efb5e4ae31ef590a35"
+ ],
+ "porsche-911-993": [
+  "e0dd6206dcc74f37a833b47c2a1d7572"
+ ],
+ "porsche-911-turbo-930": [
+  "8b9c0f74d8f144158b4c3ada55d1196e",
+  "081cf9a708bb4b8b8f14d55b56ffdfe9",
+  "7131e6f1110b4092b85bfa8578a7a613",
+  "9b13e93711db460b99749ae95aea9764"
+ ],
+ "porsche-924": [
+  "3dd07b783ad54c108f086c988c801516",
+  "dd5c2af06470412680fb3960d9a6843a"
+ ],
+ "praga-bohema": [
+  "e7de80e0f7b94fc8967bd9bb0b32ea51"
+ ],
+ "renault-21": [
+  "6a978487d9804b1ab962661c98bf3f24"
+ ],
+ "renault-4": [
+  "0f83b887e76946559b000ef7b37b7816"
+ ],
+ "renault-5-turbo": [
+  "135951658a014f0fb9d05fcbcd2a957d"
+ ],
+ "renault-5-turbo-2": [
+  "da26a8512e064253997b4bda30136c02"
+ ],
+ "renault-clio-iii": [
+  "019225ce59964771902ada64fdf0d89b",
+  "fdf76c9cefc948098ba0c3ad7ef8502e"
+ ],
+ "renault-filante": [
+  "187cd066fcdf4f5f9b03b8d465de439d"
+ ],
+ "renault-laguna-i": [
+  "6d7d4044e8a84d94b4caf9b0f66fcc5f"
+ ],
+ "renault-latitude": [
+  "62cad930b03540ad9b319cb89f52dc4c"
+ ],
+ "renault-master-iv": [
+  "0010b5de56814093904fb808ee2fcc55"
+ ],
+ "renault-megane-i": [
+  "07be4c5f006441a4bccd6d3e0caae418"
+ ],
+ "renault-megane-ii": [
+  "26e042d8752b44f2b153d89a6b1b61f4"
+ ],
+ "renault-megane-iii": [
+  "0c82e830bb2c408e81f2a5c6d4a6aa20"
+ ],
+ "renault-scenic-ii": [
+  "20fc80e08ad84c1da3e28e89e799b9dc",
+  "1a1928b197fd4c8fade294b0358c2121"
+ ],
+ "renault-scenic-iii": [
+  "20fc80e08ad84c1da3e28e89e799b9dc"
+ ],
+ "renault-trafic-iii": [
+  "12481b78d63743d4803d63c9ec640ae6"
+ ],
+ "rolls-royce-ghost-ii": [
+  "4a590f4afa094fa8b407a14db77a63a8",
+  "1f614e803fc24946b83bdc2dd9926d62",
+  "550ff3bc51d54f2ab043a356dde2f0a6"
+ ],
+ "rolls-royce-phantom-coupe": [
+  "20deec24b7dd447dbed3809a64af691d"
+ ],
+ "scg-004": [
+  "944401ce86744ce59045a6a19bf04bc1"
+ ],
+ "shelby-gt500-1967": [
+  "0eaa7a16796540f29461ddae05ecdeb3",
+  "03ac584769a741f1a6d0e18cdda826e5"
+ ],
+ "smart-roadster": [
+  "2ac11cea6e0f4492b35dbf0111e806e2",
+  "b1f7c1a000864f00954ad05b7f89ae58",
+  "ae89af0202584fcdb5eb4138969254ed"
+ ],
+ "subaru-impreza": [
+  "7fb4298d5d8f4185b25bb2c43d7f3787",
+  "bf4508cd55d94da6b3dee083b9781668",
+  "038ac096360e42338699c834707a31f5"
+ ],
+ "suzuki-grand-vitara": [
+  "2479f3620eea4320a6b30950347a768c"
+ ],
+ "suzuki-jimny": [
+  "942987d14be64808ad8dce51ad527c7c"
+ ],
+ "suzuki-liana": [
+  "e1c2b22044594bc784cfdaf51674c193"
+ ],
+ "suzuki-samurai": [
+  "6dcbd97e5d4e4b2d800637826de0821a"
+ ],
+ "suzuki-swift-gti": [
+  "473b7366a5254afe8c861dbe5b1b2b4d"
+ ],
+ "suzuki-swift-i": [
+  "18a4e224353148f1868c6a56ea9a587e"
+ ],
+ "suzuki-swift-ii": [
+  "18a4e224353148f1868c6a56ea9a587e"
+ ],
+ "suzuki-swift-iii": [
+  "95451c00cb2d48778f67d798167e7237"
+ ],
+ "tesla-model-s": [
+  "51bebf258e5e4fada5600a5fd42f84bb"
+ ],
+ "tesla-roadster-premiere-generation": [
+  "918e533a7fcf489f9e8c2b3fc4493aa3",
+  "6ad8555df20f4f56985de23a587998cb",
+  "4d00d43377bd4788b5a66fe854fc3b86"
+ ],
+ "toyota-avensis": [
+  "0b20ef50634b4961812805da3e50c867"
+ ],
+ "toyota-celica": [
+  "b5e7d045c48745718d980b5af2be4de0",
+  "92aa600db9374e04b7c375c9ab92d52d"
+ ],
+ "toyota-mr": "tous",
+ "toyota-prius-plus": "tous",
+ "toyota-urban-cruiser-2009": [
+  "9fbbe21c041c403fa497068257c52024",
+  "2923346847244a4da5e4a02388e37439"
+ ],
+ "toyota-verso": [
+  "35092a280cb04fb08b4f650c153b9c97"
+ ],
+ "toyota-yaris": [
+  "5ef3d18b151448ab831a9f6c03d89b86"
+ ],
+ "triumph-roadster": [
+  "0da1e23a34614e8ab6f4764ef42fbd6b"
+ ],
+ "volkswagen-beetle": "tous",
+ "volkswagen-combi-type-2": [
+  "e5d6e2c3149a4f13be835745c9ef7c64"
+ ],
+ "volkswagen-crafter": "tous",
+ "volkswagen-golf-8": [
+  "0cce5266ab184074a9043d0f6b0a5272",
+  "dd4dfce1b3bd4f82b639c53a47b7a2ae",
+  "e99648386f4f41ef8534d360b075f5db",
+  "9d0bd38185c1455aa345bd6611dc7979"
+ ],
+ "volkswagen-golf-ii": [
+  "23e8f278995448e7be905b0777a31529",
+  "1c6aba7453004f88ad65d07a368ff556"
+ ],
+ "volkswagen-golf-iii": [
+  "1fb8f26b105445fbaa98ca2577f7067e",
+  "b16328e6147a4d54ab2a548b89ae00d6"
+ ],
+ "volkswagen-karmann-ghia": [
+  "0252832c944c44a3a497a31feccf0393"
+ ],
+ "volkswagen-multivan": [
+  "12651ad71bdb4a7fa09cd1a7cc669276",
+  "d6db3e63387a4d78a95b6c8019cd2665",
+  "38d7c04bf4524dd69bd9bad862acc30f"
+ ],
+ "volkswagen-touareg": [
+  "a8789ac8069441068533d76a8dda367f"
+ ],
+ "volvo-c30": [
+  "3e884160dc25424aa7e8d6e438295b96"
+ ],
+ "volvo-es90": [
+  "a7d81b02abad4b46b83d41c62db5bf57"
+ ],
+ "volvo-xc90": [
+  "e91e35e356ea456ca2c682efe36360b2"
+ ]
+}

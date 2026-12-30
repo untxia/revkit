@@ -1,0 +1,6 @@
+{
+  "marque": "Denza",
+  "modeles": [
+    {"slug":"denza-z","nom":"Z","debut":2026,"wikipedia":"Denza Z","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Denza_Z_003.jpg/960px-Denza_Z_003.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Denza_Z_003.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

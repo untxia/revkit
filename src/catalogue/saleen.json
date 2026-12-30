@@ -1,0 +1,7 @@
+{
+  "marque": "Saleen",
+  "modeles": [
+    {"slug":"saleen-s281","nom":"S281","debut":1996,"fin":2010,"wikipedia":"Saleen S281","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/4/40/Saleen_S281_Mustang_2007.jpg","largeur":960,"hauteur":624,"page":"https://commons.wikimedia.org/wiki/File:Saleen_S281_Mustang_2007.jpg","auteur":"Alcide55 G.Bouchard: Rimouski, Qc, Canada.","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]},
+    {"slug":"saleen-s7","nom":"S7","debut":2000,"fin":2006,"wikipedia":"Saleen S7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/SAG2004_181_Saleen.jpg/960px-SAG2004_181_Saleen.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:SAG2004_181_Saleen.jpg","auteur":"Semnoz sur Wikipédia français","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}
