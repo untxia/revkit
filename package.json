@@ -17,6 +17,7 @@
     "videos:verifier": "node scripts/verifier-videos.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/node": "^11.2.3",
     "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
@@ -24,6 +25,7 @@
     "@electric-sql/pglite": "^0.6.4",
     "@fontsource-variable/funnel-display": "^6.0.0",
     "@fontsource-variable/funnel-sans": "^6.0.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.3.5",
     "@vite-pwa/astro": "^2.0.5",
     "astro": "^7.5.4",
@@ -42,6 +44,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
+    "cf": "^1.4.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

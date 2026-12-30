@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, envField } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
@@ -18,6 +20,10 @@ const site = process.env.PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` 
 const absentes = ['EDITEUR_CONTACT', 'EDITEUR_ADRESSE', 'EDITEUR_TELEPHONE'].filter((nom) => !process.env[nom]?.trim());
 if (process.env.VERCEL_ENV === 'production' && absentes.length)
   throw new Error(`Mentions légales incomplètes, variables à ajouter chez l’hébergeur : ${absentes.join(', ')}.`);
+
+// Essai d'hébergement : HEBERGEUR=cloudflare. L'adaptateur range alors les pages dans son propre dossier.
+const cloudflareActif = process.env.HEBERGEUR === 'cloudflare';
+const pagesCloudflare = fileURLToPath(new URL('./.cloudflare/output/v1/workers/default/assets/', import.meta.url));
 
 export default defineConfig({
   site,
@@ -39,7 +45,8 @@ export default defineConfig({
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',
-  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone', bodySizeLimit: 16 * 1024 }),
+  ...(cloudflareActif && { build: { client: pagesCloudflare } }),
+  adapter: cloudflareActif ? cloudflare({ prerenderEnvironment: 'node', imageService: 'passthrough' }) : process.env.VERCEL ? vercel() : node({ mode: 'standalone', bodySizeLimit: 16 * 1024 }),
   env: {
     schema: {
       DOSSIER_DONNEES: envField.string({ context: 'server', access: 'secret', default: './donnees/assistant' }),

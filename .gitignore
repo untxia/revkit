@@ -10,3 +10,6 @@ playwright-report/
 .cache/
 __pycache__/
 donnees/
+.cloudflare/
+.wrangler/
+.dev.vars*

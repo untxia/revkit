@@ -10,6 +10,12 @@ export function ouvrirMemoire(dossier: string, adresse?: string): Memoire {
   if (memoire) return memoire;
   let base: Promise<Sql> | undefined;
   const ouvrir = async (): Promise<Sql> => {
+    // Cloudflare ne garde pas une connexion d'une visite à l'autre : une requête web par question à la base (Neon).
+    if (adresse && globalThis.navigator?.userAgent === 'Cloudflare-Workers') {
+      const { neon } = await import('@neondatabase/serverless');
+      const requete = neon(adresse);
+      return async (texte, valeurs) => (await requete.query(texte, valeurs)) as never;
+    }
     if (adresse) {
       const { default: pg } = await import('pg');
       const pool = new pg.Pool({ connectionString: adresse, max: 3, connectionTimeoutMillis: 5000 });
