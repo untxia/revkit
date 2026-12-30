@@ -44,7 +44,7 @@ if (!liste) {
 const textes = lire(TEXTES, {});
 const lignes = (f) => fs.readFileSync(ICI + f, 'utf8').split('\n').filter((l) => l.trim() && l[0] !== '#').map((l) => l.trim().split('|'));
 const OUBLIEES = lignes('oubliees.txt');
-for (const lot of lots([...Object.keys(liste), ...OUBLIEES.map((l) => l[2])].filter((t) => !(t in textes)), 50)) {
+for (const lot of lots([...Object.keys(liste), ...OUBLIEES.map((l) => l[2])].filter((t) => !(t in textes) && !t.startsWith('en:')), 50)) {
   const { pages } = await api('fr.wikipedia.org', { titles: lot.join('|'), prop: 'revisions', rvprop: 'content', rvslots: 'main', rvsection: 0 });
   for (const p of pages) textes[p.title] = p.revisions?.[0].slots.main.content ?? '';
   ecrire(TEXTES, textes);
@@ -178,6 +178,7 @@ for (let a; (a = file.shift()); ) {
 for (const a of ajouts) catalogue.set(a.marque, [...(catalogue.get(a.marque) ?? []), a.fiche]);
 ecrire(AJOUTS, ajouts.map((a) => a.fiche.slug));
 for (const [marque, modeles] of catalogue) {
+  for (const m of modeles) m.photo ??= CHOISIES[m.slug];
   modeles.sort((a, b) => (a.slug < b.slug ? -1 : 1));
   fs.writeFileSync(`${CATALOGUE}${slug(marque)}.json`, `{\n  "marque": ${JSON.stringify(marque)},\n  "modeles": [\n${modeles.map((m) => '    ' + JSON.stringify(m)).join(',\n')}\n  ]\n}\n`);
 }

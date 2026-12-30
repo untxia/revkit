@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Assistant from '../components/Assistant';
+import Lecteur from '../components/Lecteur.astro';
 
 export const prerender = true;
 ---
@@ -9,6 +10,7 @@ export const prerender = true;
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Posez votre question</h1>
     <p class="mt-3 mb-8 max-w-prose text-lg">Dites votre voiture et ce que vous cherchez : l’assistant trouve la bonne vidéo ou la bonne fiche.</p>
     <Assistant client:load />
+    <Lecteur />
     <noscript><p class="mt-4">L’assistant a besoin de JavaScript.</p></noscript>
     <p class="mt-6 max-w-prose text-sm text-muted">Assistant automatique, interne à RevKit : il cherche dans les fiches et les vidéos du site, et peut chercher sur YouTube celles qui manquent. Il garde vos questions 90 jours pour s’améliorer, en effaçant plaques, numéros de série, courriels et téléphones. N’indiquez ni nom, ni adresse. <a class="underline underline-offset-2" href="/confidentialite">En savoir plus</a></p>
   </div>

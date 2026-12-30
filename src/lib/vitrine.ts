@@ -26,6 +26,16 @@ export const VITRINE: (Voiture & { slug: string })[] = [
 const AUTRES: Voiture[] = [
   { voiture: 'Alpine A290', energies: ['Électrique'] },
   { voiture: 'Hyundai Ioniq 5', energies: ['Électrique'] },
+  // Marques chinoises, relevées le 30/12/2026 : gammes françaises données par autoschinoises.com, sinon l'article Wikipédia de la voiture.
+  ...['Zeekr 001', 'Zeekr X', 'Zeekr 7X', 'Zeekr 7GT', 'Chery QQ3', 'Geely E2', 'Geely E5', 'Denza Z', 'BYD Atto 3', 'BYD Tang', 'BYD Dolphin', 'BYD Seagull', 'BYD Seal', 'BYD Sealion 07', 'MG 4', 'MG ES5', 'MG S6 EV', 'MG IM5', 'MG IM6', 'MG Cyberster', 'Xpeng P7+', 'Xpeng X9', 'Xpeng G9', 'Leapmotor B03X', 'Leapmotor B05', 'Hongqi E-HS9', 'Hongqi EH7', 'Hongqi EHS7', 'Hongqi EHS5', 'Aiways U5', 'Aiways U6', 'Seres 3', 'Ora 03', 'Aion UT', 'Aion V', 'Xiaomi SU7', 'Xiaomi YU7', 'Firefly EV', 'Nevo Q05', 'Forthing S7', 'Lynk & Co Z20'].map((voiture): Voiture => ({ voiture, energies: ['Électrique'] })),
+  ...['Chery Tiggo 8', 'Omoda 7', 'Jaecoo 7', 'Geely Starray EM-i', 'Denza D9', 'Denza Bao 5', 'BYD Dolphin G', 'BYD Sealion 5 DM-i', 'BYD Seal 6', 'Deepal S05', 'Deepal S07', 'iCaur V27', 'Zeekr 9X', 'Lynk & Co 01', 'Lynk & Co 08'].map((voiture): Voiture => ({ voiture, energies: ['Hybride rechargeable'] })),
+  ...['Chery Tiggo 4', 'MG 3 III', 'Omoda 4'].map((voiture): Voiture => ({ voiture, energies: ['Hybride'] })),
+  { voiture: 'Chery Tiggo 7', energies: ['Hybride', 'Hybride rechargeable'] },
+  { voiture: 'Jaecoo 5', energies: ['Hybride', 'Électrique'] },
+  { voiture: 'BYD Atto 2', energies: ['Électrique', 'Hybride rechargeable'] },
+  { voiture: 'Denza Z9GT', energies: ['Électrique', 'Hybride rechargeable'] },
+  { voiture: 'Leapmotor B10', energies: ['Électrique', 'Hybride rechargeable'] },
+  { voiture: 'Leapmotor C10', energies: ['Électrique', 'Hybride rechargeable'] },
   { voiture: 'Cupra Terramar', energies: ['Hybride', 'Hybride rechargeable'] },
 ];
 export const energiesVitrine = (marque: string, nom: string): string[] => [...VITRINE, ...AUTRES].find((v) => v.voiture === `${marque} ${nom}`)?.energies ?? [];

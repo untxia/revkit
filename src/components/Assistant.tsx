@@ -7,6 +7,9 @@ type Echange = { question: string; reponse?: Reponse & { id: string | null }; av
 const EXEMPLES = ['Vidange Clio 5 TCe 100', 'Plaquettes de frein pour ma 208', 'Taille du coffre de la Sandero 3', 'Pneus Peugeot 308 II'];
 const bouton = 'min-h-11 cursor-pointer rounded-full border-2 border-ink bg-surface px-4.5 py-2 text-left font-semibold hover:bg-ink hover:text-surface disabled:cursor-not-allowed';
 
+/** Une vidéo s'ouvre dans la fenêtre du site (Lecteur.astro). */
+const idVideo = (url: string) => url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
+
 const Sortie = ({ nom, url, precision }: { nom: string; url: string; precision?: string }) => (
   <a href={url} target="_blank" rel="noopener" className="inline-block py-1.5 font-semibold underline underline-offset-2">{nom}<span className="sr-only">{precision && ` : ${precision}`}, nouvel onglet</span></a>
 );
@@ -86,7 +89,9 @@ export default function Assistant() {
                   <ul className="space-y-2.5">
                     {r.liens.map((l) => (
                       <li key={l.url}>
-                        <a href={l.url} rel="noopener" className="font-semibold text-primary underline underline-offset-2">{l.titre}{l.url.startsWith('https://www.youtube') && <span className="sr-only"> (YouTube)</span>}</a>
+                        {idVideo(l.url)
+                          ? <button type="button" data-lire={idVideo(l.url)} data-titre={l.titre} className="cursor-pointer text-left font-semibold text-primary underline underline-offset-2">{l.titre}<span className="sr-only"> (lire la vidéo)</span></button>
+                          : <a href={l.url} rel="noopener" className="font-semibold text-primary underline underline-offset-2">{l.titre}</a>}
                         {l.note && <span className="block text-sm text-muted">{l.url.startsWith('https://www.youtube') && 'YouTube. '}{l.note}</span>}
                       </li>
                     ))}

@@ -1,6 +1,7 @@
 {
   "marque": "Xiaomi",
   "modeles": [
-    {"slug":"xiaomi-su7","nom":"SU7","debut":2023,"wikipedia":"Xiaomi SU7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Xiaomi_SU7_Max_001.jpg/960px-Xiaomi_SU7_Max_001.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Max_001.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+    {"slug":"xiaomi-su7","nom":"SU7","debut":2023,"wikipedia":"Xiaomi SU7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Xiaomi_SU7_Max_001.jpg/960px-Xiaomi_SU7_Max_001.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Max_001.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"xiaomi-yu7","nom":"YU7","debut":2025,"wikipedia":"en:Xiaomi YU7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Xiaomi_YU7_Emerald_Green_Metallic_01.jpg/960px-Xiaomi_YU7_Emerald_Green_Metallic_01.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:Xiaomi_YU7_Emerald_Green_Metallic_01.jpg","auteur":"Ethan Llamas","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
   ]
 }

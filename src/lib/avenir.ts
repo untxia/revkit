@@ -12,7 +12,7 @@ const FLUX = [
   { source: 'L’Auto-Journal', url: 'https://www.autojournal.fr/feed' },
   { source: 'Le Nouvel Automobiliste', url: 'https://lenouvelautomobiliste.fr/feed/' },
 ];
-const MARQUE = /\b(Abarth|Alfa Romeo|Alpine|Aston Martin|Audi|Bentley|BMW|Bugatti|BYD|Chery|Citro[eë]n|Cupra|Dacia|DS|Ferrari|Fiat|Ford|Genesis|Honda|Hyundai|Jaguar|Jeep|Kia|Lamborghini|Lancia|Land Rover|Leapmotor|Lexus|Lotus|Maserati|Mazda|McLaren|Mercedes|MG|Mini|Mitsubishi|Nissan|Opel|Peugeot|Polestar|Porsche|Renault|Rolls-Royce|Seat|Skoda|Škoda|Smart|Subaru|Suzuki|Tesla|Toyota|Volkswagen|Volvo|Xpeng)\b/;
+const MARQUE = /\b(Abarth|Alfa Romeo|Alpine|Aion|Aston Martin|Audi|Bentley|BMW|Bugatti|BYD|Changan|Chery|Citro[eë]n|Cupra|Dacia|Deepal|Denza|DS|Ferrari|Fiat|Ford|Forthing|Geely|Genesis|Honda|Hongqi|Hyundai|iCaur|Jaecoo|Jaguar|Jeep|Kia|Lamborghini|Lancia|Land Rover|Leapmotor|Lexus|Lotus|Lynk & Co|Maserati|Mazda|McLaren|Mercedes|MG|Mini|Mitsubishi|Nio|Nissan|Omoda|Opel|Peugeot|Polestar|Porsche|Renault|Rolls-Royce|Seat|Skoda|Škoda|Smart|Subaru|Suzuki|Tesla|Toyota|Volkswagen|Volvo|Xiaomi|Xpeng|Zeekr)\b/;
 const NOUVEAU = /\bnouve(?:lle|au|autés?)\b|\bfutur(?:e|es|s)?\b|\bprochaine?s?\b|dévoil|révél|\bfuité|\barrive|\bretour\b|prépare|premières? (?:photos?|images?|infos?)|Salon de/i;
 const HORS_SUJET = /préparateur|retour sur|fonctionnalité|occasion|taxe|malus|amende|rappel|Amazon|promo|bon plan|-\d+ ?%|usines?\b|vend(?:ues?|re)\b|ventes?\b|batteries?\b.*(?:démont|feu)|essai\b/i;
 

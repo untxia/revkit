@@ -1,0 +1,7 @@
+{
+  "marque": "Seres",
+  "modeles": [
+    {"slug":"seres-3","nom":"3","debut":2020,"wikipedia":"Seres 3","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/2021_Seres_3_front_view_02.jpg/960px-2021_Seres_3_front_view_02.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:2021_Seres_3_front_view_02.jpg","auteur":"Rutger van der Maar","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"seres-5","nom":"5","debut":2019,"wikipedia":"Seres 5","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Seres_5_IAA_2023_1X7A0327.jpg/960px-Seres_5_IAA_2023_1X7A0327.jpg","largeur":960,"hauteur":641,"page":"https://commons.wikimedia.org/wiki/File:Seres_5_IAA_2023_1X7A0327.jpg","auteur":"Alexander-93","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

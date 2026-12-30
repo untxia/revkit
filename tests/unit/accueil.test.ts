@@ -53,3 +53,10 @@ describe('futures sorties', () => {
     await expect(chercherAVenir(appel(500))).rejects.toThrow();
   });
 });
+
+test('crash-tests : une voiture chinoise vendue sous un autre nom en Europe', () => {
+  const v = (marque: string, nom: string, debut: number) => ({ marque, nom, lien: `${marque} ${nom}`, debut });
+  const t = (marque: string, modele: string) => ({ page: 'p', marque, modele, annee: 2025, youtube: 'abcdefghijk' });
+  const liens = relier([v('BYD', 'Seagull', 2023), v('BYD', 'Dolphin', 2021), v('Omoda', '5', 2022), v('MG', '4', 2022)], [t('byd', 'dolphin surf'), t('chery', 'omoda5'), t('mg', 'mg4 ev urban')]);
+  expect([...liens.keys()].sort()).toEqual(['BYD Seagull', 'Omoda 5']);
+});

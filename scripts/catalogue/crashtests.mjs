@@ -7,9 +7,11 @@ import fs from 'node:fs';
 
 const SORTIE = 'src/crashtests.json', AGENT = { 'user-agent': 'vehicle-catalogue-script/1.0' };
 const faits = fs.existsSync(SORTIE) ? JSON.parse(fs.readFileSync(SORTIE)) : [];
+// Vidéos disparues de YouTube : la page est relue, au cas où Euro NCAP aurait remis la vidéo.
+const refusees = fs.readFileSync('scripts/catalogue/videos_refusees.txt', 'utf8');
 const plan = await (await fetch('https://www.euroncap.com/sitemap.xml', { headers: AGENT })).text();
 const pages = [...plan.matchAll(/<loc>(https:\/\/www\.euroncap\.com\/assessments\/([^/<]+)\/([^/<]+)\/([^/<]+)\/)<\/loc>/g)].map(([, page, marque, modele]) => ({ page, marque, modele: decodeURIComponent(modele.replaceAll('+', ' ')) }));
-const lues = new Set(faits.map((x) => x.page)), file = pages.filter((p) => !lues.has(p.page));
+const lues = new Set(faits.filter((x) => !x.youtube || !refusees.includes(x.youtube)).map((x) => x.page)), file = pages.filter((p) => !lues.has(p.page));
 const fin = Date.now() + 100_000;
 
 /** Une page pèse plus d'un mégaoctet, mais la vidéo et le titre sont au début : on arrête de lire dès qu'on les a. */
@@ -27,7 +29,7 @@ async function lire(p) {
   return { ...p, titre, annee: Number(titre.match(/\b(20[0-3]\d) Safety/)?.[1] ?? t.replace(/<[^>]+>/g, ' ').match(/\b(20[0-3]\d)\s+(?:Standard|With)/)?.[1] ?? titre.replace(' 2008', '').match(/\b20[0-3]\d\b/)?.[0]) || undefined, youtube: video };
 }
 await Promise.all(Array.from({ length: 5 }, async () => {
-  for (let p; Date.now() < fin && (p = file.shift()); ) { const x = await lire(p).catch(() => undefined); if (x) faits.push(x); }
+  for (let p; Date.now() < fin && (p = file.shift()); ) { const x = await lire(p).catch(() => undefined); if (x) { const i = faits.findIndex((y) => y.page === x.page); if (x.youtube && refusees.includes(x.youtube)) delete x.youtube; if (i < 0) faits.push(x); else faits[i] = x; } }
 }));
 faits.sort((a, b) => (a.page < b.page ? -1 : 1));
 fs.writeFileSync(SORTIE, `[\n${faits.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);

@@ -27,7 +27,7 @@ async function wikipedia() {
   const f = `${CACHE}/wiki.json`;
   // Seuls les articles nouveaux sont téléchargés ; un article introuvable reste noté vide.
   const textes = fs.existsSync(f) ? lireJson(f) : {};
-  const titres = [...new Set(voitures.map((v) => v.wikipedia).filter(Boolean))].filter((t) => !(t in textes));
+  const titres = [...new Set(voitures.map((v) => v.wikipedia).filter((t) => t && !t.startsWith('en:')))].filter((t) => !(t in textes));
   for (let i = 0; i < titres.length; i += 50) {
     const lot = titres.slice(i, i + 50);
     const body = new URLSearchParams({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', format: 'json', formatversion: '2', redirects: '1', titles: lot.join('|') });

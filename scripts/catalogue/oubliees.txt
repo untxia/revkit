@@ -61,3 +61,56 @@ Suzuki|Swift III|Suzuki Swift III|2016|2024
 Suzuki|Swift IV|Suzuki Swift IV|2023|
 Volkswagen|ID. Buzz|Volkswagen ID. Buzz|2022|
 Volkswagen|XL1|Volkswagen XL1|2013|2013
+# Marques chinoises vendues ou annoncées en France, relevées le 30/12/2026 (sources : src/lib/chinoises.ts). « en: » : article de Wikipédia en anglais, faute d’article français.
+Zeekr|001|Zeekr 001|2021|
+Zeekr|X|Zeekr X|2023|
+Zeekr|7X|Zeekr 7X|2024|
+Zeekr|7GT|Zeekr 7GT|2025|
+Zeekr|9X|en:Zeekr 9X|2025|
+Chery|Tiggo 4|en:Chery Tiggo 5x|2017|
+Chery|Tiggo 7|Chery Tiggo 7|2016|
+Chery|Tiggo 8|Chery Tiggo 8|2018|
+Chery|Tiggo 9|Chery Tiggo 9|2023|
+Chery|QQ3|en:Chery QQ3|2026|
+Omoda|4|en:Omoda O4|2026|
+Omoda|5|en:Omoda C5|2022|
+Omoda|7|en:Omoda C7|2025|
+Omoda|9|en:Exeed Yaoguang|2022|
+Jaecoo|5|en:Jaecoo J5|2025|
+Jaecoo|7|en:Jaecoo J7|2023|
+Geely|E2|en:Geely EX2|2024|
+Geely|E5|en:Geely EX5|2024|
+Geely|Starray EM-i|en:Geely Galaxy Starship 7|2024|
+Denza|Z9GT|en:Denza Z9|2024|
+Denza|D9|en:Denza D9|2022|
+Denza|Bao 5|en:Denza B5|2023|
+BYD|Atto 2|en:BYD Atto 2|2024|
+BYD|Atto 3|en:BYD Atto 3|2022|
+BYD|Dolphin G|en:BYD Dolphin G|2026|
+BYD|Tang|BYD Tang|2015|
+BYD|Sealion 5 DM-i|en:BYD Song Pro|2025|
+MG|4|MG4|2022|
+MG|S6 EV|en:MGS6 EV|2025|
+MG|IM5|en:IM L6|2024|
+MG|IM6|en:IM LS6|2023|
+Xpeng|P7+|en:XPeng P7+|2024|
+Xpeng|X9|en:XPeng X9|2023|
+Leapmotor|B03X|en:Leapmotor B03X|2026|
+Hongqi|E-HS9|en:Hongqi E-HS9|2020|
+Hongqi|EH7|Hongqi EH7|2023|
+Hongqi|EHS7|Hongqi EHS7|2024|
+Hongqi|EHS5|en:Hongqi Tiangong 06|2025|
+Aiways|U5|Aiways U5|2019|2023
+Aiways|U6|Aiways U6|2021|2023
+Seres|3|Seres 3|2020|
+Seres|5|Seres 5|2019|
+Ora|03|ORA Haomao|2020|
+Aion|UT|en:Aion UT|2025|
+Aion|V|Aion V|2020|
+Xiaomi|YU7|en:Xiaomi YU7|2025|
+Firefly|EV|en:Firefly (vehicle)|2025|
+Deepal|S05|en:Deepal S05|2024|
+Deepal|S07|en:Deepal S07|2023|
+Nevo|Q05|en:Changan Nevo Q05|2023|
+iCaur|V27|en:ICar V27|2026|
+Forthing|S7|en:Forthing Xinghai S7|2025|
