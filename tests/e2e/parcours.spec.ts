@@ -56,7 +56,7 @@ test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo 
 });
 
 test('fiche détaillée : moteurs à ouvrir, taille, pneus, et retour à l’accueil', async ({ page }) => {
-  await page.goto('/voitures/peugeot-308-ii#moteurs');
+  await page.goto('/voitures/peugeot-308-ii');
   const moteur = page.locator('#moteurs details', { hasText: '1.2 PureTech 130 ch' });
   await moteur.locator('summary').click();
   await expect(moteur).toContainText('L/100 km');
@@ -75,7 +75,7 @@ test('fiche détaillée : moteurs à ouvrir, taille, pneus, et retour à l’acc
 });
 
 test('les boutons de tâche montrent tout leur texte', async ({ page }) => {
-  await page.goto('/voitures/peugeot-308-ii#atelier');
+  await page.goto('/voitures/peugeot-308-ii');
   const coupes = await page.locator('#taches button').evaluateAll((l) => l.filter((b) => { const r = b.getBoundingClientRect(); return b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight || r.right > document.documentElement.clientWidth; }).length);
   expect(coupes).toBe(0);
 });
@@ -97,7 +97,7 @@ test('la voiture ouverte du mur est entière, avec ou sans filtre', async ({ pag
 });
 
 test('fiche : autonomie à recalculer, coffre 7 et 5 places, accessoires et attelage', async ({ page }) => {
-  await page.goto('/voitures/peugeot-308-ii#autonomie');
+  await page.goto('/voitures/peugeot-308-ii');
   await expect(page.locator('#coffre')).toContainText('420 L');
   const km = page.locator('#autonomie [data-conso]').first();
   const avant = await km.textContent();
@@ -152,7 +152,7 @@ test('atelier : vidéos choisies, tâche inconnue, voiture électrique', async (
   await page.keyboard.press('Enter');
   await expect(page.getByRole('link', { name: 'Demander à l’assistant' })).toBeVisible();
   await expect(page.locator('#atelier-resultat')).toBeHidden();
-  await page.goto('/voitures/tesla-model-y#atelier');
+  await page.goto('/voitures/tesla-model-y');
   await expect(page.locator('#taches').getByRole('button', { name: 'Faire la vidange' })).toHaveCount(0);
   await page.getByLabel('Ce que vous voulez faire').fill('vidange');
   await page.keyboard.press('Enter');
@@ -213,9 +213,7 @@ test('barre de recherche : trouver une voiture par son nom et l’ouvrir', async
   await champ.press('ArrowDown');
   await champ.press('Enter');
   await expect(page).toHaveURL('/voitures/cupra-raval');
-  await page.getByRole('link', { name: 'Essais et crash-tests' }).click();
   await expect(page.getByRole('button', { name: /Crash-test officiel/ })).toBeVisible();
-  await page.getByRole('link', { name: 'Acheter', exact: true }).click();
   await expect(page.getByRole('link', { name: /Site officiel Cupra/ })).toHaveAttribute('href', 'https://www.cupra.com/fr-fr/');
 });
 
@@ -262,22 +260,6 @@ test('un lien direct ouvre la bonne zone, une zone sans vidéo le dit', async ({
   await expect(page.locator('#moteur option')).toHaveCount(11);
   await expect(page.locator('#moteur')).toHaveValue('');
   await expect(page.getByText('Pas encore de vidéo pour ce choix.')).toBeVisible();
-});
-
-test('fiche : une seule partie à la fois, sans défilement sur le côté', async ({ page }) => {
-  await page.goto('/voitures/peugeot-308-ii');
-  const onglets = page.getByRole('navigation', { name: 'Dans cette fiche' }).getByRole('link');
-  await expect(page.locator('#photos')).toBeVisible();
-  for (const [nom, vue] of [['Vidéos et pièces', '#atelier'], ['Fiche technique', '#moteurs'], ['Acheter', '#acheter'], ['Accessoires', '#attelage']]) {
-    await onglets.filter({ hasText: nom }).click();
-    await expect(page.locator(vue)).toBeVisible();
-    await expect(onglets.filter({ hasText: nom })).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator('#photos')).toBeHidden();
-  }
-  expect(await page.locator('#onglets ul').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
-  // Un lien vers une section ouvre l'onglet qui la contient.
-  await page.goto('/voitures/peugeot-308-ii#coffre');
-  await expect(page.locator('#coffre')).toBeInViewport();
 });
 
 test('une fiche mène aux autres voitures de la marque', async ({ page }) => {

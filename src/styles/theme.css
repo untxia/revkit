@@ -108,8 +108,6 @@
   /* Lueur du logo sur les fiches : la couleur de la voiture (`--teinte-fiche`, posée par Entete.astro), bleu-vert sinon. */
   /* Le rouge n'est vif qu'un peu plus sombre que le jaune ou le bleu-vert. */
   :root { --clarte: calc(.8 - .1 * cos((var(--teinte-fiche, 185) - 20) * 1deg)); --fil: oklch(var(--clarte) .21 var(--teinte-fiche, 185)); }
-  /* Parties d'une fiche fermées par ses onglets (Onglets.astro). */
-  [data-cachee] { display: none !important; }
   .ombre-texte { text-shadow: 0 1px 1px rgb(17 17 20 / .9), 0 4px 10px rgb(17 17 20 / .75), 0 14px 38px rgb(17 17 20 / .7); }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
