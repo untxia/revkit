@@ -1,0 +1,35 @@
+---
+/** Nombre de visiteurs, comme un compteur kilométrique. Caché tant que le serveur n'a pas répondu. Demandé une fois par onglet. */
+---
+<p id="compteur" hidden class="mb-4 flex flex-wrap items-center gap-3 [&[hidden]]:hidden">
+  <span data-chiffres aria-hidden="true" class="flex gap-0.5 rounded-lg bg-ink p-1 font-title text-2xl leading-none font-bold text-surface tabular-nums"></span>
+  <span data-texte class="text-base font-semibold"></span>
+</p>
+<script>
+  const boite = document.querySelector<HTMLElement>('#compteur')!;
+  const montrer = (total: number) => {
+    const chiffres = boite.querySelector('[data-chiffres]')!, mot = total > 1 ? 'visiteurs' : 'visiteur';
+    chiffres.replaceChildren(...String(total).padStart(6, '0').split('').map((c) => {
+      const s = document.createElement('span');
+      s.className = 'rounded-sm bg-surface/15 px-1.5 py-1.5';
+      s.textContent = c;
+      return s;
+    }));
+    const lu = document.createElement('span');
+    lu.className = 'sr-only';
+    lu.textContent = `${total.toLocaleString('fr-FR')} `;
+    boite.querySelector('[data-texte]')!.replaceChildren(lu, mot);
+    boite.hidden = false;
+  };
+  const lire = () => { try { return Number(sessionStorage.getItem('visiteurs')); } catch { return 0; } };
+  const connu = lire();
+  if (connu) montrer(connu);
+  else fetch('/api/visite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .then((r) => (r.ok ? r.json() : undefined))
+    .then((j?: { total: number }) => {
+      if (!j?.total) return;
+      try { sessionStorage.setItem('visiteurs', String(j.total)); } catch { /* navigation privée */ }
+      montrer(j.total);
+    })
+    .catch(() => { /* hors ligne : pas de compteur */ });
+</script>

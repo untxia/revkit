@@ -18,4 +18,5 @@ Site Astro 7 + Tailwind 4, React seulement pour la phrase de recherche et l'assi
 - Une nouvelle page `.astro` doit exporter `prerender = true` ; seul `src/pages/api/` tourne sur le serveur.
 - Recherche YouTube : 100 par jour, résultats gardés 30 jours au plus (règles de YouTube). Toujours passer par `videosPour`.
 - Assistant dans `src/lib/assistant/` : interne, sans LLM ; seul `internet.ts` appelle l'extérieur. Il n'apprend que des mots vers des thèmes existants, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
+- Compteur de visiteurs : `Compteur.astro` (bas de page), `src/pages/api/visite.ts`, tables `visiteurs` et `visites` dans `memoire.ts`. Une personne compte une fois par mois ; jamais d’adresse IP enregistrée, et la page de confidentialité doit rester exacte.
 - Jamais de secret dans le code ; pas de refonte sans demander ; V1 simple d'abord.

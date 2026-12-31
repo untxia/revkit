@@ -123,6 +123,20 @@ describe('apprentissage', () => {
     return { ...r.reponse, id: await memoire.enregistrer({ question, type: r.reponse.type, slug: c.slug, theme: c.theme, liens: r.reponse.liens.map((l) => l.url), inconnus: r.inconnus, viaAppris: r.viaAppris }) };
   };
 
+  test('le compteur compte chaque visiteur une seule fois', async () => {
+    expect(await memoire.visite()).toBe(0);
+    expect(await memoire.visite('a')).toBe(1);
+    expect(await memoire.visite('a')).toBe(1);
+    expect(await memoire.visite('b')).toBe(2);
+    expect(await memoire.visite()).toBe(2);
+    expect((await memoire.bilan()).visiteurs).toEqual({ total: 2, semaine: 2, jour: 2 });
+    // L'empreinte s'efface, le nombre reste.
+    await sql("UPDATE visiteurs SET le = now() - interval '40 days'");
+    await memoire.menage();
+    expect(await sql('SELECT * FROM visiteurs')).toHaveLength(0);
+    expect(await memoire.visite()).toBe(2);
+  });
+
   test('un mot inconnu est compris après trois confirmations, pour toutes les voitures', async () => {
     for (let i = 0; i < 3; i++) {
       const r = await demander('patins clio 5');

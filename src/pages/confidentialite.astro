@@ -1,6 +1,6 @@
 ---
 import { EDITEUR_CONTACT, EDITEUR_NOM } from 'astro:env/server';
-import { JOURS_DEMANDES, JOURS_VIDEO } from '../lib/assistant/memoire';
+import { JOURS_DEMANDES, JOURS_VIDEO, JOURS_VISITEUR } from '../lib/assistant/memoire';
 import Page from '../layouts/Page.astro';
 
 export const prerender = true;
@@ -10,7 +10,7 @@ const lien = 'underline underline-offset-2';
   <div class="cadre max-w-225 pt-6">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Confidentialité</h1>
     <div class="mt-8 max-w-prose space-y-4 [&_h2]:pt-5 [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
-      <p>RevKit fonctionne sans compte, sans publicité et sans mesure d’audience. Il ne dépose aucun cookie.</p>
+      <p>RevKit fonctionne sans compte, sans publicité et sans cookie. Il compte seulement ses visiteurs.</p>
 
       <h2>Responsable</h2>
       <p>{EDITEUR_NOM ?? 'L’éditeur du site'}, joignable à cette adresse : {EDITEUR_CONTACT ? <a class={lien} href={`mailto:${EDITEUR_CONTACT}`}>{EDITEUR_CONTACT}</a> : <strong>à renseigner avant la mise en ligne</strong>}.</p>
@@ -23,13 +23,17 @@ const lien = 'underline underline-offset-2';
       <p>But : répondre, repérer ce qui manque et améliorer l’assistant. Base légale : notre intérêt légitime à faire fonctionner et progresser le service. Durée : {JOURS_DEMANDES} jours, puis effacement automatique. Les mots appris et le score des vidéos sont gardés plus longtemps, sans lien avec vous.</p>
       <p>Utiliser l’assistant est facultatif : tout le catalogue reste accessible sans lui. Aucune décision vous concernant n’est prise automatiquement.</p>
 
+      <h2>Le compteur de visiteurs</h2>
+      <p>Pour ne compter chaque personne qu’une fois par mois, RevKit calcule une empreinte à partir de votre adresse IP et du type de votre navigateur. Ni l’adresse ni le navigateur ne sont enregistrés. L’empreinte change chaque mois et s’efface au bout de {JOURS_VISITEUR} jours environ&nbsp;; il ne reste qu’un nombre de visiteurs par jour. Les pages que vous regardez ne sont pas suivies. Base légale : notre intérêt légitime à connaître la fréquentation du site.</p>
+      <p>Pour ne pas être compté, activez «&nbsp;Ne pas me pister&nbsp;» (Do Not Track ou Global Privacy Control) dans votre navigateur.</p>
+
       <h2>Votre adresse IP</h2>
       <p>Elle est nécessaire pour vous envoyer les pages. L’assistant et la recherche de vidéos la gardent aussi en mémoire, une heure environ, pour limiter les abus. Notre hébergeur peut la conserver dans ses journaux techniques.</p>
 
       <h2>Services extérieurs</h2>
       <ul>
         <li><strong>Vercel</strong> (États-Unis) héberge le site. Voir sa <a class={lien} href="https://vercel.com/legal/privacy-policy" rel="noopener">politique de confidentialité</a>.</li>
-        <li><strong>Neon</strong> (groupe Databricks, États-Unis) héberge la base de l’assistant, sur des serveurs situés à Francfort, en Allemagne. Voir sa <a class={lien} href="https://neon.com/privacy-guide" rel="noopener">politique de confidentialité</a>.</li>
+        <li><strong>Neon</strong> (groupe Databricks, États-Unis) héberge la base de l’assistant et du compteur, sur des serveurs situés à Francfort, en Allemagne. Voir sa <a class={lien} href="https://neon.com/privacy-guide" rel="noopener">politique de confidentialité</a>.</li>
         <li><strong>Wikimedia</strong> envoie les photos des voitures : votre navigateur les demande directement à ses serveurs, qui reçoivent votre adresse IP. Voir sa <a class={lien} href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">politique de confidentialité</a>.</li>
         <li><strong>Sketchfab</strong> (Epic Games) n’est contacté que lorsque vous ouvrez une voiture en 3D ; il peut alors déposer des cookies. Voir ses <a class={lien} href="https://sketchfab.com/privacy" rel="noopener">règles de confidentialité</a>.</li>
         <li><strong>YouTube</strong> (Google) n’est contacté par votre navigateur que lorsque vous lancez une vidéo : avant, l’image de la vidéo passe par notre serveur, qui ne transmet rien sur vous ; Google peut alors déposer des cookies. RevKit utilise aussi les services API de YouTube pour chercher des vidéos, sur les fiches et dans l’assistant : notre serveur envoie la voiture et le sujet, jamais votre question ni votre adresse. Les résultats sont gardés {JOURS_VIDEO} jours au plus. Voir les <a class={lien} href="https://www.youtube.com/t/terms" rel="noopener">conditions de YouTube</a> et les <a class={lien} href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité de Google</a>.</li>
@@ -37,11 +41,11 @@ const lien = 'underline underline-offset-2';
       <p>Certaines de ces sociétés sont situées aux États-Unis. Les garanties qui encadrent ces transferts sont décrites dans leurs politiques. Nous ne vendons aucune donnée.</p>
 
       <h2>Sur votre appareil</h2>
-      <p>RevKit garde les pages visitées dans votre navigateur pour fonctionner hors ligne, et retient jusqu’à la fermeture de l’onglet que vous êtes déjà entré sur le site. Vous pouvez les effacer dans les réglages du navigateur, à la rubrique des données de sites.</p>
+      <p>RevKit garde les pages visitées dans votre navigateur pour fonctionner hors ligne, et retient jusqu’à la fermeture de l’onglet que vous êtes déjà entré sur le site et le nombre affiché par le compteur. Vous pouvez les effacer dans les réglages du navigateur, à la rubrique des données de sites.</p>
 
       <h2>Vos droits</h2>
       <p>Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur utilisation, en écrivant à l’adresse ci-dessus. Les questions étant enregistrées sans nom, précisez la date et le texte de la vôtre pour que nous puissions la retrouver. Vous pouvez aussi adresser une réclamation à la <a class={lien} href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
-      <p class="text-sm text-muted">Dernière mise à jour : 30 décembre 2026.</p>
+      <p class="text-sm text-muted">Dernière mise à jour : 31 décembre 2026.</p>
     </div>
   </div>
 </Page>

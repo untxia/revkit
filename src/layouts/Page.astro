@@ -3,6 +3,7 @@ import '../styles/global.css';
 import theme from '../styles/theme.css?raw';
 import { pwaInfo } from 'virtual:pwa-info';
 import { couleur } from '../lib/theme';
+import Compteur from '../components/Compteur.astro';
 import Logo from '../components/Logo.astro';
 
 interface Props { titre: string; description: string; indexer?: boolean; fond?: 'bg' | 'surface'; /** Pages parentes, pour revenir en arrière. */ fil?: { nom: string; lien: string }[] }
@@ -56,6 +57,7 @@ const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     </header>
     <main id="contenu" class="outline-none flex flex-1 flex-col"><slot /></main>
     <footer class="cadre py-6 text-sm">
+      <Compteur />
       Version d’essai. Les tutos ne remplacent pas la documentation du constructeur : vérifiez les pièces et les couples de serrage avant d’intervenir.
       <span class="mt-2 flex flex-wrap gap-x-5"><a class="flex min-h-11 items-center underline underline-offset-2" href="/mentions-legales">Mentions légales</a><a class="flex min-h-11 items-center underline underline-offset-2" href="/confidentialite">Confidentialité</a></span>
     </footer>
