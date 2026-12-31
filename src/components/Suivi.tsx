@@ -3,6 +3,7 @@ import { CONFIRMATIONS } from '../lib/assistant/memoire';
 import { THEMES, type IdTheme } from '../lib/assistant/themes';
 
 type Bilan = {
+  visiteurs: { total: number; semaine: number; jour: number };
   resume: { demandes: number; repondues: number; utiles: number; inutiles: number };
   manques: { slug: string; theme: string; fois: number }[];
   incomprises: { question: string; fois: number }[];
@@ -48,6 +49,7 @@ export default function Suivi() {
       )}
       {erreur && <p role="alert" className="font-semibold text-danger">{erreur}</p>}
       {bilan && <>
+        <p className="text-lg">Visiteurs : <strong>{bilan.visiteurs.total}</strong> en tout, {bilan.visiteurs.semaine} nouveaux sur 7 jours, {bilan.visiteurs.jour} aujourd’hui.</p>
         <p className="text-lg">Sur 30 jours : {bilan.resume.demandes} questions, dont {bilan.resume.repondues} avec une réponse. Avis : {bilan.resume.utiles} oui, {bilan.resume.inutiles} non.</p>
         <Liste titre="Contenus à ajouter en premier" vide={!bilan.manques.length}>
           {bilan.manques.map((m) => <li key={m.slug + m.theme} className={ligne}><span>{nom(m.theme)}, <a href={`/modeles/${m.slug}`} className="text-primary underline">{m.slug}</a></span><span className="text-muted">{m.fois} fois</span></li>)}

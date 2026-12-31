@@ -17,4 +17,5 @@ Site Astro 7 + Tailwind 4, React seulement pour la phrase de recherche et l'assi
 - Rien de YouTube ni de Sketchfab ne se charge avant un clic ; les images des vidéos passent par `src/pages/api/miniature.ts`.
 - Une nouvelle page `.astro` doit exporter `prerender = true` ; seul `src/pages/api/` tourne sur le serveur.
 - Assistant dans `src/lib/assistant/` : interne, sans LLM ; seul `internet.ts` appelle l'extérieur. Il n'apprend que des mots vers des thèmes existants, et n'enregistre jamais plaque, VIN, courriel ni téléphone.
+- Compteur de visiteurs : `Compteur.astro` (bas de page), `src/pages/api/visite.ts`, tables `visiteurs` et `visites` dans `memoire.ts`. Une personne compte une fois par mois ; jamais d’adresse IP enregistrée, et la page de confidentialité doit rester exacte.
 - Jamais de secret dans le code ; pas de refonte sans demander ; V1 simple d'abord.

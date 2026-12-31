@@ -8,6 +8,8 @@ export type Sql = <T = Record<string, unknown>>(texte: string, valeurs?: unknown
 export const JOURS_DEMANDES = 90;
 /** Règle de YouTube : 30 jours au plus sans rafraîchir. https://developers.google.com/youtube/terms/developer-policies */
 export const JOURS_VIDEO = 30;
+/** Une empreinte de visiteur change chaque mois : inutile de la garder plus longtemps. */
+export const JOURS_VISITEUR = 31;
 /** Un mot nouveau n'est utilisé qu'après ce nombre de confirmations. */
 export const CONFIRMATIONS = 3;
 
@@ -43,6 +45,9 @@ const SCHEMA = [
   // Une personne ne compte qu'une fois par mot et par vidéo. `qui` est une empreinte, jamais une adresse.
   'CREATE TABLE IF NOT EXISTS voix (qui text, sur text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (qui, sur))',
   'CREATE TABLE IF NOT EXISTS recherches (slug text, theme text, le timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (slug, theme))',
+  // Compteur de visiteurs : `visiteurs` évite de compter deux fois, `visites` garde seulement un nombre par jour.
+  'CREATE TABLE IF NOT EXISTS visiteurs (qui text PRIMARY KEY, le timestamptz NOT NULL DEFAULT now())',
+  'CREATE TABLE IF NOT EXISTS visites (jour date PRIMARY KEY, n integer NOT NULL)',
 ];
 
 /** Retire plaques, VIN, courriels et téléphones avant tout enregistrement. */
@@ -140,12 +145,23 @@ export function creerMemoire(sql: Sql) {
           ON CONFLICT (url) DO UPDATE SET titre = excluded.titre, le = now()`, [v.url, v.slug, v.theme, v.titre.slice(0, 200)]);
     },
 
+    /** Compte un visiteur, une fois par empreinte, et rend le total. Sans empreinte : le total seulement. */
+    async visite(qui?: string) {
+      await preparer();
+      if (qui) await sql(`WITH nouveau AS (INSERT INTO visiteurs (qui) VALUES ($1) ON CONFLICT DO NOTHING RETURNING qui)
+        INSERT INTO visites (jour, n) SELECT (now() AT TIME ZONE 'Europe/Paris')::date, 1 FROM nouveau ON CONFLICT (jour) DO UPDATE SET n = visites.n + 1`, [qui]);
+      return (await sql<{ total: number }>('SELECT coalesce(sum(n), 0)::int AS total FROM visites'))[0].total;
+    },
+
     /** Pour la page de suivi. */
     async bilan() {
       await preparer();
       const [resume] = await sql(`SELECT count(*)::int AS demandes, (count(*) FILTER (WHERE type = 'reponse'))::int AS repondues,
         (count(*) FILTER (WHERE utile))::int AS utiles, (count(*) FILTER (WHERE NOT utile))::int AS inutiles FROM demandes WHERE le > now() - interval '30 days'`);
+      const [visiteurs] = await sql(`SELECT coalesce(sum(n), 0)::int AS total, coalesce(sum(n) FILTER (WHERE jour > (now() AT TIME ZONE 'Europe/Paris')::date - 7), 0)::int AS semaine,
+        coalesce(sum(n) FILTER (WHERE jour = (now() AT TIME ZONE 'Europe/Paris')::date), 0)::int AS jour FROM visites`);
       return {
+        visiteurs,
         resume,
         manques: await sql(`SELECT slug, theme, count(*)::int AS fois FROM demandes WHERE type = 'vide' AND theme IS NOT NULL AND slug IS NOT NULL GROUP BY slug, theme ORDER BY fois DESC LIMIT 20`),
         incomprises: await sql(`SELECT question, count(*)::int AS fois FROM demandes WHERE type = 'inconnu' OR utile = false GROUP BY question ORDER BY fois DESC, max(le) DESC LIMIT 30`),
@@ -164,6 +180,7 @@ export function creerMemoire(sql: Sql) {
       await preparer();
       await sql(`DELETE FROM demandes WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
       await sql(`DELETE FROM voix WHERE le < now() - interval '${JOURS_DEMANDES} days'`);
+      await sql(`DELETE FROM visiteurs WHERE le < now() - interval '${JOURS_VISITEUR} days'`);
       await sql(`DELETE FROM videos_apprises WHERE le < now() - interval '${JOURS_VIDEO} days'`);
       await sql(`DELETE FROM mots_appris WHERE fois < 1 OR (fois < ${CONFIRMATIONS} AND le < now() - interval '${JOURS_DEMANDES} days')`);
     },

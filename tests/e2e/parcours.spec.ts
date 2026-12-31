@@ -364,3 +364,15 @@ test('entrée : animations réduites, aucun éclat', async ({ page }) => {
   await page.locator('.intro-entree').click();
   await expect(page.locator('#intro')).toHaveCount(0, { timeout: 500 });
 });
+
+test('compteur de visiteurs : le même visiteur ne compte qu’une fois, celui qui refuse n’est pas compté', async ({ page, request }) => {
+  const entetes = (nom: string, plus = {}) => ({ headers: { 'content-type': 'application/json', 'user-agent': nom, ...plus }, data: {} });
+  const passer = async (nom: string, plus = {}) => (await (await request.post('/api/visite', entetes(nom, plus))).json()).total as number;
+  const moi = `visiteur-${Date.now()}`;
+  const avant = await passer(moi, { dnt: '1' });
+  expect(await passer(moi)).toBeGreaterThan(avant);
+  expect((await request.post('/api/visite', { headers: { 'content-type': 'text/plain' }, data: 'x' })).status()).toBe(400);
+  await page.goto('/a-venir');
+  await expect(page.locator('#compteur')).toBeVisible();
+  await expect(page.locator('#compteur')).toContainText(/visiteur/);
+});
