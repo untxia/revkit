@@ -1,0 +1,7 @@
+{
+  "marque": "Spyker",
+  "modeles": [
+    {"slug":"spyker-c12","nom":"C12","debut":2006,"fin":2008,"wikipedia":"Spyker C12","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/STA42533.JPG/960px-STA42533.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:STA42533.JPG","auteur":"Joosthug","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]},
+    {"slug":"spyker-c8","nom":"C8","debut":2001,"wikipedia":"Spyker C8","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/5/5c/Spyker.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Spyker.jpg","auteur":"User BabyNuke on en.wikipedia","licence":"Public domain"},"moteurs":[]}
+  ]
+}

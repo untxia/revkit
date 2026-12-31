@@ -1,0 +1,6 @@
+{
+  "marque": "Marcos",
+  "modeles": [
+    {"slug":"marcos-gt","nom":"GT","debut":1964,"fin":1990,"wikipedia":"Marcos GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Marcos_1600_GT.jpg/960px-Marcos_1600_GT.jpg","largeur":960,"hauteur":578,"page":"https://commons.wikimedia.org/wiki/File:Marcos_1600_GT.jpg","auteur":"Chris Sampson ; cropped by uploader Mr.choppers","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

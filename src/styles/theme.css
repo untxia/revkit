@@ -39,7 +39,7 @@
   --rk-muted: #54545C;
   --rk-line: #D5D5DA;
   --rk-control: #75757E;
-  --rk-primary: #111114;
+  --rk-primary: #1F49FF;
   --rk-on-primary: #FFFFFF;
   --rk-accent: #FFC93C;
   --rk-on-accent: #111114;
@@ -53,7 +53,142 @@
   body { background: var(--rk-bg); color: var(--rk-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
   h1, h2, h3 { font-family: var(--font-title); line-height: 1.05; }
   :focus-visible { outline: 3px solid var(--rk-focus, var(--rk-ink)); outline-offset: 2px; }
+  /* Haut des fiches : `--teinte` (0 à 360) vient de la photo, posée par Entete.astro. Toujours claire, sur un fond assombri. */
+  .teinte { color: #FFFFFF; }
+  [data-coloree] .teinte { color: oklch(.84 .14 var(--teinte)); }
+  .entete::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(17 17 20 / .4), rgb(17 17 20 / .12) 45%, rgb(17 17 20 / .1)); }
+  .entete::after { content: ''; position: absolute; inset: auto 0 0; z-index: 3; height: 9rem; pointer-events: none; background: linear-gradient(0deg, rgb(17 17 20 / .85), transparent); }
+  /* Voiture découpée : décor sombre, lettres de métal bordées d'un néon à la couleur de la voiture. Tailles posées par Entete.astro. */
+  .entete-3d { --neon: oklch(.8 .05 250); --cote: oklch(.34 .04 250); --halo: oklch(.7 .08 250 / .55); position: relative; isolation: isolate; overflow-x: clip; padding-top: .75rem; color: #FFFFFF; }
+  .entete-3d[data-coloree] { --neon: oklch(.7 .19 var(--teinte)); --cote: oklch(.36 .13 var(--teinte)); --halo: oklch(.62 .21 var(--teinte) / .6); }
+  .entete-3d { --tranche: oklch(.55 .05 250); --fond-tranche: oklch(.13 .02 250); --sol: oklch(.72 .03 250);
+    --chrome: linear-gradient(176deg, #FFFFFF 14%, #D3DAE4 30%, #8E99AA 47%, #39404D 53%, #6B7482 58%, var(--sol) 72%, #F2F4F7 88%); }
+  .entete-3d[data-coloree] { --tranche: oklch(.56 .18 var(--teinte)); --fond-tranche: oklch(.15 .05 var(--teinte)); --sol: oklch(.74 .07 var(--teinte)); }
+  .decor { position: absolute; inset: calc(.75rem + var(--bord, 6vw)) 0 0; z-index: -1; overflow: hidden; background: #0C0E13; }
+  .decor img { position: absolute; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; opacity: .34; filter: blur(28px) saturate(1.3); }
+  .decor::before { content: ''; position: absolute; inset: 0 0 52%; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 5.5rem), linear-gradient(180deg, rgb(8 9 13 / .55), rgb(8 9 13 / .1)); border-bottom: 1px solid rgb(255 255 255 / .14); }
+  .decor::after { content: ''; position: absolute; inset: 48% 0 0; background: radial-gradient(38% 80% at 12% 0, var(--halo), transparent), radial-gradient(38% 80% at 88% 0, var(--halo), transparent), linear-gradient(180deg, rgb(10 11 15 / .55), rgb(8 9 12 / .94) 70%); }
+  .titre-3d { position: relative; display: grid; justify-items: center; gap: .1em 0; font-weight: 800; white-space: nowrap; text-transform: uppercase; pointer-events: none; }
+  .titre-3d [data-ligne] { display: flex; align-items: center; justify-content: center; gap: .16em; width: max-content; padding-inline: .1em; font-size: 14vw; line-height: .8; letter-spacing: -.01em; }
+  .metal { position: relative; display: inline-block; transform: skewX(-13deg); color: transparent; }
+  .metal::before, .metal::after { content: attr(data-t); content: attr(data-t) / ''; position: absolute; inset: 0; white-space: pre; }
+  /* Épaisseur : 40 tranches, de la couleur de la voiture au presque noir, puis l'ombre portée sur le décor. */
+  .metal::before { color: var(--neon); -webkit-text-stroke: .016em var(--neon); paint-order: stroke fill;
+    text-shadow: 0.0022em 0.0044em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 5%), 0.0043em 0.0088em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 9%), 0.0065em 0.0132em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 13%), 0.0086em 0.0176em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 16%), 0.0108em 0.0221em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 19%), 0.0130em 0.0265em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 22%), 0.0151em 0.0309em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 25%), 0.0173em 0.0353em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 28%), 0.0194em 0.0397em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 30%), 0.0216em 0.0441em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 33%), 0.0238em 0.0485em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 36%), 0.0259em 0.0529em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 38%), 0.0281em 0.0573em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 41%), 0.0302em 0.0617em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 43%), 0.0324em 0.0662em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 46%), 0.0346em 0.0706em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 48%), 0.0367em 0.0750em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 50%), 0.0389em 0.0794em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 53%), 0.0410em 0.0838em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 55%), 0.0432em 0.0882em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 57%), 0.0454em 0.0926em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 60%), 0.0475em 0.0970em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 62%), 0.0497em 0.1014em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 64%), 0.0518em 0.1058em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 66%), 0.0540em 0.1103em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 69%), 0.0562em 0.1147em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 71%), 0.0583em 0.1191em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 73%), 0.0605em 0.1235em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 75%), 0.0626em 0.1279em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 77%), 0.0648em 0.1323em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 79%), 0.0670em 0.1367em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 82%), 0.0691em 0.1411em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 84%), 0.0713em 0.1455em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 86%), 0.0734em 0.1499em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 88%), 0.0756em 0.1543em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 90%), 0.0778em 0.1588em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 92%), 0.0799em 0.1632em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 94%), 0.0821em 0.1676em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 96%), 0.0842em 0.1720em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 98%), 0.0864em 0.1764em 0 color-mix(in oklab, var(--tranche), var(--fond-tranche) 100%),
+      .1em .2em .03em rgb(0 0 0 / .55), .13em .27em .14em rgb(0 0 0 / .6), 0 0 .2em var(--halo); }
+  /* Face : chrome qui reflète un ciel clair, un horizon sombre et un sol à la couleur de la voiture ; le biseau vient du filtre. */
+  .metal::after { padding-block: .1em; margin-block: -.1em; background: var(--chrome); background-clip: text; filter: url(#relief); }
+  @media (width >= 64rem) { .titre-3d .metal::after { filter: url(#relief-grand); } }
+  .logo-3d { height: 1.06em; width: auto; overflow: visible; }
+  .logo-cote { --c: color-mix(in oklab, var(--tranche), var(--fond-tranche) calc(var(--n) * 100%)); fill: var(--c); stroke: var(--c); stroke-width: 1.5; }
+  .logo-cote:nth-of-type(1) { --n: 1.00; } .logo-cote:nth-of-type(2) { --n: 0.93; } .logo-cote:nth-of-type(3) { --n: 0.86; } .logo-cote:nth-of-type(4) { --n: 0.79; } .logo-cote:nth-of-type(5) { --n: 0.71; } .logo-cote:nth-of-type(6) { --n: 0.64; } .logo-cote:nth-of-type(7) { --n: 0.57; } .logo-cote:nth-of-type(8) { --n: 0.50; } .logo-cote:nth-of-type(9) { --n: 0.43; } .logo-cote:nth-of-type(10) { --n: 0.36; } .logo-cote:nth-of-type(11) { --n: 0.29; } .logo-cote:nth-of-type(12) { --n: 0.21; } .logo-cote:nth-of-type(13) { --n: 0.14; } .logo-cote:nth-of-type(14) { --n: 0.07; }
+  .logo-neon { fill: var(--neon); stroke: var(--neon); stroke-width: 2; }
+  .logo-face { filter: url(#relief); }
+  .metal-1 { stop-color: #F4F6F9; } .metal-2 { stop-color: #A4ABB8; } .metal-3 { stop-color: #E9ECF0; }
+  .precision-3d { display: block; font: 600 1rem/1.5 var(--font-sans); text-transform: none; }
+  .precision-3d::first-letter { text-transform: uppercase; }
+  .voiture-3d { position: relative; margin: calc(var(--cache, 10vw) * -1) 3vw 0; pointer-events: none; }
+  .voiture-3d svg { position: relative; display: block; width: 100%; height: auto; }
+  .voiture-3d::before { content: ''; position: absolute; inset: 72% -2% -5%; background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .95), rgb(0 0 0 / .6) 55%, transparent); filter: blur(10px); }
+  .pied-3d { position: relative; padding: .5rem 1.25rem 1.5rem; }
+  .sortie { text-align: center; font: 800 clamp(1.75rem, 4vw, 4.25rem)/1.25 var(--font-title); text-transform: uppercase; }
+  .pied-3d dl { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1.5rem; margin-top: .75rem; }
+  .pied-3d dt { font-size: .875rem; font-weight: 600; }
+  .pied-3d dd { font: 700 clamp(1.5rem, 2.1vw, 2.4rem)/1.2 var(--font-title); }
+  .entete-3d[data-coloree] dd { color: oklch(.84 .13 var(--teinte)); }
+  .pied-3d #sous-titre { text-align: center; font-weight: 600; }
+  @media (width >= 64rem) {
+    .decor::before { bottom: 34%; } .decor::after { top: 66%; }
+    .entete-3d { height: clamp(32rem, calc(100svh - 11rem), 62rem); }
+    .titre-3d { top: var(--descente, 0); }
+    .voiture-3d { position: absolute; bottom: var(--bas, 22%); left: 50%; height: var(--voiture, 55%); margin: 0; translate: -50% 0; }
+    .voiture-3d svg { width: auto; height: 100%; }
+    .pied-3d { position: absolute; inset: auto 0 0; padding: 0 2.5rem 1.1rem; }
+    .pied-3d dl { display: flex; justify-content: space-between; margin-top: .25rem; }
+  }
+  /* Haut des pages : le logo se fond vers le bas. Sur les fiches, ce haut reste clair : le nom de la voiture dépasse du décor et flotte dans le vide. */
+  .logo-fondu { padding: .04em .3em; margin-inline: calc(.6rem - .3em - 1.25rem) -.3em; mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .22) 88%); }
+  @media (width >= 64rem) { .logo-fondu { margin-left: calc(.9rem - .3em - 2rem); } }
+  .haut:has(+ main #entete) .logo-revkit { filter: drop-shadow(0 0 .09em var(--fil)); }
+  /* Boutons lumineux des fiches : la couleur suit celle de la voiture (`--teinte-fiche`, posée par Entete.astro), bleu-vert sinon. Toujours sur fond sombre. */
+  /* Le rouge n'est vif qu'un peu plus sombre que le jaune ou le bleu-vert. */
+  :root { --clarte: calc(.8 - .1 * cos((var(--teinte-fiche, 185) - 20) * 1deg)); --fil: oklch(var(--clarte) .21 var(--teinte-fiche, 185)); --fil-halo: oklch(var(--clarte) .21 var(--teinte-fiche, 185) / .55); }
+  .fil-couleur { flood-color: var(--fil); }
+  .onglet-voiture { display: grid; justify-items: center; align-content: start; gap: .35rem; width: 10rem; padding: .5rem .25rem; border-radius: 1rem; color: var(--fil); font: 700 1.125rem/1.2 var(--font-title); text-align: center; text-shadow: 0 0 .7em var(--fil-halo); --rk-focus: #FFFFFF; }
+  .onglet-voiture svg { width: 8.5rem; height: 4.5rem; overflow: visible; color: oklch(.3 .06 var(--teinte-fiche, 185)); filter: url(#fil-lumineux); transition: color .2s, scale .2s; }
+  .onglet-voiture:is(:hover, :focus-visible, :active) svg { color: var(--fil); scale: 1.06; }
+  .bouton-neon { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .5rem 1.15rem; border: 2px solid var(--fil); border-radius: 1.5rem; background: var(--rk-ink); color: var(--fil); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: left; box-shadow: 0 0 .6rem var(--fil-halo); cursor: pointer; transition: background-color .2s, color .2s; }
+  .bouton-neon svg { flex: none; width: 2.5rem; height: 1.4rem; }
+  .site-neon { width: 100%; gap: 1.1rem; padding: .9rem 1.25rem; }
+  .site-neon svg { width: 4.5rem; height: 2.5rem; }
+  .site-neon:not(:hover) .site-detail { color: #FFFFFF; }
+  .bouton-neon:is(:hover, [aria-pressed=true]) { background: var(--fil); color: var(--rk-ink); }
+  .ombre-texte { text-shadow: 0 1px 1px rgb(17 17 20 / .9), 0 4px 10px rgb(17 17 20 / .75), 0 14px 38px rgb(17 17 20 / .7); }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+/* La photo se fond dans son double flou. */
+@utility photo-fondue {
+  mask-image: linear-gradient(180deg, transparent, #000 9%, #000 88%, transparent);
+  @media (width >= 64rem) { mask-image: linear-gradient(90deg, transparent, #000 14%); }
+}
+
+/* Mur de l'accueil sur ordinateur : la bande ouverte montre sa photo entière, les autres une tranche. */
+@media (width >= 64rem) {
+  .mur { container-type: size; height: clamp(20rem, calc(100svh - 30.5rem), 29rem); }
+  .bande { --large: min(62cqw, calc((100cqh - 4.75rem) * var(--forme, 1.5))); position: relative; flex: 1 1 0; min-width: 0; max-width: var(--large); transition: flex-grow .5s, flex-basis .5s; }
+  .bande[data-ouverte=true] { flex: 0 0 var(--large); }
+  .bande-photo { position: absolute; top: 0; left: 50%; width: var(--large); height: calc(100% - 4.75rem); translate: -50% 0; }
+  .bande:not([data-ouverte=true]) .bande-photo { height: 100%; width: calc(100cqh * var(--forme, 1.5)); }
+  .bande-texte { position: absolute; inset: auto 0 0; }
+  .bande[data-ouverte=true] .bande-texte { padding: .7rem 1.25rem; font-size: 1.375rem; line-height: 1.2; }
+  .bande:not([data-ouverte=true]) .bande-texte { top: 0; display: flex; align-items: center; padding: 1rem .25rem; font-size: 1.125rem; line-height: 1.1; writing-mode: vertical-rl; rotate: 180deg; background: linear-gradient(90deg, rgb(17 17 20 / .55), rgb(17 17 20 / .55)), linear-gradient(0deg, transparent 30%, rgb(17 17 20 / .75)); }
+}
+
+/* Entrée du site (Intro.astro) : voiture dans l'ombre, phares au xénon. Une seule image, éclairée par calques ; deux éclats par appel, jamais plus. */
+.logo-revkit { display: inline-flex; align-items: baseline; font-family: var(--font-title); font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.logo-revkit svg { height: .7em; width: auto; margin-right: -.045em; overflow: visible; }
+.logo-revkit > span { transform: skewX(-10deg); transform-origin: 0 80%; }
+.aiguille { fill: var(--rk-accent); }
+
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #000; color: #FFFFFF; --rk-focus: #FFFFFF; }
+html[data-entre] .intro:not([data-etat]), html:has(#contenu:target) .intro:not([data-etat]) { display: none; }
+html:not([data-entre]):not(:has(#contenu:target)):has(.intro) { overflow: hidden; }
+.intro-entree { position: absolute; inset: 0; display: block; cursor: pointer; }
+.intro-entree:focus-visible { outline-offset: -6px; }
+.intro-nom { position: absolute; inset: calc(env(safe-area-inset-top) + 1.5svh) 0 auto; display: flex; justify-content: center; font-size: min(25vw, 27svh); color: #C9D2E3; animation: nom-eclaire 7s 2.2s infinite both; }
+.intro-voiture { --large: min(108vw, 134svh); position: absolute; bottom: -2svh; left: 50%; width: var(--large); aspect-ratio: 1490 / 870; margin-left: calc(var(--large) / -2); }
+.intro-voiture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.intro-voiture .ombre { filter: brightness(.17) saturate(.75); }
+.intro-voiture .reflet { top: 97%; transform: scaleY(-1); filter: brightness(.12) blur(3px); mask-image: linear-gradient(0deg, #000, transparent 45%); }
+.feux { position: absolute; inset: 0; animation: xenon 2.2s both, veille 7s 2.2s infinite; }
+.intro-voiture .lueur { filter: brightness(.95) saturate(.9); mask-image: radial-gradient(34% 46% at 11% 47%, #000, transparent), radial-gradient(34% 46% at 89% 46%, #000, transparent); }
+.intro-voiture .phares { filter: brightness(1.35) contrast(1.1); clip-path: polygon(5.2% 34.5%, 15.1% 41.1%, 17.6% 43.4%, 17.4% 47.4%, 10.2% 54.7%, 4.8% 53.1%, 5.2% 34.5%, 94.5% 33.3%, 84.7% 40.2%, 82.1% 42.8%, 82.3% 46.4%, 89.8% 54%, 95.3% 52.3%, 94.5% 33.3%); }
+.halo { position: absolute; width: 46%; aspect-ratio: 1; translate: -50% -50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(50% 1.6% at 50% 50%, rgb(190 215 255 / .8), transparent), radial-gradient(closest-side, rgb(244 249 255 / .95), rgb(170 202 255 / .5) 14%, rgb(96 146 255 / .16) 42%, transparent); }
+.halo-gauche { left: 10.4%; top: 46%; } .halo-droit { left: 89.6%; top: 45%; }
+.intro-invite { position: absolute; inset: auto 0 calc(env(safe-area-inset-bottom) + 3.25rem); text-align: center; font-size: 1.125rem; font-weight: 600; text-shadow: 0 0 12px #000, 0 0 4px #000; }
+.intro-credit { position: absolute; inset: auto 1rem calc(env(safe-area-inset-bottom) + .75rem); text-align: center; font-size: .75rem; color: #B9BEC9; text-shadow: 0 0 8px #000, 0 0 3px #000; pointer-events: none; }
+.intro-credit a { text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
+.intro-pause { min-height: 1.5rem; margin-left: .75rem; padding: 0 .5rem; text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; cursor: pointer; }
+.intro[data-pause]:not([data-etat]) :is(.feux, .intro-nom) { animation: none; opacity: .72; }
+.eblouissement { position: absolute; inset: 0; background: var(--rk-surface); opacity: 0; pointer-events: none; }
+@media (max-aspect-ratio: 1/1) {
+  .intro-voiture { --large: 106vw; bottom: 30svh; }
+  .intro-nom { top: auto; bottom: calc(30svh + 59vw); font-size: 27vw; }
+}
+
+.intro[data-etat=appel] .feux { animation: appel .75s both; }
+.intro[data-etat=appel] .halo { animation: eblouir .6s .75s cubic-bezier(.6, 0, .9, .4) both; }
+.intro[data-etat=appel] .eblouissement { animation: blanc .4s .95s ease-in both; }
+.intro[data-etat=arrivee] { background: none; pointer-events: none; }
+.intro[data-etat=arrivee] > :not(.eblouissement) { display: none; }
+.intro[data-etat=arrivee] .eblouissement { animation: blanc .9s ease-out reverse both; }
+@keyframes xenon { 0%, 28% { opacity: 0; } 32% { opacity: .5; } 38% { opacity: .12; } 62% { opacity: .5; } 100% { opacity: .72; } }
+@keyframes veille { 0%, 78%, 100% { opacity: .72; } 81% { opacity: 1; } 84% { opacity: .08; } 88% { opacity: 1; } 92% { opacity: .08; } }
+@keyframes nom-eclaire { 0%, 78%, 100% { opacity: .55; } 81%, 88% { opacity: 1; } 84%, 92% { opacity: .3; } }
+@keyframes appel { 0% { opacity: .5; } 20%, 40% { opacity: 1; } 60% { opacity: .08; } 85%, 100% { opacity: 1; } }
+@keyframes eblouir { to { transform: scale(9); } }
+@keyframes blanc { from { opacity: 0; } to { opacity: 1; } }

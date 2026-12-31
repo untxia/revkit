@@ -1,6 +1,6 @@
 {
   "marque": "Ineos",
   "modeles": [
-    {"slug": "ineos-grenadier", "nom": "Grenadier", "debut": 2022, "wikipedia": "Ineos Grenadier", "france": false, "photo": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_%281%29.jpg/960px-Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_%281%29.jpg", "largeur": 960, "hauteur": 720, "page": "https://commons.wikimedia.org/wiki/File:Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_(1).jpg", "auteur": "Damian B Oh", "licence": "CC BY-SA 4.0", "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"}, "moteurs": []}
+    {"slug":"ineos-grenadier","nom":"Grenadier","debut":2022,"wikipedia":"Ineos Grenadier","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_%281%29.jpg/960px-Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_%281%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Ineos_Grenadier_Station_Wagon_Five_Seat_Fieldmaster_Edition_Scottish_White_(1).jpg","auteur":"Damian B Oh","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
   ]
 }

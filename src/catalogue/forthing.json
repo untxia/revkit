@@ -1,0 +1,6 @@
+{
+  "marque": "Forthing",
+  "modeles": [
+    {"slug":"forthing-s7","nom":"S7","debut":2025,"wikipedia":"en:Forthing Xinghai S7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Forthing_Xinghai_S7_009.jpg/960px-Forthing_Xinghai_S7_009.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Forthing_Xinghai_S7_009.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

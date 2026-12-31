@@ -1,0 +1,6 @@
+{
+  "marque": "Delahaye",
+  "modeles": [
+    {"slug":"delahaye-type-145","nom":"Type 145","debut":1937,"fin":1940,"wikipedia":"Delahaye Type 145","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Paris_-_Retromobile_2012_-_Delahaye_V12_type_145_-_1938_-_009.jpg/960px-Paris_-_Retromobile_2012_-_Delahaye_V12_type_145_-_1938_-_009.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Paris_-_Retromobile_2012_-_Delahaye_V12_type_145_-_1938_-_009.jpg","auteur":"Thesupermat","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

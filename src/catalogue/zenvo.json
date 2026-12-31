@@ -1,0 +1,7 @@
+{
+  "marque": "Zenvo",
+  "modeles": [
+    {"slug":"zenvo-aurora","nom":"Aurora","debut":2026,"wikipedia":"Zenvo Aurora","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/IMGP1440_%2853878172345%29.jpg/960px-IMGP1440_%2853878172345%29.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:IMGP1440_(53878172345).jpg","auteur":"David Merrett from Daventry, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"zenvo-st1","nom":"ST1","debut":2009,"fin":2009,"wikipedia":"Zenvo ST1","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Salon_de_l%27auto_de_Gen%C3%A8ve_2014_-_20140305_-_Zenvo_ST1_1.jpg/960px-Salon_de_l%27auto_de_Gen%C3%A8ve_2014_-_20140305_-_Zenvo_ST1_1.jpg","largeur":960,"hauteur":636,"page":"https://commons.wikimedia.org/wiki/File:Salon_de_l%27auto_de_Gen%C3%A8ve_2014_-_20140305_-_Zenvo_ST1_1.jpg","auteur":"Clément Bucco-Lechat","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

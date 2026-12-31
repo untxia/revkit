@@ -1,0 +1,9 @@
+{
+  "marque": "Pontiac",
+  "modeles": [
+    {"slug":"pontiac-fiero","nom":"Fiero","debut":1984,"fin":1988,"wikipedia":"Pontiac Fiero","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/0/05/417096_94_full.jpg","largeur":960,"hauteur":715,"page":"https://commons.wikimedia.org/wiki/File:417096_94_full.jpg","auteur":"Peakster sur Wikipédia anglais","licence":"Public domain"},"moteurs":[]},
+    {"slug":"pontiac-firebird","nom":"Firebird","debut":1967,"fin":2002,"wikipedia":"Pontiac Firebird","version":true,"france":false,"moteurs":[]},
+    {"slug":"pontiac-gto","nom":"GTO","debut":1964,"fin":2006,"wikipedia":"Pontiac GTO","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/1969_Pontiac_GTO_%289674948817%29.jpg/960px-1969_Pontiac_GTO_%289674948817%29.jpg","largeur":960,"hauteur":639,"page":"https://commons.wikimedia.org/wiki/File:1969_Pontiac_GTO_(9674948817).jpg","auteur":"Greg Gjerdingen from Willmar, USA","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"pontiac-lemans","nom":"LeMans","debut":1962,"fin":1993,"wikipedia":"Pontiac LeMans","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Pontiac-LeMans-front.jpg/960px-Pontiac-LeMans-front.jpg","largeur":960,"hauteur":521,"page":"https://commons.wikimedia.org/wiki/File:Pontiac-LeMans-front.jpg","auteur":"IFCAR","licence":"Public domain"},"moteurs":[]}
+  ]
+}

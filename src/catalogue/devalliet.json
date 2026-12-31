@@ -1,0 +1,6 @@
+{
+  "marque": "Devalliet",
+  "modeles": [
+    {"slug":"devalliet-mugello","nom":"Mugello","debut":2021,"wikipedia":"Devalliet Mugello","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Devalliet_Mugello_13.jpg/960px-Devalliet_Mugello_13.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Devalliet_Mugello_13.jpg","auteur":"Y.Leclercq","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

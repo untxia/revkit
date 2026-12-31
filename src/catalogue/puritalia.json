@@ -1,0 +1,6 @@
+{
+  "marque": "Puritalia",
+  "modeles": [
+    {"slug":"puritalia-berlinetta","nom":"Berlinetta","debut":2020,"fin":2020,"wikipedia":"Puritalia Berlinetta","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/2019_Puritalia_Berlinetta_5.0_%281%29.jpg/960px-2019_Puritalia_Berlinetta_5.0_%281%29.jpg","largeur":960,"hauteur":416,"page":"https://commons.wikimedia.org/wiki/File:2019_Puritalia_Berlinetta_5.0_(1).jpg","auteur":"Vauxford","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

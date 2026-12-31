@@ -1,0 +1,7 @@
+{
+  "marque": "Dino",
+  "modeles": [
+    {"slug":"dino-206-gt","nom":"206 GT","debut":1967,"fin":1969,"wikipedia":"Dino 206 GT","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/1968_Ferrari_Dino_206_GT_%282546475315%29.jpg/960px-1968_Ferrari_Dino_206_GT_%282546475315%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:1968_Ferrari_Dino_206_GT_(2546475315).jpg","auteur":"dave_7 from Lethbridge, Canada","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]},
+    {"slug":"dino-246-gt-gts","nom":"246 GT/GTS","debut":1969,"fin":1974,"wikipedia":"Dino 246 GT/GTS","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Ferrari_Dino_%284568818918%29.jpg/960px-Ferrari_Dino_%284568818918%29.jpg","largeur":960,"hauteur":652,"page":"https://commons.wikimedia.org/wiki/File:Ferrari_Dino_(4568818918).jpg","auteur":"allen watkin from London, UK","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]}
+  ]
+}

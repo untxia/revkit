@@ -1,0 +1,6 @@
+{
+  "marque": "Proto Motors",
+  "modeles": [
+    {"slug":"proto-motors-spirra","nom":"Spirra","debut":2004,"fin":2017,"wikipedia":"Proto Motors Spirra","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Spirra_EX.jpg/960px-Spirra_EX.jpg","largeur":960,"hauteur":669,"page":"https://commons.wikimedia.org/wiki/File:Spirra_EX.jpg","auteur":"Johancha","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

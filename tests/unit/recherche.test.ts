@@ -22,6 +22,7 @@ test('changer d’année efface un moteur devenu impossible, garde les autres', 
 test('lien vers la fiche', () => {
   expect(lienFiche(choix)).toBe('/modeles/clio?annee=2020&moteur=ancien');
   expect(lienFiche({ ...choix, moteur: '' })).toBe('/modeles/clio?annee=2020');
+  expect(lienFiche({ ...choix, moteur: '', tache: 'freins' })).toBe('/modeles/clio?annee=2020&tache=freins');
 });
 test('période, adresse et ordre des modèles', () => {
   expect([periode({ debut: 2012, fin: 2021 }), periode({ debut: 2024 }), periode({ debut: 2003, fin: 2003 })]).toEqual(['2012 à 2021', 'depuis 2024', '2003']);

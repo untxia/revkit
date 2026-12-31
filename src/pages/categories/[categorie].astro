@@ -1,0 +1,33 @@
+---
+import Carte from '../../components/Carte.astro';
+import Page from '../../layouts/Page.astro';
+import { CATEGORIES } from '../../lib/categories';
+import { parMarque } from '../../lib/vehicules';
+import type { Marque, Vehicule } from '../../lib/recherche';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const marques = await parMarque();
+  return CATEGORIES.flatMap(({ id, page, contient }) => page ? [{
+    params: { categorie: id },
+    props: { page, marques: marques.map((m) => ({ ...m, vehicules: m.vehicules.filter(contient).sort((a, b) => b.debut - a.debut) })).filter((m) => m.vehicules.length) },
+  }] : []);
+}
+interface Props { page: { titre: string; description: string }; marques: (Marque & { vehicules: Vehicule[] })[] }
+const { page, marques } = Astro.props;
+const total = marques.reduce((n, m) => n + m.vehicules.length, 0);
+---
+<Page fond="surface" fil={[{ nom: 'Marques', lien: '/modeles' }]} titre={`${page.titre} | RevKit`} description={page.description}>
+  <div class="cadre pt-3">
+    <h1 class="text-[clamp(2.75rem,8vw,6rem)] leading-[.95]! font-bold tracking-[-.04em]">{page.titre}</h1>
+    <p class="mt-3 text-lg">{total.toLocaleString('fr-FR')} voitures de {marques.length} marques. {page.description}</p>
+    <nav aria-label="Marques" class="mt-5 flex flex-wrap gap-x-4">{marques.map((m) => <a href={`#${m.slug}`} class="flex min-h-11 items-center font-semibold underline underline-offset-4">{m.nom}</a>)}</nav>
+    {marques.map((m, i) => (
+      <section id={m.slug} class="scroll-mt-4" aria-labelledby={`t-${m.slug}`}>
+        <h2 id={`t-${m.slug}`} class="mt-10 mb-4 text-2xl font-bold sm:text-3xl">{m.nom}</h2>
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:gap-x-4 xl:grid-cols-4">{m.vehicules.map((v, n) => <Carte v={v} prioritaire={i === 0 && n < 4} />)}</ul>
+      </section>
+    ))}
+    <p class="mt-10 text-sm text-muted">Classement d’après la description de chaque voiture sur Wikipédia.</p>
+  </div>
+</Page>

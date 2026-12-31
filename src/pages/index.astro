@@ -1,16 +1,31 @@
 ---
 import Page from '../layouts/Page.astro';
+import Intro from '../components/Intro.astro';
 import Recherche from '../components/Recherche';
-import { avecVideos, parMarque } from '../lib/vehicules';
+import { parMarque } from '../lib/vehicules';
+import { CATEGORIES } from '../lib/categories';
+import { VITRINE } from '../lib/vitrine';
 
 export const prerender = true;
 
-const marques = (await parMarque()).map(({ nom, slug }) => ({ nom, slug }));
-const depart = (await avecVideos()).find((v) => v.lien === '/modeles/renault-clio-5')!;
+const catalogue = await parMarque();
+const marques = catalogue.map(({ nom, slug }) => ({ nom, slug }));
+const tous = catalogue.flatMap((m) => m.vehicules);
+const trouver = (slug: string) => {
+  const v = tous.find((x) => x.lien === `/voitures/${slug}`);
+  if (!v) throw new Error(`Vitrine : ${slug} n’est plus dans le catalogue`);
+  return v;
+};
+const vitrine = VITRINE.map((v) => trouver(v.slug));
+const murs = CATEGORIES.map(({ id, nom, contient, mur, page }) => ({
+  id, nom,
+  voitures: mur?.map(trouver) ?? vitrine.filter(contient),
+  ...(page && { page: { titre: page.titre, lien: `/categories/${id}`, total: tous.filter(contient).length } }),
+}));
 ---
-<Page titre="RevKit : essais et tutos vidéo pour votre voiture" description="Décrivez votre voiture en une phrase : RevKit montre sa fiche, ses moteurs, et les tutos et essais qui correspondent.">
-  <div class="mx-auto flex w-full max-w-225 flex-1 flex-col px-6 pb-4">
-    <Recherche client:load marques={marques} depart={depart} />
-    <noscript><p class="mt-4">La recherche a besoin de JavaScript. Toutes les voitures sont dans <a class="underline" href="/modeles">Tous les modèles</a>.</p></noscript>
-  </div>
+<Page fond="surface" titre="RevKit : vidéos et pièces pour votre voiture" description="Dites votre voiture et ce que vous voulez faire : RevKit montre les tutos, les essais et où acheter les pièces. Électriques, hybrides et thermiques.">
+  <script is:inline slot="tete" src="/intro.js"></script>
+  <Intro slot="entree" />
+  <Recherche client:load marques={marques} vitrine={vitrine} murs={murs} />
+  <noscript><p class="cadre mt-4">La recherche a besoin de JavaScript. Toutes les voitures sont dans <a class="underline" href="/modeles">Tous les modèles</a>.</p></noscript>
 </Page>

@@ -1,0 +1,7 @@
+{
+  "marque": "Deepal",
+  "modeles": [
+    {"slug":"deepal-s05","nom":"S05","debut":2024,"wikipedia":"en:Deepal S05","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Deepal_S05_004.jpg/960px-Deepal_S05_004.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Deepal_S05_004.jpg","auteur":"KitsuneDP","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"deepal-s07","nom":"S07","debut":2023,"wikipedia":"en:Deepal S07","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2023_Chang%27an_Shenlan_S7.jpg/960px-2023_Chang%27an_Shenlan_S7.jpg","largeur":960,"hauteur":549,"page":"https://commons.wikimedia.org/wiki/File:2023_Chang%27an_Shenlan_S7.jpg","auteur":"User 3204","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

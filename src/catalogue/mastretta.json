@@ -1,0 +1,6 @@
+{
+  "marque": "Mastretta",
+  "modeles": [
+    {"slug":"mastretta-mxt","nom":"MXT","debut":2011,"wikipedia":"Mastretta MXT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Mastretta_of_Mexico%2C_The_MXT_-_Flickr_-_Moto%40Club4AG.jpg/960px-Mastretta_of_Mexico%2C_The_MXT_-_Flickr_-_Moto%40Club4AG.jpg","largeur":960,"hauteur":643,"page":"https://commons.wikimedia.org/wiki/File:Mastretta_of_Mexico,_The_MXT_-_Flickr_-_Moto@Club4AG.jpg","auteur":"Motohide Miwa from USA","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

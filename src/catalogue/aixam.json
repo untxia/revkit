@@ -1,6 +1,6 @@
 {
   "marque": "Aixam",
   "modeles": [
-    {"slug": "aixam-city", "nom": "City", "debut": 2005, "wikipedia": "Aixam City", "france": false, "photo": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg/960px-City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg", "largeur": 960, "hauteur": 731, "page": "https://commons.wikimedia.org/wiki/File:City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg", "auteur": "Aixam Mega France", "licence": "CC BY-SA 4.0", "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"}, "moteurs": []}
+    {"slug":"aixam-city","nom":"City","debut":2005,"wikipedia":"Aixam City","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg/960px-City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg","largeur":960,"hauteur":731,"page":"https://commons.wikimedia.org/wiki/File:City_premium_voiture_sans_permis_aixam_pour_Wikipedia.jpg","auteur":"Aixam Mega France","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "marque": "Ultima",
+  "modeles": [
+    {"slug":"ultima-gtr","nom":"GTR","debut":1999,"fin":2016,"wikipedia":"Ultima GTR","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Ultima_GTR_2005.jpg/960px-Ultima_GTR_2005.jpg","largeur":960,"hauteur":562,"page":"https://commons.wikimedia.org/wiki/File:Ultima_GTR_2005.jpg","auteur":"DeFacto","licence":"CC BY-SA 2.5","lienLicence":"https://creativecommons.org/licenses/by-sa/2.5"},"moteurs":[]}
+  ]
+}

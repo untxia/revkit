@@ -227,6 +227,14 @@ describe('catalogue complet', () => {
     expect(inconnus).toEqual([]);
   });
 
+  test('propose les pièces de la tâche, sauf si elle n’existe pas sur cette voiture', () => {
+    expect(demander('vidange Peugeot 308 II').reponse.atelier).toEqual({ voiture: 'Peugeot 308 II', tache: 'vidange' });
+    expect(demander('changer les freins de ma clio 5').reponse.atelier).toEqual({ voiture: 'Renault Clio V', tache: 'freins' });
+    expect(demander('freins tesla model y').reponse.atelier?.tache).toBe('freins');
+    expect(demander('vidange tesla model y').reponse.atelier).toBeUndefined();
+    expect(demander('taille du coffre clio 5').reponse.atelier).toBeUndefined();
+  });
+
   test('sans modèle, la marque suffit pour donner la liste', () => {
     expect(demander('vidange toyota').reponse.liens).toEqual([{ titre: 'Tous les modèles Toyota', url: '/marques/toyota' }]);
   });

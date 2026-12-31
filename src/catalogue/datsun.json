@@ -1,0 +1,7 @@
+{
+  "marque": "Datsun",
+  "modeles": [
+    {"slug":"datsun-240z","nom":"240Z","debut":1969,"fin":1973,"wikipedia":"Datsun 240Z","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Datsun_280Z_%28Les_chauds_vendredis_%2710%29.jpg/960px-Datsun_280Z_%28Les_chauds_vendredis_%2710%29.jpg","largeur":960,"hauteur":579,"page":"https://commons.wikimedia.org/wiki/File:Datsun_280Z_(Les_chauds_vendredis_%2710).jpg","auteur":"Bull-Doser","licence":"Public domain"},"moteurs":[]},
+    {"slug":"datsun-260z","nom":"260Z","debut":1974,"fin":1978,"wikipedia":"Datsun 260Z","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Datsun_260Z_am_Strassenrand.jpg/960px-Datsun_260Z_am_Strassenrand.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:Datsun_260Z_am_Strassenrand.jpg","auteur":"JoachimKohler-HB","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

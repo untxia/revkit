@@ -1,10 +1,34 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { PAR_PLAQUE, RAPPEL, rechercheVideos, tache, vendeurs } from '../lib/atelier';
 import type { Bouton, Reponse } from '../lib/assistant/repondre';
 
 type Echange = { question: string; reponse?: Reponse & { id: string | null }; avis?: boolean };
 
 const EXEMPLES = ['Vidange Clio 5 TCe 100', 'Plaquettes de frein pour ma 208', 'Taille du coffre de la Sandero 3', 'Pneus Peugeot 308 II'];
 const bouton = 'min-h-11 cursor-pointer rounded-full border-2 border-ink bg-surface px-4.5 py-2 text-left font-semibold hover:bg-ink hover:text-surface disabled:cursor-not-allowed';
+
+/** Une vidéo s'ouvre dans la fenêtre du site (Lecteur.astro). */
+const idVideo = (url: string) => url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)?.[1];
+
+const Sortie = ({ nom, url, precision }: { nom: string; url: string; precision?: string }) => (
+  <a href={url} target="_blank" rel="noopener" className="inline-block py-1.5 font-semibold underline underline-offset-2">{nom}<span className="sr-only">{precision && ` : ${precision}`}, nouvel onglet</span></a>
+);
+
+function Pieces({ voiture, tache: id }: NonNullable<Reponse['atelier']>) {
+  return (
+    <div className="border-t border-line pt-3">
+      <Sortie nom="Chercher d’autres vidéos sur YouTube" url={rechercheVideos(voiture, id)} />
+      <p className="mt-2 font-title text-lg font-semibold">Pièces à acheter</p>
+      <ul>
+        {tache(id).pieces.map((p) => (
+          <li key={p} className="py-1">{p}<span className="flex flex-wrap gap-x-4">{vendeurs(voiture, p).map((v) => <Sortie key={v.nom} {...v} precision={p} />)}</span></li>
+        ))}
+      </ul>
+      <p className="flex flex-wrap items-center gap-x-4 text-sm">Avec votre plaque : {PAR_PLAQUE.map((v) => <Sortie key={v.nom} {...v} />)}</p>
+      <p className="text-sm text-muted">{RAPPEL}</p>
+    </div>
+  );
+}
 
 export default function Assistant() {
   const [echanges, setEchanges] = useState<Echange[]>([]);
@@ -65,12 +89,15 @@ export default function Assistant() {
                   <ul className="space-y-2.5">
                     {r.liens.map((l) => (
                       <li key={l.url}>
-                        <a href={l.url} rel="noopener" className="font-semibold text-primary underline underline-offset-2">{l.titre}{l.url.startsWith('https://www.youtube') && <span className="sr-only"> (YouTube)</span>}</a>
+                        {idVideo(l.url)
+                          ? <button type="button" data-lire={idVideo(l.url)} data-titre={l.titre} className="cursor-pointer text-left font-semibold text-primary underline underline-offset-2">{l.titre}<span className="sr-only"> (lire la vidéo)</span></button>
+                          : <a href={l.url} rel="noopener" className="font-semibold text-primary underline underline-offset-2">{l.titre}</a>}
                         {l.note && <span className="block text-sm text-muted">{l.url.startsWith('https://www.youtube') && 'YouTube. '}{l.note}</span>}
                       </li>
                     ))}
                   </ul>
                 )}
+                {r.atelier && <Pieces {...r.atelier} />}
                 {r.boutons.length > 0 && i === echanges.length - 1 && (
                   <div className="flex flex-wrap gap-2">
                     {r.boutons.map((b) => <button key={b.texte} type="button" disabled={occupe} onClick={() => void demander(b.texte, b)} className={bouton}>{b.texte}</button>)}

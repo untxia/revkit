@@ -1,0 +1,6 @@
+{
+  "marque": "ATS",
+  "modeles": [
+    {"slug":"ats-gt","nom":"GT","debut":2017,"wikipedia":"ATS GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/ATS_GT_1X7A7944.jpg/960px-ATS_GT_1X7A7944.jpg","largeur":960,"hauteur":641,"page":"https://commons.wikimedia.org/wiki/File:ATS_GT_1X7A7944.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

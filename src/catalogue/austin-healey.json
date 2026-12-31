@@ -1,0 +1,7 @@
+{
+  "marque": "Austin-Healey",
+  "modeles": [
+    {"slug":"austin-healey-3000","nom":"3000","debut":1959,"fin":1967,"wikipedia":"Austin-Healey 3000","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Austin-Healey_3000_at_2010_Ottawa_British_Auto_Show.jpg/960px-Austin-Healey_3000_at_2010_Ottawa_British_Auto_Show.jpg","largeur":960,"hauteur":600,"page":"https://commons.wikimedia.org/wiki/File:Austin-Healey_3000_at_2010_Ottawa_British_Auto_Show.jpg","auteur":"Bull-Doser","licence":"Public domain"},"moteurs":[]},
+    {"slug":"austin-healey-sprite","nom":"Sprite","debut":1958,"fin":1971,"wikipedia":"Austin-Healey Sprite","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Austin_Healey_Sprite_Mk_I_%28Froschauge%29_2007-06-16.jpg/960px-Austin_Healey_Sprite_Mk_I_%28Froschauge%29_2007-06-16.jpg","largeur":960,"hauteur":639,"page":"https://commons.wikimedia.org/wiki/File:Austin_Healey_Sprite_Mk_I_(Froschauge)_2007-06-16.jpg","auteur":"Lothar Spurzem","licence":"CC BY-SA 2.0 de","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"},"moteurs":[]}
+  ]
+}

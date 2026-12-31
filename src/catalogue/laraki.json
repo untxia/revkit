@@ -1,0 +1,6 @@
+{
+  "marque": "Laraki",
+  "modeles": [
+    {"slug":"laraki-fulgura","nom":"Fulgura","debut":2004,"fin":2004,"wikipedia":"Laraki Fulgura","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Borac_Laraki_%28cropped%29.jpg/960px-Borac_Laraki_%28cropped%29.jpg","largeur":960,"hauteur":707,"page":"https://commons.wikimedia.org/wiki/File:Borac_Laraki_(cropped).jpg","auteur":"Tim Dobbelaere from Ieper, Belgium","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]}
+  ]
+}

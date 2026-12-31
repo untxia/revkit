@@ -1,0 +1,6 @@
+{
+  "marque": "Gumpert",
+  "modeles": [
+    {"slug":"gumpert-apollo","nom":"Apollo","debut":2005,"fin":2012,"wikipedia":"Gumpert Apollo","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Gumpert_Apollo_Dubai.jpg/960px-Gumpert_Apollo_Dubai.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Gumpert_Apollo_Dubai.jpg","auteur":"GUMPERT Sportwagenmanufaktur GmbH","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "marque": "KTM",
+  "modeles": [
+    {"slug":"ktm-x-bow","nom":"X-Bow","debut":2007,"fin":2020,"wikipedia":"KTM X-Bow","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/KTM_X-Bow_orange.JPG/960px-KTM_X-Bow_orange.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:KTM_X-Bow_orange.JPG","auteur":"JaayJay","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]}
+  ]
+}

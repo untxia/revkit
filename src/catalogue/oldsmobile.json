@@ -1,0 +1,6 @@
+{
+  "marque": "Oldsmobile",
+  "modeles": [
+    {"slug":"oldsmobile-442","nom":"442","debut":1964,"fin":1991,"wikipedia":"Oldsmobile 442","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Leimershof_US-Car-Treffen_1969_Oldsmobile_4-4-2-20220911-RM-161656.jpg/960px-Leimershof_US-Car-Treffen_1969_Oldsmobile_4-4-2-20220911-RM-161656.jpg","largeur":960,"hauteur":617,"page":"https://commons.wikimedia.org/wiki/File:Leimershof_US-Car-Treffen_1969_Oldsmobile_4-4-2-20220911-RM-161656.jpg","auteur":"Reinhold Möller","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

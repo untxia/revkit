@@ -1,0 +1,1355 @@
+{
+  "tesla-model-y": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Tesla_Model_Y_%282025%29_Auto_Zuerich_2025_DSC_3545.jpg/960px-Tesla_Model_Y_%282025%29_Auto_Zuerich_2025_DSC_3545.jpg",
+    "largeur": 960,
+    "hauteur": 587,
+    "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_Auto_Zuerich_2025_DSC_3545.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "leapmotor-t03": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Leapmotor_T03_005.jpg/960px-Leapmotor_T03_005.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_005.jpg",
+    "auteur": "Jengtingchen",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "alfa-romeo-75-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Tuned_Alfa_Romeo_75_Turbo_Evoluzione_%28162B1E%29_front.jpg/960px-Tuned_Alfa_Romeo_75_Turbo_Evoluzione_%28162B1E%29_front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Tuned_Alfa_Romeo_75_Turbo_Evoluzione_(162B1E)_front.jpg",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bmw-m135i-f20": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/BMW_M135i_%28F20%29_front.JPG/960px-BMW_M135i_%28F20%29_front.JPG",
+    "largeur": 960,
+    "hauteur": 689,
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_M135i_(F20)_front.JPG",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "bmw-m3-e90-e92": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/2011_BMW_M3_E92%2C_front_left%2C_05-05-2024.jpg/960px-2011_BMW_M3_E92%2C_front_left%2C_05-05-2024.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:2011_BMW_M3_E92,_front_left,_05-05-2024.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bmw-serie-1-m-coupe": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/2011_BMW_1_Series_M_Coupe.jpg/960px-2011_BMW_1_Series_M_Coupe.jpg",
+    "largeur": 960,
+    "hauteur": 612,
+    "page": "https://commons.wikimedia.org/wiki/File:2011_BMW_1_Series_M_Coupe.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bmw-serie-6-e24": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/BMW_6-Series_E24-1.jpg/960px-BMW_6-Series_E24-1.jpg",
+    "largeur": 960,
+    "hauteur": 537,
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_6-Series_E24-1.jpg",
+    "auteur": "IFCAR",
+    "licence": "Public domain"
+  },
+  "buick-grand-national": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/1987_Buick_Grand_National.jpg/960px-1987_Buick_Grand_National.jpg",
+    "largeur": 960,
+    "hauteur": 515,
+    "page": "https://commons.wikimedia.org/wiki/File:1987_Buick_Grand_National.jpg",
+    "auteur": "MeanBuicks sur Wikipédia anglais",
+    "licence": "Public domain"
+  },
+  "chevrolet-camaro-i": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/1969_Chevrolet_Camaro%2C_front_6.16.19.jpg/960px-1969_Chevrolet_Camaro%2C_front_6.16.19.jpg",
+    "largeur": 960,
+    "hauteur": 494,
+    "page": "https://commons.wikimedia.org/wiki/File:1969_Chevrolet_Camaro,_front_6.16.19.jpg",
+    "auteur": "Kevauto",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chevrolet-camaro-ii": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/%2773_Chevrolet_Camaro_%28Cruisin%27_At_The_Boardwalk_%2712%29.JPG/960px-%2773_Chevrolet_Camaro_%28Cruisin%27_At_The_Boardwalk_%2712%29.JPG",
+    "largeur": 960,
+    "hauteur": 496,
+    "page": "https://commons.wikimedia.org/wiki/File:%2773_Chevrolet_Camaro_(Cruisin%27_At_The_Boardwalk_%2712).JPG",
+    "auteur": "Bull-Doser",
+    "licence": "Public domain"
+  },
+  "chevrolet-camaro-iii": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/1986_Chevrolet_Camaro_Sport_Coupe_in_Black%2C_Front_Left%2C_05-05-2023.jpg/960px-1986_Chevrolet_Camaro_Sport_Coupe_in_Black%2C_Front_Left%2C_05-05-2023.jpg",
+    "largeur": 960,
+    "hauteur": 443,
+    "page": "https://commons.wikimedia.org/wiki/File:1986_Chevrolet_Camaro_Sport_Coupe_in_Black,_Front_Left,_05-05-2023.jpg",
+    "auteur": "Elise240SX",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chevrolet-camaro-iv": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/2000_Chevrolet_Camaro_Coupe%2C_front_left%2C_10-28-2022.jpg/960px-2000_Chevrolet_Camaro_Coupe%2C_front_left%2C_10-28-2022.jpg",
+    "largeur": 960,
+    "hauteur": 493,
+    "page": "https://commons.wikimedia.org/wiki/File:2000_Chevrolet_Camaro_Coupe,_front_left,_10-28-2022.jpg",
+    "auteur": "MercurySable99",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "citroen-bx-gti-16s": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/1985-87_Citro%C3%ABn_Bx_Sport_-_fl.jpg/960px-1985-87_Citro%C3%ABn_Bx_Sport_-_fl.jpg",
+    "largeur": 960,
+    "hauteur": 674,
+    "page": "https://commons.wikimedia.org/wiki/File:1985-87_Citro%C3%ABn_Bx_Sport_-_fl.jpg",
+    "auteur": "BarnCas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ferrari-275": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/1965_Ferrari_275_GTB_HCC24.jpg/960px-1965_Ferrari_275_GTB_HCC24.jpg",
+    "largeur": 960,
+    "hauteur": 656,
+    "page": "https://commons.wikimedia.org/wiki/File:1965_Ferrari_275_GTB_HCC24.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fiat-coupe-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/1999_Fiat_Coupe_20V_2.0_Front.jpg/960px-1999_Fiat_Coupe_20V_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 596,
+    "page": "https://commons.wikimedia.org/wiki/File:1999_Fiat_Coupe_20V_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fiat-ritmo-abarth": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/1986_Fiat_Strada_Abarth_130TC_2.0_Front.jpg/960px-1986_Fiat_Strada_Abarth_130TC_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 610,
+    "page": "https://commons.wikimedia.org/wiki/File:1986_Fiat_Strada_Abarth_130TC_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fiat-uno-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/1994_Fiat_Uno_Turbo_I.E.jpg/960px-1994_Fiat_Uno_Turbo_I.E.jpg",
+    "largeur": 960,
+    "hauteur": 729,
+    "page": "https://commons.wikimedia.org/wiki/File:1994_Fiat_Uno_Turbo_I.E.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ford-fiesta-v-st": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/2006_Ford_Fiesta_ST_2.0_Front.jpg/960px-2006_Ford_Fiesta_ST_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 582,
+    "page": "https://commons.wikimedia.org/wiki/File:2006_Ford_Fiesta_ST_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ford-fiesta-vi-st": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/2017_Ford_Fiesta_ST-3_Turbo_1.6_Front.jpg/960px-2017_Ford_Fiesta_ST-3_Turbo_1.6_Front.jpg",
+    "largeur": 960,
+    "hauteur": 594,
+    "page": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_ST-3_Turbo_1.6_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ford-focus-i-rs": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ford_Focus_RS_Front.jpg/960px-Ford_Focus_RS_Front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Ford_Focus_RS_Front.jpg",
+    "auteur": "David Hunt",
+    "licence": "Public domain"
+  },
+  "ford-probe": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/1997_Ford_Probe_24V_2.5_Front.jpg/960px-1997_Ford_Probe_24V_2.5_Front.jpg",
+    "largeur": 960,
+    "hauteur": 612,
+    "page": "https://commons.wikimedia.org/wiki/File:1997_Ford_Probe_24V_2.5_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hennessey-venom-f5-revolution": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hennessey_Venom_F5%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1390%29.jpg/960px-Hennessey_Venom_F5%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1390%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:Hennessey_Venom_F5,_GIMS_2018,_Le_Grand-Saconnex_(1X7A1390).jpg",
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-civic-type-r-ek9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/1997_Honda_Civic_Type_R_%28EK9%29%2C_front_left.jpg/960px-1997_Honda_Civic_Type_R_%28EK9%29%2C_front_left.jpg",
+    "largeur": 960,
+    "hauteur": 442,
+    "page": "https://commons.wikimedia.org/wiki/File:1997_Honda_Civic_Type_R_(EK9),_front_left.jpg",
+    "auteur": "Guyon from Richmond, VA, United States of America",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "honda-civic-type-r-ep3": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/2002_Honda_Civic_Type_R_EP3%2C_front_right.jpg/960px-2002_Honda_Civic_Type_R_EP3%2C_front_right.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:2002_Honda_Civic_Type_R_EP3,_front_right.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-civic-type-r-fk2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2016_Honda_Civic_GT_Type-R_i-VTEC_2.0_Front.jpg/960px-2016_Honda_Civic_GT_Type-R_i-VTEC_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 459,
+    "page": "https://commons.wikimedia.org/wiki/File:2016_Honda_Civic_GT_Type-R_i-VTEC_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-civic-type-r-fk8": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/2017_Honda_Civic_Type_R_GT_i-VTEC_Turbo_2.0_Front.jpg/960px-2017_Honda_Civic_Type_R_GT_i-VTEC_Turbo_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 579,
+    "page": "https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_Type_R_GT_i-VTEC_Turbo_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-civic-type-r-fl5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/2024_Honda_Civic_Type_R_FL5_in_Championship_White%2C_front_left%2C_06-30-2024.jpg/960px-2024_Honda_Civic_Type_R_FL5_in_Championship_White%2C_front_left%2C_06-30-2024.jpg",
+    "largeur": 960,
+    "hauteur": 660,
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Honda_Civic_Type_R_FL5_in_Championship_White,_front_left,_06-30-2024.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-civic-type-r-fn2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2007_Honda_Civic_Type-R_GT_i-VTEC_2.0_Front.jpg/960px-2007_Honda_Civic_Type-R_GT_i-VTEC_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 508,
+    "page": "https://commons.wikimedia.org/wiki/File:2007_Honda_Civic_Type-R_GT_i-VTEC_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-cr-x": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/1987_Honda_CRX_Si%2C_front_right_%28Lime_Rock%29.jpg/960px-1987_Honda_CRX_Si%2C_front_right_%28Lime_Rock%29.jpg",
+    "largeur": 960,
+    "hauteur": 563,
+    "page": "https://commons.wikimedia.org/wiki/File:1987_Honda_CRX_Si,_front_right_(Lime_Rock).jpg",
+    "auteur": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "honda-cr-x-vtec": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/1991_Honda_CRX_VTEC.jpg/960px-1991_Honda_CRX_VTEC.jpg",
+    "largeur": 960,
+    "hauteur": 666,
+    "page": "https://commons.wikimedia.org/wiki/File:1991_Honda_CRX_VTEC.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "isdera-imperator": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Isdera_Imperator_108i_000_000_1984-1991_frontleft_2012-05-17_U.jpg/960px-Isdera_Imperator_108i_000_000_1984-1991_frontleft_2012-05-17_U.jpg",
+    "largeur": 960,
+    "hauteur": 638,
+    "page": "https://commons.wikimedia.org/wiki/File:Isdera_Imperator_108i_000_000_1984-1991_frontleft_2012-05-17_U.jpg",
+    "auteur": "Detectandpreserve",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "lancia-rally-037": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Lancia_037_%2852687417185%29.jpg/960px-Lancia_037_%2852687417185%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:Lancia_037_(52687417185).jpg",
+    "auteur": "Alexandre Prevot from Nancy, France",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "mazda-3-mps": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Mazda3_MPS_%28BL%29_%E2%80%93_Frontansicht%2C_16._April_2011%2C_D%C3%BCsseldorf.jpg/960px-Mazda3_MPS_%28BL%29_%E2%80%93_Frontansicht%2C_16._April_2011%2C_D%C3%BCsseldorf.jpg",
+    "largeur": 960,
+    "hauteur": 557,
+    "page": "https://commons.wikimedia.org/wiki/File:Mazda3_MPS_(BL)_%E2%80%93_Frontansicht,_16._April_2011,_D%C3%BCsseldorf.jpg",
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "mercedes-benz-500-e": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/1992_Mercedes-Benz_500E_%28W124.036%29%2C_front_right.jpg/960px-1992_Mercedes-Benz_500E_%28W124.036%29%2C_front_right.jpg",
+    "largeur": 960,
+    "hauteur": 570,
+    "page": "https://commons.wikimedia.org/wiki/File:1992_Mercedes-Benz_500E_(W124.036),_front_right.jpg",
+    "auteur": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "mercedes-benz-a-45-amg-w176": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Mercedes-AMG_A_45_4MATIC_%28W176%29_front.jpg/960px-Mercedes-AMG_A_45_4MATIC_%28W176%29_front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_A_45_4MATIC_(W176)_front.jpg",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mercedes-benz-a-45-amg-w177": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/2020_Mercedes-AMG_A_45_S_4MATIC%2B_Automatic_2.0_Front.jpg/960px-2020_Mercedes-AMG_A_45_S_4MATIC%2B_Automatic_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 481,
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Mercedes-AMG_A_45_S_4MATIC%2B_Automatic_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mercedes-benz-amg-purespeed": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2025_Mercedes-AMG_PureSpeed_TM26.jpg/960px-2025_Mercedes-AMG_PureSpeed_TM26.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Mercedes-AMG_PureSpeed_TM26.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mercedes-benz-c-63-amg-w204": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/2012_Mercedes-Benz_W204_C_63_AMG%2C_front_right%2C_06-30-2024.jpg/960px-2012_Mercedes-Benz_W204_C_63_AMG%2C_front_right%2C_06-30-2024.jpg",
+    "largeur": 960,
+    "hauteur": 600,
+    "page": "https://commons.wikimedia.org/wiki/File:2012_Mercedes-Benz_W204_C_63_AMG,_front_right,_06-30-2024.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mg-maestro-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/1990_MG_Maestro_Turbo_2.0_Front.jpg/960px-1990_MG_Maestro_Turbo_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 524,
+    "page": "https://commons.wikimedia.org/wiki/File:1990_MG_Maestro_Turbo_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mini-cooper-classique": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/1968_Austin_Mini_Cooper_S_1275cc_Front.jpg/960px-1968_Austin_Mini_Cooper_S_1275cc_Front.jpg",
+    "largeur": 960,
+    "hauteur": 648,
+    "page": "https://commons.wikimedia.org/wiki/File:1968_Austin_Mini_Cooper_S_1275cc_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mini-john-cooper-works-gp": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/2020_Mini_John_Cooper_Works_GP_II_Automatic_2.0_Front.jpg/960px-2020_Mini_John_Cooper_Works_GP_II_Automatic_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 630,
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Mini_John_Cooper_Works_GP_II_Automatic_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mitsubishi-galant-vr-4": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Mitsubishi_GALANT_VR-4_%28E-EC5A%29_front.jpg/960px-Mitsubishi_GALANT_VR-4_%28E-EC5A%29_front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_GALANT_VR-4_(E-EC5A)_front.jpg",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "nissan-juke-nismo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Nissan_JUKE_NISMO_%28F15%29_front.JPG/960px-Nissan_JUKE_NISMO_%28F15%29_front.JPG",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Nissan_JUKE_NISMO_(F15)_front.JPG",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "nissan-skyline-gt-r-r32": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/1991_Nissan_Skyline_GT-R_in_Gun_Grey_Metallic%2C_Front_Left%2C_06-17-2022.jpg/960px-1991_Nissan_Skyline_GT-R_in_Gun_Grey_Metallic%2C_Front_Left%2C_06-17-2022.jpg",
+    "largeur": 960,
+    "hauteur": 512,
+    "page": "https://commons.wikimedia.org/wiki/File:1991_Nissan_Skyline_GT-R_in_Gun_Grey_Metallic,_Front_Left,_06-17-2022.jpg",
+    "auteur": "Elise240SX",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "nissan-skyline-gt-r-r33": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Nissan_Skyline_GT-R%2C_TC_24%2C_Essen_%28TCE42802%29.jpg/960px-Nissan_Skyline_GT-R%2C_TC_24%2C_Essen_%28TCE42802%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R,_TC_24,_Essen_(TCE42802).jpg",
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr"
+  },
+  "nissan-sunny-gti-r": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Nissan_PULSAR_GTI-R_%28E-RNN14%29_front.jpg/960px-Nissan_PULSAR_GTI-R_%28E-RNN14%29_front.jpg",
+    "largeur": 960,
+    "hauteur": 717,
+    "page": "https://commons.wikimedia.org/wiki/File:Nissan_PULSAR_GTI-R_(E-RNN14)_front.jpg",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "opel-gt": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/1972_Opel_GT_photo-1.JPG/960px-1972_Opel_GT_photo-1.JPG",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:1972_Opel_GT_photo-1.JPG",
+    "auteur": "Alf van Beem",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "opel-insignia-opc": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Opel_Insignia_OPC_%2815346061376%29.jpg/960px-Opel_Insignia_OPC_%2815346061376%29.jpg",
+    "largeur": 960,
+    "hauteur": 853,
+    "page": "https://commons.wikimedia.org/wiki/File:Opel_Insignia_OPC_(15346061376).jpg",
+    "auteur": "FotoSleuth",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "opel-lotus-omega": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lotus_Omega_%287828000040%29.jpg/960px-Lotus_Omega_%287828000040%29.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Lotus_Omega_(7828000040).jpg",
+    "auteur": "nakhon100",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "plymouth-gtx": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1967_Plymouth_Belvedere_GTX_HCC23.jpg/960px-1967_Plymouth_Belvedere_GTX_HCC23.jpg",
+    "largeur": 960,
+    "hauteur": 536,
+    "page": "https://commons.wikimedia.org/wiki/File:1967_Plymouth_Belvedere_GTX_HCC23.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "porsche-911-gt2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Porsche_996_GT2_coup%C3%A9.jpg/960px-Porsche_996_GT2_coup%C3%A9.jpg",
+    "largeur": 960,
+    "hauteur": 568,
+    "page": "https://commons.wikimedia.org/wiki/File:Porsche_996_GT2_coup%C3%A9.jpg",
+    "auteur": "Mats Lindh",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "porsche-911-gt3-991": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/2020_Porsche_911_991_GT3_Touring.jpg/960px-2020_Porsche_911_991_GT3_Touring.jpg",
+    "largeur": 960,
+    "hauteur": 589,
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Porsche_911_991_GT3_Touring.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "porsche-911-gt3-992": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/2022_Porsche_911_992_GT3.jpg/960px-2022_Porsche_911_992_GT3.jpg",
+    "largeur": 960,
+    "hauteur": 503,
+    "page": "https://commons.wikimedia.org/wiki/File:2022_Porsche_911_992_GT3.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "porsche-911-gt3-996": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2004_Porsche_911_GT3%2C_front_left%2C_08-29-2026.jpg/960px-2004_Porsche_911_GT3%2C_front_left%2C_08-29-2026.jpg",
+    "largeur": 960,
+    "hauteur": 702,
+    "page": "https://commons.wikimedia.org/wiki/File:2004_Porsche_911_GT3,_front_left,_08-29-2026.jpg",
+    "auteur": "MercurySable99",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "porsche-911-gt3-997": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Porsche_911_997_GT3.jpg/960px-Porsche_911_997_GT3.jpg",
+    "largeur": 960,
+    "hauteur": 510,
+    "page": "https://commons.wikimedia.org/wiki/File:Porsche_911_997_GT3.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "porsche-911-turbo-930": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/1975_Porsche_911_Turbo_930.jpg/960px-1975_Porsche_911_Turbo_930.jpg",
+    "largeur": 960,
+    "hauteur": 559,
+    "page": "https://commons.wikimedia.org/wiki/File:1975_Porsche_911_Turbo_930.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "renault-clio-ii-rs": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/2003_Renault_Clio_Sport_16v_2.0_Front.jpg/960px-2003_Renault_Clio_Sport_16v_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 498,
+    "page": "https://commons.wikimedia.org/wiki/File:2003_Renault_Clio_Sport_16v_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "renault-megane-ii-rs": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/2006_Renault_Megane_RS_225.jpg/960px-2006_Renault_Megane_RS_225.jpg",
+    "largeur": 960,
+    "hauteur": 635,
+    "page": "https://commons.wikimedia.org/wiki/File:2006_Renault_Megane_RS_225.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "seat-ibiza-ii-cupra": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/SEAT_Ibiza_Cupra_ClasicAuto_%281%29.jpg/960px-SEAT_Ibiza_Cupra_ClasicAuto_%281%29.jpg",
+    "largeur": 960,
+    "hauteur": 539,
+    "page": "https://commons.wikimedia.org/wiki/File:SEAT_Ibiza_Cupra_ClasicAuto_(1).jpg",
+    "auteur": "Juancar22",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "shelby-cobra-daytona-coupe": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg/960px-1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg",
+    "largeur": 960,
+    "hauteur": 641,
+    "page": "https://commons.wikimedia.org/wiki/File:1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg",
+    "auteur": "ITakePhotosOfCars",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "shelby-gt500-1967": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Red_Shelby_GT500E_front_angle.JPG/960px-Red_Shelby_GT500E_front_angle.JPG",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Shelby_GT500E_front_angle.JPG",
+    "auteur": "BrokenSphere",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "simca-1000-rallye-2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Simca_1000_Rallye_2_%281%29.jpg/960px-Simca_1000_Rallye_2_%281%29.jpg",
+    "largeur": 960,
+    "hauteur": 701,
+    "page": "https://commons.wikimedia.org/wiki/File:Simca_1000_Rallye_2_(1).jpg",
+    "auteur": "Joost J. Bakker from IJmuiden",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "suzuki-swift-gti": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/1994_Suzuki_Swift_GTi_3-door_hatchback_%282010-09-19%29.jpg/960px-1994_Suzuki_Swift_GTi_3-door_hatchback_%282010-09-19%29.jpg",
+    "largeur": 960,
+    "hauteur": 494,
+    "page": "https://commons.wikimedia.org/wiki/File:1994_Suzuki_Swift_GTi_3-door_hatchback_(2010-09-19).jpg",
+    "auteur": "OSX",
+    "licence": "Public domain"
+  },
+  "suzuki-swift-sport": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/2021_Suzuki_Swift_Sport_1.4_AT_red_front_view_in_Brunei.jpg/960px-2021_Suzuki_Swift_Sport_1.4_AT_red_front_view_in_Brunei.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Suzuki_Swift_Sport_1.4_AT_red_front_view_in_Brunei.jpg",
+    "auteur": "AIMHO'S REBELLION 8490s",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "talbot-sunbeam-lotus": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg/960px-1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg",
+    "largeur": 960,
+    "hauteur": 623,
+    "page": "https://commons.wikimedia.org/wiki/File:1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "toyota-celica-gt-four": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/1996_Toyota_Celica_GT-4_2.0_Front.jpg/960px-1996_Toyota_Celica_GT-4_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 581,
+    "page": "https://commons.wikimedia.org/wiki/File:1996_Toyota_Celica_GT-4_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "toyota-corolla-ae86": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Toyota_E-AE86_Sprinter_Trueno_GT_APEX_%2822090207303%29.jpg/960px-Toyota_E-AE86_Sprinter_Trueno_GT_APEX_%2822090207303%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_E-AE86_Sprinter_Trueno_GT_APEX_(22090207303).jpg",
+    "auteur": "先従隗始",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "toyota-gr-corolla": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/2024_Toyota_GR_Corolla_Core_in_Black%2C_Front_Right%2C_10-29-2023.jpg/960px-2024_Toyota_GR_Corolla_Core_in_Black%2C_Front_Right%2C_10-29-2023.jpg",
+    "largeur": 960,
+    "hauteur": 633,
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Toyota_GR_Corolla_Core_in_Black,_Front_Right,_10-29-2023.jpg",
+    "auteur": "Elise240SX",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "toyota-starlet-gt-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Toyota_STARLET_GT_turbo_%28EP82%29_front.JPG/960px-Toyota_STARLET_GT_turbo_%28EP82%29_front.JPG",
+    "largeur": 960,
+    "hauteur": 698,
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_STARLET_GT_turbo_(EP82)_front.JPG",
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "volkswagen-golf-ii-g60": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Rallye_Golf_II.jpg/960px-Rallye_Golf_II.jpg",
+    "largeur": 960,
+    "hauteur": 643,
+    "page": "https://commons.wikimedia.org/wiki/File:Rallye_Golf_II.jpg",
+    "auteur": "Chris Sampson ; plates anonymized by uploader Mr.choppers",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "volvo-850-t-5r": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/1995_Volvo_850_T-5R_estate_%28front%29.jpg/960px-1995_Volvo_850_T-5R_estate_%28front%29.jpg",
+    "largeur": 960,
+    "hauteur": 550,
+    "page": "https://commons.wikimedia.org/wiki/File:1995_Volvo_850_T-5R_estate_(front).jpg",
+    "auteur": "User 3204",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "alfa-romeo-giulia-quadrifoglio": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Alpha_Rom%C3%A9o_Giulia_Quadrifoglio_semi_profil.jpg/960px-Alpha_Rom%C3%A9o_Giulia_Quadrifoglio_semi_profil.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Alpha_Rom%C3%A9o_Giulia_Quadrifoglio_semi_profil.jpg",
+    "auteur": "Somixar",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bmw-m3-e30": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/1988_BMW_M3_in_Greenpoint%2C_front_right.jpg/960px-1988_BMW_M3_in_Greenpoint%2C_front_right.jpg",
+    "largeur": 960,
+    "hauteur": 573,
+    "page": "https://commons.wikimedia.org/wiki/File:1988_BMW_M3_in_Greenpoint,_front_right.jpg",
+    "auteur": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "bmw-m3-e46": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/2001-2006_BMW_M3_%28E46%29_coupe_%282018-11-02%29_01.jpg/960px-2001-2006_BMW_M3_%28E46%29_coupe_%282018-11-02%29_01.jpg",
+    "largeur": 960,
+    "hauteur": 529,
+    "page": "https://commons.wikimedia.org/wiki/File:2001-2006_BMW_M3_(E46)_coupe_(2018-11-02)_01.jpg",
+    "auteur": "EurovisionNim",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bmw-z4-m": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/2007_BMW_Z4_M_Coup%C3%A9_in_Monaco_Blue_Metallic%2C_front_left.jpg/960px-2007_BMW_Z4_M_Coup%C3%A9_in_Monaco_Blue_Metallic%2C_front_left.jpg",
+    "largeur": 960,
+    "hauteur": 589,
+    "page": "https://commons.wikimedia.org/wiki/File:2007_BMW_Z4_M_Coup%C3%A9_in_Monaco_Blue_Metallic,_front_left.jpg",
+    "auteur": "Mr.choppers",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fiat-131-abarth": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/1976_Fiat_131_Abarth.jpg/960px-1976_Fiat_131_Abarth.jpg",
+    "largeur": 960,
+    "hauteur": 596,
+    "page": "https://commons.wikimedia.org/wiki/File:1976_Fiat_131_Abarth.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fiat-dino": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/1970_Fiat_Dino.jpg/960px-1970_Fiat_Dino.jpg",
+    "largeur": 960,
+    "hauteur": 569,
+    "page": "https://commons.wikimedia.org/wiki/File:1970_Fiat_Dino.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ford-capri": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/1969_Ford_Capri_GT_2.0_Front.jpg/960px-1969_Ford_Capri_GT_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 511,
+    "page": "https://commons.wikimedia.org/wiki/File:1969_Ford_Capri_GT_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "honda-prelude": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/1999_Honda_Prelude_2.0_Front.jpg/960px-1999_Honda_Prelude_2.0_Front.jpg",
+    "largeur": 960,
+    "hauteur": 455,
+    "page": "https://commons.wikimedia.org/wiki/File:1999_Honda_Prelude_2.0_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lancia-beta-montecarlo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/1981_Lancia_Montecarlo.jpg/960px-1981_Lancia_Montecarlo.jpg",
+    "largeur": 960,
+    "hauteur": 459,
+    "page": "https://commons.wikimedia.org/wiki/File:1981_Lancia_Montecarlo.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "lancia-thema-8-32": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/1990_Lancia_Thema_8.32_SP25.jpg/960px-1990_Lancia_Thema_8.32_SP25.jpg",
+    "largeur": 960,
+    "hauteur": 627,
+    "page": "https://commons.wikimedia.org/wiki/File:1990_Lancia_Thema_8.32_SP25.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lotus-exige": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/2007_Lotus_Exige_S.jpg/960px-2007_Lotus_Exige_S.jpg",
+    "largeur": 960,
+    "hauteur": 593,
+    "page": "https://commons.wikimedia.org/wiki/File:2007_Lotus_Exige_S.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mercedes-benz-190-e-2-3-16": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/1986_Mercedes-Benz_190E_2.3-16_%289505124366%29.jpg/960px-1986_Mercedes-Benz_190E_2.3-16_%289505124366%29.jpg",
+    "largeur": 960,
+    "hauteur": 630,
+    "page": "https://commons.wikimedia.org/wiki/File:1986_Mercedes-Benz_190E_2.3-16_(9505124366).jpg",
+    "auteur": "Niels de Wit from Lunteren, The Netherlands",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "nissan-200sx": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/1993_Nissan_200SX.jpg/960px-1993_Nissan_200SX.jpg",
+    "largeur": 960,
+    "hauteur": 642,
+    "page": "https://commons.wikimedia.org/wiki/File:1993_Nissan_200SX.jpg",
+    "auteur": "Rutger van der Maar",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "opel-astra-g-opc": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/1999_Opel_Astra_2.0i_16V_%22OPC%22.jpg/960px-1999_Opel_Astra_2.0i_16V_%22OPC%22.jpg",
+    "largeur": 960,
+    "hauteur": 679,
+    "page": "https://commons.wikimedia.org/wiki/File:1999_Opel_Astra_2.0i_16V_%22OPC%22.jpg",
+    "auteur": "Rutger van der Maar",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "opel-manta": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/1975_Opel_Manta_B_Front.jpg/960px-1975_Opel_Manta_B_Front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:1975_Opel_Manta_B_Front.jpg",
+    "auteur": "Kroelleboelle",
+    "licence": "Public domain"
+  },
+  "peugeot-205-gti": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/1991_Peugeot_205_GTi_1.9_Front.jpg/960px-1991_Peugeot_205_GTi_1.9_Front.jpg",
+    "largeur": 960,
+    "hauteur": 581,
+    "page": "https://commons.wikimedia.org/wiki/File:1991_Peugeot_205_GTi_1.9_Front.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "peugeot-309-gti": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/1989_Peugeot_309_GTi.jpg/960px-1989_Peugeot_309_GTi.jpg",
+    "largeur": 960,
+    "hauteur": 646,
+    "page": "https://commons.wikimedia.org/wiki/File:1989_Peugeot_309_GTi.jpg",
+    "auteur": "Calreyn88",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "renault-5-turbo": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/1982_Renault_5_Turbo_in_Beverly_Hills_June_2023_front.jpg/960px-1982_Renault_5_Turbo_in_Beverly_Hills_June_2023_front.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:1982_Renault_5_Turbo_in_Beverly_Hills_June_2023_front.jpg",
+    "auteur": "PLawrence99cx",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "renault-5-alpine": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/C.1982_Renault_5_Alpine_1.4.jpg/960px-C.1982_Renault_5_Alpine_1.4.jpg",
+    "largeur": 960,
+    "hauteur": 574,
+    "page": "https://commons.wikimedia.org/wiki/File:C.1982_Renault_5_Alpine_1.4.jpg",
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "renault-17-gordini": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/1976_Renault_17_Gordini_%2821398101662%29.jpg/960px-1976_Renault_17_Gordini_%2821398101662%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:1976_Renault_17_Gordini_(21398101662).jpg",
+    "auteur": "Jeremy from Sydney, Australia",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "subaru-impreza-wrx-sti": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Subaru_Impreza_WRX_STi_%282004%29_%2855671541113%29.jpg/960px-Subaru_Impreza_WRX_STi_%282004%29_%2855671541113%29.jpg",
+    "largeur": 960,
+    "hauteur": 638,
+    "page": "https://commons.wikimedia.org/wiki/File:Subaru_Impreza_WRX_STi_(2004)_(55671541113).jpg",
+    "auteur": "Charles",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "toyota-gr-yaris": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TOYOTA_GR_YARIS_China.jpg/960px-TOYOTA_GR_YARIS_China.jpg",
+    "largeur": 960,
+    "hauteur": 673,
+    "page": "https://commons.wikimedia.org/wiki/File:TOYOTA_GR_YARIS_China.jpg",
+    "auteur": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "zeekr-001": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Zeekr_001_IMG001.jpg/960px-Zeekr_001_IMG001.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Zeekr_001_IMG001.jpg",
+    "auteur": "Zotyefan",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "zeekr-x": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Zeekr_X_001.jpg/960px-Zeekr_X_001.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Zeekr_X_001.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "zeekr-7x": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Zeekr_7X_005_%28cropped%29.jpg/960px-Zeekr_7X_005_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 540,
+    "page": "https://commons.wikimedia.org/wiki/File:Zeekr_7X_005_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "zeekr-7gt": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Zeekr_7GT_%2801%29.jpg/960px-Zeekr_7GT_%2801%29.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:Zeekr_7GT_(01).jpg",
+    "auteur": "Y.Leclercq",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "zeekr-9x": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/%28CHN-Hubei%29_Showcar_Zeekr_9X_No-plate_2025-12-16.jpg/960px-%28CHN-Hubei%29_Showcar_Zeekr_9X_No-plate_2025-12-16.jpg",
+    "largeur": 960,
+    "hauteur": 768,
+    "page": "https://commons.wikimedia.org/wiki/File:(CHN-Hubei)_Showcar_Zeekr_9X_No-plate_2025-12-16.jpg",
+    "auteur": "S5A-0043",
+    "licence": "CC BY 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "chery-tiggo-4": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/2018_Chery_Tiggo_5x%2C_front_8.6.18.jpg/960px-2018_Chery_Tiggo_5x%2C_front_8.6.18.jpg",
+    "largeur": 960,
+    "hauteur": 572,
+    "page": "https://commons.wikimedia.org/wiki/File:2018_Chery_Tiggo_5x,_front_8.6.18.jpg",
+    "auteur": "Kevauto",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chery-tiggo-7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Chery_Tiggo_7_II_014_%28cropped%29.jpg/960px-Chery_Tiggo_7_II_014_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_7_II_014_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chery-tiggo-8": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Chery_Tiggo_8_Plus_018_%28cropped%29.jpg/960px-Chery_Tiggo_8_Plus_018_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_8_Plus_018_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "chery-tiggo-9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Chery_Tiggo_9_01.jpg/960px-Chery_Tiggo_9_01.jpg",
+    "largeur": 960,
+    "hauteur": 540,
+    "page": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_9_01.jpg",
+    "auteur": "Make Chiffon great again",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "chery-qq3": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Chery_QEV_PIMS_2026_01.jpg/960px-Chery_QEV_PIMS_2026_01.jpg",
+    "largeur": 960,
+    "hauteur": 617,
+    "page": "https://commons.wikimedia.org/wiki/File:Chery_QEV_PIMS_2026_01.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "omoda-4": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2026_Omoda_4_EV_Long_Range_Urban%2B.jpg/960px-2026_Omoda_4_EV_Long_Range_Urban%2B.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:2026_Omoda_4_EV_Long_Range_Urban%2B.jpg",
+    "auteur": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "omoda-5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Omoda_C5_front_view.png/960px-2023_Omoda_C5_front_view.png",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Omoda_C5_front_view.png",
+    "auteur": "Autosdeprimera",
+    "licence": "CC BY 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "omoda-7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Omoda_7_SHS_IAA_2025_DSC_2186.jpg/960px-Omoda_7_SHS_IAA_2025_DSC_2186.jpg",
+    "largeur": 960,
+    "hauteur": 593,
+    "page": "https://commons.wikimedia.org/wiki/File:Omoda_7_SHS_IAA_2025_DSC_2186.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "omoda-9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Exeed_Yaoguang_C-DM_003_%28cropped%29.jpg/960px-Exeed_Yaoguang_C-DM_003_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 583,
+    "page": "https://commons.wikimedia.org/wiki/File:Exeed_Yaoguang_C-DM_003_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "jaecoo-5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Jaecoo_5_IMG_9549.jpg/960px-Jaecoo_5_IMG_9549.jpg",
+    "largeur": 960,
+    "hauteur": 605,
+    "page": "https://commons.wikimedia.org/wiki/File:Jaecoo_5_IMG_9549.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "jaecoo-7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg/960px-Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg",
+    "largeur": 960,
+    "hauteur": 504,
+    "page": "https://commons.wikimedia.org/wiki/File:Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg",
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "geely-e2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2025_Geely_Xingyuan%2C_front_7.28.25.jpg/960px-2025_Geely_Xingyuan%2C_front_7.28.25.jpg",
+    "largeur": 960,
+    "hauteur": 525,
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Geely_Xingyuan,_front_7.28.25.jpg",
+    "auteur": "Kevauto",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "geely-e5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Geely_Galaxy_E5_003_%28cropped%29.jpg/960px-Geely_Galaxy_E5_003_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:Geely_Galaxy_E5_003_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "geely-starray-em-i": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Geely_Galaxy_Starship_7_007.jpg/960px-Geely_Galaxy_Starship_7_007.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Geely_Galaxy_Starship_7_007.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "denza-z9gt": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/2025_Denza_Z9_GT_HCC25.jpg/960px-2025_Denza_Z9_GT_HCC25.jpg",
+    "largeur": 960,
+    "hauteur": 556,
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_HCC25.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "denza-d9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Denza_D9_DM-i_IAA_2025_DSC_2042.jpg/960px-Denza_D9_DM-i_IAA_2025_DSC_2042.jpg",
+    "largeur": 960,
+    "hauteur": 585,
+    "page": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2042.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "denza-bao-5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Denza_B5_DMO_Granite_Gray_01.jpg/960px-Denza_B5_DMO_Granite_Gray_01.jpg",
+    "largeur": 960,
+    "hauteur": 540,
+    "page": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_01.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "byd-atto-2": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/BYD_Atto_2_IAA_2025_DSC_2131.jpg/960px-BYD_Atto_2_IAA_2025_DSC_2131.jpg",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_IAA_2025_DSC_2131.jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "byd-atto-3": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/BYD_Atto_3_1X7A6491.jpg/960px-BYD_Atto_3_1X7A6491.jpg",
+    "largeur": 960,
+    "hauteur": 521,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6491.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "byd-dolphin-g": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/BYD_Dolphin_G_IMG_7843.jpg/960px-BYD_Dolphin_G_IMG_7843.jpg",
+    "largeur": 960,
+    "hauteur": 565,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7843.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "byd-tang": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/BYD_Tang_II_EV_facelift_001.jpg/960px-BYD_Tang_II_EV_facelift_001.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Tang_II_EV_facelift_001.jpg",
+    "auteur": "Quzhouliulian",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "byd-sealion-5-dm-i": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/BYD_Song_Pro_DM-i_2023_facelift_001_%28cropped%29.jpg/960px-BYD_Song_Pro_DM-i_2023_facelift_001_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 508,
+    "page": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001_(cropped).jpg",
+    "auteur": "Quzhouliulian",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "mg-4": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/MG4_Electric_%E2%80%93_f_21042025.jpg/960px-MG4_Electric_%E2%80%93_f_21042025.jpg",
+    "largeur": 960,
+    "hauteur": 492,
+    "page": "https://commons.wikimedia.org/wiki/File:MG4_Electric_%E2%80%93_f_21042025.jpg",
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "mg-s6-ev": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/MG_S6_EV_IMG_8377.jpg/960px-MG_S6_EV_IMG_8377.jpg",
+    "largeur": 960,
+    "hauteur": 588,
+    "page": "https://commons.wikimedia.org/wiki/File:MG_S6_EV_IMG_8377.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mg-im5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/IM_L6_GIMS_2024_1X7A2393.jpg/960px-IM_L6_GIMS_2024_1X7A2393.jpg",
+    "largeur": 960,
+    "hauteur": 498,
+    "page": "https://commons.wikimedia.org/wiki/File:IM_L6_GIMS_2024_1X7A2393.jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mg-im6": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/IM_LS6_008.jpg/960px-IM_LS6_008.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:IM_LS6_008.jpg",
+    "auteur": "Quzhouliulian",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "xpeng-p7-plus": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/XPeng_P7%2B_IAA_2025_DSC_2059_%28cropped%29.jpg/960px-XPeng_P7%2B_IAA_2025_DSC_2059_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 507,
+    "page": "https://commons.wikimedia.org/wiki/File:XPeng_P7%2B_IAA_2025_DSC_2059_(cropped).jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "xpeng-x9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/XPeng_X9_003_%28cropped%29.jpg/960px-XPeng_X9_003_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 576,
+    "page": "https://commons.wikimedia.org/wiki/File:XPeng_X9_003_(cropped).jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "leapmotor-b03x": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg/960px-Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg",
+    "largeur": 960,
+    "hauteur": 612,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hongqi-e-hs9": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg/960px-Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg",
+    "largeur": 960,
+    "hauteur": 525,
+    "page": "https://commons.wikimedia.org/wiki/File:Hongqi_E-HS9_IMG_0753_(cropped).jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hongqi-eh7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Hongqi_EH7_001.jpg/960px-Hongqi_EH7_001.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Hongqi_EH7_001.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "hongqi-ehs7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Hongqi_EHS7_001.jpg/960px-Hongqi_EHS7_001.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Hongqi_EHS7_001.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "hongqi-ehs5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Hongqi_Tiangong_06_003.jpg/960px-Hongqi_Tiangong_06_003.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Hongqi_Tiangong_06_003.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "aiways-u5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Aiways_U5_IMG_4449.jpg/960px-Aiways_U5_IMG_4449.jpg",
+    "largeur": 960,
+    "hauteur": 512,
+    "page": "https://commons.wikimedia.org/wiki/File:Aiways_U5_IMG_4449.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "aiways-u6": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Aiways_U6_Auto_Zuerich_2023_1X7A1274.jpg/960px-Aiways_U6_Auto_Zuerich_2023_1X7A1274.jpg",
+    "largeur": 960,
+    "hauteur": 641,
+    "page": "https://commons.wikimedia.org/wiki/File:Aiways_U6_Auto_Zuerich_2023_1X7A1274.jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "seres-3": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/2021_Seres_3_front_view_02.jpg/960px-2021_Seres_3_front_view_02.jpg",
+    "largeur": 960,
+    "hauteur": 640,
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Seres_3_front_view_02.jpg",
+    "auteur": "Rutger van der Maar",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "seres-5": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Seres_5_IAA_2023_1X7A0327.jpg/960px-Seres_5_IAA_2023_1X7A0327.jpg",
+    "largeur": 960,
+    "hauteur": 641,
+    "page": "https://commons.wikimedia.org/wiki/File:Seres_5_IAA_2023_1X7A0327.jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ora-03": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/GWM_Ora_03_%E2%80%93_f_12102025.jpg/960px-GWM_Ora_03_%E2%80%93_f_12102025.jpg",
+    "largeur": 960,
+    "hauteur": 541,
+    "page": "https://commons.wikimedia.org/wiki/File:GWM_Ora_03_%E2%80%93_f_12102025.jpg",
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "aion-ut": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Aion_UT_007.jpg/960px-Aion_UT_007.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Aion_UT_007.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "aion-v": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg/960px-GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg",
+    "largeur": 960,
+    "hauteur": 595,
+    "page": "https://commons.wikimedia.org/wiki/File:GAC_Aion_V_(second_generation)_IAA_2025_DSC_1406.jpg",
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "xiaomi-yu7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Xiaomi_YU7_Emerald_Green_Metallic_01.jpg/960px-Xiaomi_YU7_Emerald_Green_Metallic_01.jpg",
+    "largeur": 960,
+    "hauteur": 540,
+    "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_YU7_Emerald_Green_Metallic_01.jpg",
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "firefly-ev": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Firefly_EV_01_China_2025-04-19.jpg/960px-Firefly_EV_01_China_2025-04-19.jpg",
+    "largeur": 960,
+    "hauteur": 687,
+    "page": "https://commons.wikimedia.org/wiki/File:Firefly_EV_01_China_2025-04-19.jpg",
+    "auteur": "Navigator84",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "deepal-s05": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Deepal_S05_004.jpg/960px-Deepal_S05_004.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Deepal_S05_004.jpg",
+    "auteur": "KitsuneDP",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "deepal-s07": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2023_Chang%27an_Shenlan_S7.jpg/960px-2023_Chang%27an_Shenlan_S7.jpg",
+    "largeur": 960,
+    "hauteur": 549,
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Chang%27an_Shenlan_S7.jpg",
+    "auteur": "User 3204",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "nevo-q05": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/2026_Nevo_Q05.jpg/960px-2026_Nevo_Q05.jpg",
+    "largeur": 960,
+    "hauteur": 540,
+    "page": "https://commons.wikimedia.org/wiki/File:2026_Nevo_Q05.jpg",
+    "auteur": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "icaur-v27": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/ICar_V27_003.jpg/960px-ICar_V27_003.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:ICar_V27_003.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "forthing-s7": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Forthing_Xinghai_S7_009.jpg/960px-Forthing_Xinghai_S7_009.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Forthing_Xinghai_S7_009.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "leapmotor-b05": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Leapmotor_Lafa_5_003.jpg/960px-Leapmotor_Lafa_5_003.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_Lafa_5_003.jpg",
+    "auteur": "JustAnotherCarDesigner",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "leapmotor-b10": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/960px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg",
+    "largeur": 960,
+    "hauteur": 546,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg",
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "leapmotor-c10": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg/960px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg",
+    "largeur": 960,
+    "hauteur": 574,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg",
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "leapmotor-c11": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2020_Leapmotor_C11_%28front%29.jpg/960px-2020_Leapmotor_C11_%28front%29.jpg",
+    "largeur": 960,
+    "hauteur": 666,
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Leapmotor_C11_(front).jpg",
+    "auteur": "User 3204",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "leapmotor-c16": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Leapmotor_C16_011.jpg/960px-Leapmotor_C16_011.jpg",
+    "largeur": 960,
+    "hauteur": 720,
+    "page": "https://commons.wikimedia.org/wiki/File:Leapmotor_C16_011.jpg",
+    "auteur": "Quzhouliulian",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "mg-j-type": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/1933_White_MG_J2.jpg/960px-1933_White_MG_J2.jpg",
+    "largeur": 960,
+    "hauteur": 736,
+    "page": "https://commons.wikimedia.org/wiki/File:1933_White_MG_J2.jpg",
+    "auteur": "MrWalkr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}

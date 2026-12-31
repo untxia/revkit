@@ -1,0 +1,6 @@
+{
+  "marque": "Talbot-Matra",
+  "modeles": [
+    {"slug":"talbot-matra-murena","nom":"Murena","debut":1980,"fin":1983,"wikipedia":"Talbot-Matra Murena","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/GUY_0580b.jpg/960px-GUY_0580b.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:GUY_0580b.jpg","auteur":"Guy2000","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

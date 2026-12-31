@@ -1,0 +1,7 @@
+{
+  "marque": "DeLorean",
+  "modeles": [
+    {"slug":"delorean-alpha-5","nom":"Alpha 5","debut":2022,"wikipedia":"DeLorean Alpha 5","france":false,"moteurs":[]},
+    {"slug":"delorean-dmc-12","nom":"DMC-12","debut":1981,"fin":1983,"wikipedia":"DeLorean DMC-12","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Delorean_dmc12_door_open.jpg/960px-Delorean_dmc12_door_open.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Delorean_dmc12_door_open.jpg","auteur":"LSDSL","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

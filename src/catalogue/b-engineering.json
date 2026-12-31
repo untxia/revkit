@@ -1,0 +1,6 @@
+{
+  "marque": "B.Engineering",
+  "modeles": [
+    {"slug":"b-engineering-edonis","nom":"Edonis","debut":2000,"fin":2018,"wikipedia":"B.Engineering Edonis","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/3/38/Edonis.jpg","largeur":960,"hauteur":299,"page":"https://commons.wikimedia.org/wiki/File:Edonis.jpg","auteur":"Antonioventisette","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

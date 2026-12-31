@@ -1,0 +1,7 @@
+{
+  "marque": "Pininfarina",
+  "modeles": [
+    {"slug":"pininfarina-b95","nom":"B95","debut":2025,"wikipedia":"Pininfarina B95","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Pininfarina_B_95_%282023%29.jpg/960px-Pininfarina_B_95_%282023%29.jpg","largeur":960,"hauteur":1174,"page":"https://commons.wikimedia.org/wiki/File:Pininfarina_B_95_(2023).jpg","auteur":"Dobroš","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"pininfarina-battista","nom":"Battista","debut":2020,"fin":2025,"wikipedia":"Pininfarina Battista","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1056%29.jpg/960px-Pininfarina_Battista%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1056%29.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Pininfarina_Battista,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1056).jpg","auteur":"Matti Blume","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "marque": "SSC",
+  "modeles": [
+    {"slug":"ssc-tuatara","nom":"Tuatara","debut":2020,"wikipedia":"SSC Tuatara","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference.jpg/960px-2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference.jpg","largeur":960,"hauteur":641,"page":"https://commons.wikimedia.org/wiki/File:2019_SSC_Tuatara_at_Pebble_Beach_Press_Conference.jpg","auteur":"SSCNA","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"ssc-ultimate-aero","nom":"Ultimate Aero","debut":2007,"fin":2012,"wikipedia":"SSC Ultimate Aero","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/SSC_Ultimate_Aero_TT_-_1.jpg/960px-SSC_Ultimate_Aero_TT_-_1.jpg","largeur":960,"hauteur":595,"page":"https://commons.wikimedia.org/wiki/File:SSC_Ultimate_Aero_TT_-_1.jpg","auteur":"Nate Hawbaker","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

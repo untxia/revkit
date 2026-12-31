@@ -1,0 +1,8 @@
+{
+  "marque": "Amilcar",
+  "modeles": [
+    {"slug":"amilcar-cc","nom":"CC","debut":1921,"fin":1925,"wikipedia":"Amilcar CC","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Amilcar-CC-1921-Side.jpg/960px-Amilcar-CC-1921-Side.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Amilcar-CC-1921-Side.jpg","auteur":"L’auteur n’a pas pu être identifié automatiquement. Il est supposé qu'il s'ag…","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]},
+    {"slug":"amilcar-cgs","nom":"CGS","debut":1923,"fin":1926,"wikipedia":"Amilcar CGS","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Paris_-_Bonhams_2014_-_Amilcar_CGS_sports_-_1927_-_002.jpg/960px-Paris_-_Bonhams_2014_-_Amilcar_CGS_sports_-_1927_-_002.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2014_-_Amilcar_CGS_sports_-_1927_-_002.jpg","auteur":"Thesupermat","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]},
+    {"slug":"amilcar-cgs3","nom":"CGS3","debut":1924,"fin":1926,"wikipedia":"Amilcar CGS3","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Amilcar_CGSS_%28Torpedo%29_1927.jpg/960px-Amilcar_CGSS_%28Torpedo%29_1927.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Amilcar_CGSS_(Torpedo)_1927.jpg","auteur":"Tamorlan","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]}
+  ]
+}

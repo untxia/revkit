@@ -1,0 +1,7 @@
+{
+  "marque": "Rimac",
+  "modeles": [
+    {"slug":"rimac-concept-one","nom":"Concept One","debut":2011,"wikipedia":"Rimac Concept One","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Rimac_Concept_One_-_Salon_Priv%C3%A9_London_2012_%287956529248%29.jpg/960px-Rimac_Concept_One_-_Salon_Priv%C3%A9_London_2012_%287956529248%29.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Rimac_Concept_One_-_Salon_Priv%C3%A9_London_2012_(7956529248).jpg","auteur":"The Car Spy","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"rimac-nevera","nom":"Nevera","debut":2022,"fin":2026,"wikipedia":"Rimac Nevera","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Rimac_Nevera.jpg/960px-Rimac_Nevera.jpg","largeur":960,"hauteur":527,"page":"https://commons.wikimedia.org/wiki/File:Rimac_Nevera.jpg","auteur":"MrWalkr","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

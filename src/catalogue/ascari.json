@@ -1,0 +1,7 @@
+{
+  "marque": "Ascari",
+  "modeles": [
+    {"slug":"ascari-f-gt","nom":"F-GT","debut":1992,"fin":1997,"wikipedia":"Ascari F-GT","france":false,"moteurs":[]},
+    {"slug":"ascari-kz1","nom":"KZ1","debut":2003,"wikipedia":"Ascari KZ1","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Ascari_KZ1.jpg/960px-Ascari_KZ1.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Ascari_KZ1.jpg","auteur":"Darren","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

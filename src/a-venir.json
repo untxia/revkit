@@ -1,0 +1,247 @@
+{
+ "voitures": [
+  {
+   "nom": "Audi Nuvolari",
+   "annee": 2026,
+   "lien": "https://en.wikipedia.org/wiki/Audi_Nuvolari"
+  },
+  {
+   "nom": "Avatr T09",
+   "annee": 2026,
+   "lien": "https://en.wikipedia.org/wiki/Avatr_T09"
+  },
+  {
+   "nom": "Polestar 6",
+   "annee": 2026,
+   "lien": "https://en.wikipedia.org/wiki/Polestar_6"
+  },
+  {
+   "nom": "Red Bull RB17",
+   "annee": 2026,
+   "lien": "https://en.wikipedia.org/wiki/Red_Bull_RB17"
+  },
+  {
+   "nom": "Telo MT1",
+   "annee": 2026,
+   "lien": "https://en.wikipedia.org/wiki/Telo_MT1"
+  },
+  {
+   "nom": "Avinya X",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Avinya_X"
+  },
+  {
+   "nom": "Bentley Torcal",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Bentley_Torcal"
+  },
+  {
+   "nom": "Bovensiepen Spider",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Bovensiepen_Spider"
+  },
+  {
+   "nom": "Caterham Project V",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Caterham_Project_V"
+  },
+  {
+   "nom": "Chery Arrizo 9",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Chery_Arrizo_9"
+  },
+  {
+   "nom": "Chery Stockman",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Chery_Stockman"
+  },
+  {
+   "nom": "Ford Fathom",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Ford_Fathom"
+  },
+  {
+   "nom": "Jaguar Type 01",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Jaguar_Type_01"
+  },
+  {
+   "nom": "Mercedes-AMG GT SUV",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Mercedes-AMG_GT_SUV"
+  },
+  {
+   "nom": "Nissan Terrano",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Nissan_Terrano_(2027)"
+  },
+  {
+   "nom": "Range Rover GT",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Range_Rover_GT"
+  },
+  {
+   "nom": "Scout Terra",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Scout_Terra"
+  },
+  {
+   "nom": "Scout Traveler",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Scout_Traveler"
+  },
+  {
+   "nom": "Toyota GR GT",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Toyota_GR_GT"
+  },
+  {
+   "nom": "Yangwang Altior",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Yangwang_Altior"
+  },
+  {
+   "nom": "Zenvo Aurora",
+   "annee": 2027,
+   "lien": "https://en.wikipedia.org/wiki/Zenvo_Aurora"
+  },
+  {
+   "nom": "Citroën 2CV",
+   "annee": 2028,
+   "lien": "https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV_(2028)"
+  },
+  {
+   "nom": "Lotus Theory 1",
+   "annee": 2028,
+   "lien": "https://en.wikipedia.org/wiki/Lotus_Theory_1"
+  },
+  {
+   "nom": "McLaren McL 6GT",
+   "annee": 2028,
+   "lien": "https://en.wikipedia.org/wiki/McLaren_McL_6GT"
+  },
+  {
+   "nom": "Polestar 7",
+   "annee": 2028,
+   "lien": "https://en.wikipedia.org/wiki/Polestar_7"
+  },
+  {
+   "nom": "Tesla Roadster",
+   "annee": 2028,
+   "lien": "https://en.wikipedia.org/wiki/Tesla_Roadster_(second_generation)"
+  },
+  {
+   "nom": "Hennessey Blackbird",
+   "annee": 2029,
+   "lien": "https://en.wikipedia.org/wiki/Hennessey_Blackbird"
+  },
+  {
+   "nom": "Lamborghini Lanzador",
+   "annee": 2029,
+   "lien": "https://en.wikipedia.org/wiki/Lamborghini_Lanzador"
+  },
+  {
+   "nom": "Ineos Fusilier",
+   "lien": "https://en.wikipedia.org/wiki/Ineos_Fusilier"
+  },
+  {
+   "nom": "Rivian R3",
+   "lien": "https://en.wikipedia.org/wiki/Rivian_R3"
+  },
+  {
+   "nom": "Rolls-Royce Project Nightingale",
+   "lien": "https://en.wikipedia.org/wiki/Rolls-Royce_Project_Nightingale"
+  },
+  {
+   "nom": "Toyota Corolla Deck",
+   "lien": "https://en.wikipedia.org/wiki/Toyota_Corolla_Deck"
+  }
+ ],
+ "annonces": [
+  {
+   "titre": "Un préparateur allemand dévoile une Lamborghini Revuelto de 1 085 chevaux transformée en hypercar",
+   "lien": "https://www.autoplus.fr/actualite/insolite/un-preparateur-allemand-devoile-une-lamborghini-revuelto-de-1-085-chevaux-transformee-en-hypercar-1486913.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-30T15:15:19.000Z"
+  },
+  {
+   "titre": "Ford pourrait faire son retour sur le marché des petites voitures sportives, avec un modèle dérivé de l’Alpine A290",
+   "lien": "https://www.autoplus.fr/environnement/ford-pourrait-faire-son-retour-sur-le-marche-des-petites-voitures-sportives-avec-un-modele-derive-de-lalpine-a290-1486914.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-30T13:30:22.000Z"
+  },
+  {
+   "titre": "Audi prépare un véritable 4×4 de franchissement pour venir défier l’indéboulonnable Mercedes Classe G",
+   "lien": "https://www.autojournal.fr/actu/audi-prepare-un-veritable-4x4-de-franchissement-pour-venir-defier-lindeboulonnable-mercedes-classe-g-438249.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-30T13:00:18.000Z"
+  },
+  {
+   "titre": "10 000 unités produites en un mois et demi : BYD fait fort avec son nouveau SUV, pourtant positionné sur le segment du luxe !",
+   "lien": "https://www.autoplus.fr/environnement/10-000-unites-produites-en-un-mois-et-demi-byd-fait-fort-avec-son-nouveau-suv-pourtant-positionne-sur-le-segment-du-luxe-1486820.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-29T17:00:39.000Z"
+  },
+  {
+   "titre": "Honda tourne la page General Motors : retour sur près de 30 ans d'étroite collaboration",
+   "lien": "https://www.autojournal.fr/actu/honda-tourne-la-page-general-motors-retour-sur-pres-de-30-ans-detroite-collaboration-438212.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-29T15:30:30.000Z"
+  },
+  {
+   "titre": "Volkswagen ID. Up (2027) : la petite citadine fait son grand retour en version électrique",
+   "lien": "https://www.autojournal.fr/actu/nouveaute-actu/volkswagen-id-every1-devient-id-up-2027-435514.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-29T11:01:33.000Z"
+  },
+  {
+   "titre": "Salon de Bruxelles 2027 : les nouveautés du stand Fiat",
+   "lien": "https://www.autoplus.fr/salon/bruxelles/salon-de-bruxelles-2027-les-nouveautes-du-stand-fiat-1486706.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-29T11:00:34.000Z"
+  },
+  {
+   "titre": "Volkswagen confirme le retour de l'appellation up! pour sa mini citadine électrique",
+   "lien": "https://www.autoplus.fr/environnement/volkswagen-confirme-le-retour-de-lappellation-up-pour-sa-mini-citadine-electrique-1486772.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-29T11:00:18.000Z"
+  },
+  {
+   "titre": "La Fiat Koala pourrait être dévoilée au Salon de Bruxelles : une petite voiture électrique à 15 000 euros en préparation",
+   "lien": "https://www.autojournal.fr/actu/la-fiat-koala-pourrait-etre-devoilee-au-salon-de-bruxelles-une-petite-voiture-electrique-a-15-000-euros-en-preparation-438183.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-29T10:00:41.000Z"
+  },
+  {
+   "titre": "La nouvelle Toyota Corolla a fuité et surprend par son design très similaire au prototype",
+   "lien": "https://www.autoplus.fr/actualite/la-nouvelle-toyota-corolla-a-fuite-et-surprend-par-son-design-tres-similaire-au-prototype-1486718.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-29T09:07:12.000Z"
+  },
+  {
+   "titre": "Voici pourquoi le système hybride du nouveau Toyota RAV4 est incroyable",
+   "lien": "https://www.autojournal.fr/environnement/voici-pourquoi-le-systeme-hybride-du-nouveau-toyota-rav4-est-incroyable-384366.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-29T07:00:44.000Z"
+  },
+  {
+   "titre": "C’était l’une des grandes absentes des Tesla : cette fonctionnalité très pratique arrive enfin, mais pas pour toutes les voitures",
+   "lien": "https://www.autojournal.fr/actu/cetait-lune-des-grandes-absentes-des-tesla-cette-fonctionnalite-tres-pratique-arrive-enfin-mais-pas-pour-toutes-les-voitures-438166.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "L’Auto-Journal",
+   "date": "2026-12-28T18:00:57.000Z"
+  },
+  {
+   "titre": "Plus de 700 kilomètres d’autonomie et une recharge en 20 minutes : Volkswagen prépare une grosse nouveauté dans la gamme de son ID. Tiguan",
+   "lien": "https://www.autoplus.fr/environnement/plus-de-700-kilometres-dautonomie-et-une-recharge-en-20-minutes-volkswagen-prepare-une-grosse-nouveaute-dans-la-gamme-de-son-id-tiguan-1486695.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-28T16:30:38.000Z"
+  },
+  {
+   "titre": "Salon de Bruxelles 2027 : 5 modèles sur le stand Leapmotor",
+   "lien": "https://www.autoplus.fr/salon/bruxelles/salon-de-bruxelles-2027-5-modeles-sur-le-stand-leapmotor-1486689.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown",
+   "source": "Auto Plus",
+   "date": "2026-12-28T16:00:23.000Z"
+  }
+ ],
+ "date": "2026-12-30T16:48:33.509Z"
+}

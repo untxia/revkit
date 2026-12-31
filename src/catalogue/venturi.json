@@ -1,0 +1,8 @@
+{
+  "marque": "Venturi",
+  "modeles": [
+    {"slug":"venturi-coupe-260","nom":"Coupé 260","debut":1989,"fin":1996,"wikipedia":"Venturi Coupé 260","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/b/bb/Venturi_av.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Venturi_av.jpg","auteur":"Lebubu93","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]},
+    {"slug":"venturi-fetish","nom":"Fétish","debut":2006,"fin":2006,"wikipedia":"Venturi Fétish","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Stand_Venturi_Mondial_2006.jpg/960px-Stand_Venturi_Mondial_2006.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Stand_Venturi_Mondial_2006.jpg","auteur":"L’auteur n’a pas pu être identifié automatiquement. Il est supposé qu'il s'ag…","licence":"CC BY-SA 2.5","lienLicence":"https://creativecommons.org/licenses/by-sa/2.5"},"moteurs":[]},
+    {"slug":"venturi-transcup","nom":"Transcup","debut":1988,"fin":1995,"wikipedia":"Venturi Transcup","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Venturi_Transcup_210.jpg/960px-Venturi_Transcup_210.jpg","largeur":960,"hauteur":692,"page":"https://commons.wikimedia.org/wiki/File:Venturi_Transcup_210.jpg","auteur":"Mcassonnet","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

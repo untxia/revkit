@@ -1,0 +1,6 @@
+{
+  "marque": "Karma",
+  "modeles": [
+    {"slug":"karma-revero","nom":"Revero","debut":2017,"wikipedia":"Karma Revero","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Karma_Revero_front_4.2.18.jpg/960px-Karma_Revero_front_4.2.18.jpg","largeur":960,"hauteur":457,"page":"https://commons.wikimedia.org/wiki/File:Karma_Revero_front_4.2.18.jpg","auteur":"Kevauto","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

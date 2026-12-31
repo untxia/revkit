@@ -1,0 +1,7 @@
+{
+  "marque": "Mega",
+  "modeles": [
+    {"slug":"mega-monte-carlo","nom":"Monte Carlo","debut":1996,"fin":1999,"wikipedia":"Mega Monte Carlo","france":false,"moteurs":[]},
+    {"slug":"mega-track","nom":"Track","debut":1992,"fin":2000,"wikipedia":"Mega Track","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Mega_Track_%281%29_%28cropped%29.jpg/960px-Mega_Track_%281%29_%28cropped%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Mega_Track_(1)_(cropped).jpg","auteur":"CarSpotter","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]}
+  ]
+}

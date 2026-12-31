@@ -1,0 +1,19 @@
+---
+/** Une voiture en photo, dans le style du mur de l'accueil. */
+import { periode, type Vehicule } from '../lib/recherche';
+interface Props { v: Vehicule; titre?: string; sous?: string; lien?: string; prioritaire?: boolean }
+const { v, titre = v.nom, sous = periode(v), lien = v.lien, prioritaire = false } = Astro.props;
+const p = v.photo;
+---
+<li class="min-w-0">
+  <a href={lien} class="group block overflow-hidden rounded-2xl bg-ink text-surface sm:rounded-ui">
+    <span class="block aspect-3/2 overflow-hidden">{p && <img src={p.src.replace('/960px-', '/500px-')} width={p.largeur} height={p.hauteur} alt="" loading={prioritaire ? 'eager' : 'lazy'} decoding="async" class="size-full object-contain transition-transform duration-500 group-hover:scale-103 group-focus-visible:scale-103" />}</span>
+    <span class="block p-3 sm:px-5 sm:py-4">
+      <span class="block font-title text-lg leading-tight font-semibold wrap-anywhere sm:text-2xl">{titre}</span>
+      <span class="mt-0.5 block text-sm font-medium">{sous}</span>
+    </span>
+  </a>
+  <p class="mt-1.5 px-1 wrap-anywhere text-xs text-muted">
+    {p ? <>Photo : <a class="underline underline-offset-2" href={p.page} rel="noopener">{p.auteur}</a>, {p.lienLicence ? <a class="underline underline-offset-2" href={p.lienLicence} rel="noopener">{p.licence}</a> : p.licence}</> : 'Pas encore de photo libre'}
+  </p>
+</li>

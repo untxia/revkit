@@ -1,0 +1,6 @@
+{
+  "marque": "Donkervoort",
+  "modeles": [
+    {"slug":"donkervoort-d8","nom":"D8","debut":1993,"fin":1998,"wikipedia":"Donkervoort D8","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Donkervoort_D8_Zolder.jpg/960px-Donkervoort_D8_Zolder.jpg","largeur":960,"hauteur":646,"page":"https://commons.wikimedia.org/wiki/File:Donkervoort_D8_Zolder.jpg","auteur":"alaindelaunoy ; Cropped, sticker removed, and adjusted by Mr.choppers","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

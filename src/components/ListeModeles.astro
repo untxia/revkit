@@ -1,19 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import { nomModele } from '../lib/recherche';
-const modeles = (await getCollection('modeles')).sort((a, b) => a.data.marque.localeCompare(b.data.marque, 'fr'));
+import { avecVideos } from '../lib/vehicules';
+import Carte from './Carte.astro';
+const modeles = (await avecVideos()).sort((a, b) => a.marque.localeCompare(b.marque, 'fr'));
 ---
-<ul class="grid gap-3 md:grid-cols-2">
-  {modeles.map(({ id, data: m }) => (
-    <li>
-      <a href={`/modeles/${id}`} class="group flex h-full items-center gap-4 rounded-ui bg-surface p-6 hover:bg-primary hover:text-on-primary">
-        <span class="flex-1">
-          <span class="block font-semibold">{m.marque}</span>
-          <span class="block font-title text-4xl font-bold tracking-tight">{nomModele(m)}</span>
-          <span class="mt-1 block text-muted group-hover:text-on-primary">De {m.debut} à {m.fin}, {m.videos.length} vidéos</span>
-        </span>
-        <svg viewBox="0 0 24 24" class="size-8 shrink-0" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
-      </a>
-    </li>
-  ))}
+<ul class="grid grid-cols-2 gap-x-3 gap-y-5 lg:grid-cols-4 lg:gap-x-4">
+  {modeles.map((v) => <Carte v={v} titre={`${v.marque} ${v.nom}`} prioritaire />)}
 </ul>

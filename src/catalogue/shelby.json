@@ -1,0 +1,8 @@
+{
+  "marque": "Shelby",
+  "modeles": [
+    {"slug":"shelby-1000","nom":"1000","debut":2012,"wikipedia":"Shelby 1000","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/1987_Shelby_Charger_GLH-S%2C_001_of_1000_%28front_right%29.jpg/960px-1987_Shelby_Charger_GLH-S%2C_001_of_1000_%28front_right%29.jpg","largeur":960,"hauteur":645,"page":"https://commons.wikimedia.org/wiki/File:1987_Shelby_Charger_GLH-S,_001_of_1000_(front_right).jpg","auteur":"Mr.choppers","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]},
+    {"slug":"shelby-cobra-daytona-coupe","nom":"Cobra Daytona Coupé","debut":1964,"fin":1965,"wikipedia":"Shelby Cobra Daytona Coupé","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg/960px-1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg","largeur":960,"hauteur":641,"page":"https://commons.wikimedia.org/wiki/File:1965_Shelby_Daytona_Super_Coupe_CSB3054_left_front_view.jpg","auteur":"ITakePhotosOfCars","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"shelby-gt500-1967","nom":"GT500 (1967)","debut":1967,"fin":1970,"wikipedia":"Shelby GT 500","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Red_Shelby_GT500E_front_angle.JPG/960px-Red_Shelby_GT500E_front_angle.JPG","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Red_Shelby_GT500E_front_angle.JPG","auteur":"BrokenSphere","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

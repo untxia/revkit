@@ -1,0 +1,7 @@
+{
+  "marque": "Panhard",
+  "modeles": [
+    {"slug":"panhard-24","nom":"24","debut":1963,"fin":1967,"wikipedia":"Panhard 24","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/1964_Panhard_24CT%2C_front_right.jpg/960px-1964_Panhard_24CT%2C_front_right.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:1964_Panhard_24CT,_front_right.jpg","auteur":"Arnaud 25","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"panhard-cd","nom":"CD","debut":1962,"fin":1965,"wikipedia":"Panhard CD","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Panhard_CD_avant.jpg/960px-Panhard_CD_avant.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Panhard_CD_avant.jpg","auteur":"Arnaud_25","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

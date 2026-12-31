@@ -1,0 +1,6 @@
+{
+  "marque": "Kaiser",
+  "modeles": [
+    {"slug":"kaiser-darrin","nom":"Darrin","debut":1953,"fin":1955,"wikipedia":"Kaiser Darrin","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/1954_Kaiser_Darrin_-_15908965752.jpg/960px-1954_Kaiser_Darrin_-_15908965752.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:1954_Kaiser_Darrin_-_15908965752.jpg","auteur":"CapCase","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

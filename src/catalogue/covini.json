@@ -1,0 +1,6 @@
+{
+  "marque": "Covini",
+  "modeles": [
+    {"slug":"covini-c6w","nom":"C6W","debut":2002,"fin":2008,"wikipedia":"Covini C6W","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/8/8e/C6w.jpg","largeur":960,"hauteur":293,"page":"https://commons.wikimedia.org/wiki/File:C6w.jpg","auteur":"Federico Theo Covini","licence":"Public domain"},"moteurs":[]}
+  ]
+}

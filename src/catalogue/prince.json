@@ -1,0 +1,6 @@
+{
+  "marque": "Prince",
+  "modeles": [
+    {"slug":"prince-skyline-2000gt","nom":"Skyline 2000GT","debut":1964,"fin":1968,"wikipedia":"Prince Skyline 2000GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/1966_Nissan_Prince_Skyline_01.jpg/960px-1966_Nissan_Prince_Skyline_01.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:1966_Nissan_Prince_Skyline_01.jpg","auteur":"Mytho88","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

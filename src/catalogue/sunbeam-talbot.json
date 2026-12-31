@@ -1,0 +1,7 @@
+{
+  "marque": "Sunbeam-Talbot",
+  "modeles": [
+    {"slug":"sunbeam-talbot-2-litres","nom":"2 Litres","debut":1939,"fin":1948,"wikipedia":"Sunbeam-Talbot 2 Litres","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Sunbeam_Talbot_2_litre_Sports_Tourer_1947.jpg/960px-Sunbeam_Talbot_2_litre_Sports_Tourer_1947.jpg","largeur":960,"hauteur":664,"page":"https://commons.wikimedia.org/wiki/File:Sunbeam_Talbot_2_litre_Sports_Tourer_1947.jpg","auteur":"DeFacto","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"sunbeam-talbot-90","nom":"90","debut":1948,"fin":1954,"wikipedia":"Sunbeam-Talbot 90","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/1955_Sunbeam_MkIII_sports_saloon_%2829050565325%29.jpg/960px-1955_Sunbeam_MkIII_sports_saloon_%2829050565325%29.jpg","largeur":960,"hauteur":717,"page":"https://commons.wikimedia.org/wiki/File:1955_Sunbeam_MkIII_sports_saloon_(29050565325).jpg","auteur":"Andrew Bone from Weymouth, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

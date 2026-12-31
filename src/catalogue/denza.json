@@ -1,0 +1,9 @@
+{
+  "marque": "Denza",
+  "modeles": [
+    {"slug":"denza-bao-5","nom":"Bao 5","debut":2023,"wikipedia":"en:Denza B5","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Denza_B5_DMO_Granite_Gray_01.jpg/960px-Denza_B5_DMO_Granite_Gray_01.jpg","largeur":960,"hauteur":540,"page":"https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_01.jpg","auteur":"Ethan Llamas","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"denza-d9","nom":"D9","debut":2022,"wikipedia":"en:Denza D9","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Denza_D9_DM-i_IAA_2025_DSC_2042.jpg/960px-Denza_D9_DM-i_IAA_2025_DSC_2042.jpg","largeur":960,"hauteur":585,"page":"https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2042.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"denza-z","nom":"Z","debut":2026,"wikipedia":"Denza Z","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Denza_Z_003.jpg/960px-Denza_Z_003.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Denza_Z_003.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"denza-z9gt","nom":"Z9GT","debut":2024,"wikipedia":"en:Denza Z9","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/2025_Denza_Z9_GT_HCC25.jpg/960px-2025_Denza_Z9_GT_HCC25.jpg","largeur":960,"hauteur":556,"page":"https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_HCC25.jpg","auteur":"MrWalkr","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

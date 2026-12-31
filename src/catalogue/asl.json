@@ -1,0 +1,6 @@
+{
+  "marque": "ASL",
+  "modeles": [
+    {"slug":"asl-garaiya","nom":"Garaiya","debut":2002,"fin":2002,"wikipedia":"ASL Garaiya","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/ASL_Garaiya_doors-opened.jpg/960px-ASL_Garaiya_doors-opened.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:ASL_Garaiya_doors-opened.jpg","auteur":"Comyu","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

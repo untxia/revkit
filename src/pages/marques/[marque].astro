@@ -1,26 +1,28 @@
 ---
+import Carte from '../../components/Carte.astro';
 import Page from '../../layouts/Page.astro';
-import { periode, type Marque, type Vehicule } from '../../lib/recherche';
+import { type Marque, type Vehicule } from '../../lib/recherche';
 import { parMarque } from '../../lib/vehicules';
 
 export const prerender = true;
 export const getStaticPaths = async () => (await parMarque()).map((m) => ({ params: { marque: m.slug }, props: m }));
 interface Props extends Marque { vehicules: Vehicule[] }
 const { nom, vehicules } = Astro.props;
+const recentes = [...vehicules].sort((a, b) => b.debut - a.debut);
+const groupes = [
+  { titre: 'Modèles actuels', liste: recentes.filter((v) => v.fin === undefined) },
+  { titre: 'Modèles plus anciens', liste: recentes.filter((v) => v.fin !== undefined) },
+].filter((g) => g.liste.length);
 ---
-<Page titre={`${nom} : tous les modèles | RevKit`} description={`Les ${vehicules.length} modèles ${nom} sur RevKit, avec leurs années, moteurs et photos.`}>
-  <div class="cadre pt-10">
-    <h1 class="mb-1 text-4xl font-bold">{nom}</h1>
-    <p class="mb-6">{vehicules.length} modèle{vehicules.length > 1 && 's'}</p>
-    <ul class="grid gap-x-8 rounded-ui bg-surface px-5 py-3 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
-      {vehicules.map((v) => (
-        <li class="border-b border-line">
-          <a href={v.lien} class="flex min-h-13 items-baseline justify-between gap-4 py-3 hover:underline">
-            <span class="font-semibold wrap-anywhere">{v.nom}</span>
-            <span class="shrink-0 text-sm text-muted">{v.lien.startsWith('/modeles/') && 'vidéos, '}{periode(v)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+<Page fond="surface" fil={[{ nom: 'Marques', lien: '/modeles' }]} titre={`${nom} : tous les modèles | RevKit`} description={`Les ${vehicules.length} modèles ${nom} sur RevKit, avec leurs années, moteurs et photos.`}>
+  <div class="cadre pt-3">
+    <h1 class="text-[clamp(3rem,9vw,7rem)] leading-[.95]! font-bold tracking-[-.04em]">{nom}</h1>
+    <p class="mt-3 text-lg">{vehicules.length} modèle{vehicules.length > 1 && 's'}, du plus récent au plus ancien</p>
+    {groupes.map((g, i) => (<>
+      <h2 class="mt-10 mb-4 text-2xl font-bold sm:text-3xl">{g.titre}</h2>
+      <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 lg:gap-x-4 xl:grid-cols-4">
+        {g.liste.map((v, n) => <Carte v={v} prioritaire={i === 0 && n < 4} />)}
+      </ul>
+    </>))}
   </div>
 </Page>

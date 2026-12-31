@@ -1,0 +1,7 @@
+{
+  "marque": "Aion",
+  "modeles": [
+    {"slug":"aion-ut","nom":"UT","debut":2025,"wikipedia":"en:Aion UT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Aion_UT_007.jpg/960px-Aion_UT_007.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Aion_UT_007.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"aion-v","nom":"V","debut":2020,"wikipedia":"Aion V","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg/960px-GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg","largeur":960,"hauteur":595,"page":"https://commons.wikimedia.org/wiki/File:GAC_Aion_V_(second_generation)_IAA_2025_DSC_1406.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

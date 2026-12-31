@@ -1,0 +1,8 @@
+{
+  "marque": "Sunbeam",
+  "modeles": [
+    {"slug":"sunbeam-3-litre","nom":"3 Litre","debut":1924,"fin":1930,"wikipedia":"Sunbeam 3 Litre","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/1926_Sunbeam_Twin_Cam_Tourer_%2819872363904%29.jpg/960px-1926_Sunbeam_Twin_Cam_Tourer_%2819872363904%29.jpg","largeur":960,"hauteur":512,"page":"https://commons.wikimedia.org/wiki/File:1926_Sunbeam_Twin_Cam_Tourer_(19872363904).jpg","auteur":"Dave_S. from Witney, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"sunbeam-alpine","nom":"Alpine","debut":1953,"fin":1975,"wikipedia":"Sunbeam Alpine","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/1962_Sunbeam_Alpine_Series_II_Roadster_%2812231417954%29.jpg/960px-1962_Sunbeam_Alpine_Series_II_Roadster_%2812231417954%29.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:1962_Sunbeam_Alpine_Series_II_Roadster_(12231417954).jpg","auteur":"Sicnag","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"sunbeam-tiger","nom":"Tiger","debut":1964,"fin":1967,"wikipedia":"Sunbeam Tiger","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Sunbeam_Tiger_%282%29.jpg/960px-Sunbeam_Tiger_%282%29.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Sunbeam_Tiger_(2).jpg","auteur":"Sicnag","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}
