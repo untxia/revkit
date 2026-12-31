@@ -6,6 +6,7 @@ import Atelier from '../../components/Atelier.astro';
 import Accessoires from '../../components/Accessoires.astro';
 import Caracteristiques from '../../components/Caracteristiques.astro';
 import Entete from '../../components/Entete.astro';
+import MemeMarque from '../../components/MemeMarque.astro';
 import Photos from '../../components/Photos.astro';
 import Voir3d from '../../components/Voir3d.astro';
 import Essais from '../../components/Essais.astro';
@@ -37,7 +38,7 @@ const branchee = [...energies, ...energiesVitrine(marque, m.nom)].some((e) => e 
     <Entete slug={m.slug} marque={marque} nom={m.nom} periode={periode(m)} photo={m.photo} autonomie={auto.court} coffre={coffreCourt(m.slug, c.coffre)} idPeriode="sous-titre" />
 
     <Voir3d slug={m.slug} nom={nom} />
-    <Onglets slug={m.slug} />
+    <Onglets slug={m.slug} marque={marque} lien={`/voitures/${m.slug}`} />
 
     <div class="cadre space-y-14 pt-8">
       <Photos slug={m.slug} nom={nom} />
@@ -46,6 +47,7 @@ const branchee = [...energies, ...energiesVitrine(marque, m.nom)].some((e) => e 
       <Caracteristiques slug={m.slug} moteurs={m.moteurs} electrique={electrique} />
       <Accessoires marque={marque} nom={m.nom} branchee={branchee} />
       <Achat marque={marque} nom={m.nom} debut={m.debut} fin={m.fin} />
+      <MemeMarque marque={marque} lien={`/voitures/${m.slug}`} />
       <div class="space-y-3 text-sm text-muted">
         {m.version && <p>Cette fiche décrit une version sportive ; la taille et le poids viennent de l’article Wikipédia du modèle entier et peuvent être un peu différents.{m.finIncertaine && ' La dernière année est celle du modèle : celle de cette version n’est pas confirmée.'}</p>}
         {m.moteurs.length > 0 && <p>Liste des moteurs relevée dans les fichiers officiels français (2001 à 2015, et ADEME). Il peut en manquer, ou y avoir un moteur d’une génération voisine.</p>}

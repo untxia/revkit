@@ -8,6 +8,7 @@ import Caracteristiques from '../../components/Caracteristiques.astro';
 import Entete from '../../components/Entete.astro';
 import Essais from '../../components/Essais.astro';
 import Onglets from '../../components/Onglets.astro';
+import MemeMarque from '../../components/MemeMarque.astro';
 import Photos from '../../components/Photos.astro';
 import Voir3d from '../../components/Voir3d.astro';
 import { themesVideo } from '../../lib/assistant/repondre';
@@ -36,7 +37,7 @@ const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.i
 <Page fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: m.marque, lien: `/marques/${slug(m.marque)}` }]} titre={`${nom} : essais, tutos et fiche | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : tutos d’entretien et de réparation, essais en vidéo, ${m.moteurs.length} motorisations et dimensions.`}>
   <Entete slug={id} marque={m.marque} nom={court} periode={`${m.debut} à ${m.fin}`} photo={m.photo} autonomie={auto.court} coffre={coffreCourt(id, undefined, m.dimensions.coffreL)} />
   <Voir3d slug={id} nom={`${m.marque} ${court}`} />
-  <Onglets slug={id} scene coffre={!!m.dimensions.coffreL} />
+  <Onglets slug={id} marque={m.marque} lien={`/modeles/${id}`} scene coffre={!!m.dimensions.coffreL} />
   <div id="fiche" data-nom={court} data-complet={nom} data-debut={m.debut} data-fin={m.fin} class="mx-auto mt-4 grid w-full max-w-350 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_26.25rem]">
     <section id="scene" class="relative h-[54svh] min-h-80 lg:sticky lg:top-0 lg:h-[calc(100svh-4rem)]" aria-label="Voiture en 3D">
       <canvas tabindex="0" role="application" aria-label="Voiture transparente en 3D. Flèches gauche et droite pour la tourner." class="absolute inset-0 size-full cursor-grab touch-pan-y active:cursor-grabbing"></canvas>
@@ -94,7 +95,7 @@ const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.i
     <div class="bg-surface px-5 py-8 lg:rounded-ui lg:px-8">
       <div class="mb-14 space-y-14"><Photos slug={id} nom={`${m.marque} ${court}`} /><Atelier slug={id} marque={m.marque} nom={court} energies={energies} videos={m.videos.map((v) => ({ titre: v.titre, youtube: v.youtube, themes: themesVideo(v) }))} /><Essais marque={m.marque} nom={court} lien={`/modeles/${id}`} /><Achat marque={m.marque} nom={court} debut={m.debut} fin={m.fin} /></div>
       <Caracteristiques slug={id} moteurs={m.moteurs} coffreL={m.dimensions.coffreL} electrique={electrique} />
-      <div class="mt-14 space-y-14"><Accessoires marque={m.marque} nom={court} branchee={branchee} /></div>
+      <div class="mt-14 space-y-14"><Accessoires marque={m.marque} nom={court} branchee={branchee} /><MemeMarque marque={m.marque} lien={`/modeles/${id}`} /></div>
       <p class="mt-6 max-w-prose text-sm text-muted">La voiture en 3D est une forme générique : l’emplacement des pièces est indicatif. Les vidéos ont été choisies d’après leur titre et leur contenu n’a pas encore été relu.</p>
       <p class="mt-2 text-sm text-muted">Moteurs, coffre et vidéos : {m.sources.map((s, i) => <>{i > 0 && ' ; '}<a class="underline underline-offset-2" href={s.url} rel="noopener">{s.nom}</a></>)}</p>
     </div>

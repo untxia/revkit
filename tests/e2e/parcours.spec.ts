@@ -262,6 +262,19 @@ test('un lien direct ouvre la bonne zone, une zone sans vidéo le dit', async ({
   await expect(page.getByText('Pas encore de vidéo pour ce choix.')).toBeVisible();
 });
 
+test('une fiche mène aux autres voitures de la marque', async ({ page }) => {
+  for (const fiche of ['/voitures/tesla-model-3', '/modeles/renault-clio-5']) {
+    await page.goto(fiche);
+    await page.getByRole('navigation', { name: 'Dans cette fiche' }).getByRole('link', { name: /^Autres / }).click();
+    const autres = page.getByRole('region', { name: /^Autres voitures / });
+    await expect(autres).toBeInViewport();
+    expect(await autres.locator('li > a').count()).toBeGreaterThan(3);
+    await expect(autres.locator(`a[href="${fiche}"]`)).toHaveCount(0);
+  }
+  await page.getByRole('link', { name: /^Voir les \d+ modèles Renault$/ }).click();
+  await expect(page).toHaveURL(/\/marques\/renault$/);
+});
+
 test('YouTube n’est contacté qu’après un clic, une seule vidéo à la fois', async ({ page }) => {
   const appels: string[] = [];
   await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ body: 'ok', contentType: 'text/html' }); });

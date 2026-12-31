@@ -1,10 +1,13 @@
 ---
 import { caracteristiques } from '../lib/caracteristiques';
 import { COFFRES } from '../lib/coffres';
-interface Props { slug: string; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
-const { slug, scene = false, coffre = false } = Astro.props;
+import { memeMarque } from '../lib/vehicules';
+interface Props { slug: string; marque: string; lien: string; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
+const { slug, marque, lien, scene = false, coffre = false } = Astro.props;
 const c = caracteristiques(slug);
 const sections = [
+  // En premier : la section est tout en bas de la fiche.
+  ...((await memeMarque(marque, lien)).length ? [['marque', `Autres ${marque}`]] : []),
   ...(scene ? [['scene', 'Voiture en 3D']] : []), ['photos', 'Photos'], ['atelier', 'Vidéos et pièces'], ['essais', 'Essais et crash-tests'], ['moteurs', 'Moteurs'], ['autonomie', 'Autonomie'],
   ...(coffre || c.coffre || COFFRES[slug] ? [['coffre', 'Coffre']] : []), ...(c.longueur || c.largeur || c.hauteur || c.poids ? [['dimensions', 'Taille']] : []),
   ['pneus', 'Pneus'], ['phares', 'Phares'], ['accessoires', 'Accessoires'], ['attelage', 'Attelage'], ['acheter', 'Acheter'],
