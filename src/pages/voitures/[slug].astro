@@ -107,7 +107,7 @@ const recherche = (sujet: string) => `https://www.youtube.com/results?search_que
     $('#prudence').hidden = !['freins', 'batterie'].includes(a.dataset.id!);
     $<HTMLAnchorElement>('#plus').href = a.href;
     $('#etat').textContent = `${sujet} : recherche en cours…`;
-    let videos: { id: string; titre: string; chaine: string }[] = [];
+    let videos: { id: string; titre: string; chaine: string; aVerifier?: boolean }[] = [];
     let panne = false;
     try {
       const r = await fetch('/api/videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voiture: slug, sujet: a.dataset.id }) });
@@ -123,7 +123,7 @@ const recherche = (sujet: string) => `https://www.youtube.com/results?search_que
       b.dataset.lire = v.id;
       b.dataset.titre = v.titre;
       li.querySelector('[data-titre-video]')!.textContent = v.titre;
-      li.querySelector('[data-chaine]')!.textContent = [v.chaine, 'YouTube'].filter(Boolean).join(', ');
+      li.querySelector('[data-chaine]')!.textContent = [v.chaine, 'YouTube', v.aVerifier && 'génération à vérifier'].filter(Boolean).join(', ');
       b.addEventListener('click', () => basculer(b, liste.children));
       liste.append(li);
     }

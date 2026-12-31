@@ -51,11 +51,13 @@ test('une voiture du catalogue : vidéos trouvées, lues dans la fiche', async (
   await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ body: 'ok', contentType: 'text/html' }); });
   await page.route('**/api/videos', (r) => {
     expect(r.request().postDataJSON()).toEqual({ voiture: 'peugeot-308-ii', sujet: 'freins' });
-    return r.fulfill({ json: { videos: [{ id: 'aaaaaaaaaaa', titre: 'Plaquettes <b>308 II</b>', chaine: 'Garage' }, { id: 'bbbbbbbbbbb', titre: 'Disques 308 II', chaine: '' }] } });
+    return r.fulfill({ json: { videos: [{ id: 'aaaaaaaaaaa', titre: 'Plaquettes <b>308 II</b>', chaine: 'Garage', aVerifier: true }, { id: 'bbbbbbbbbbb', titre: 'Disques 308 II', chaine: '' }] } });
   });
   await page.goto('/voitures/peugeot-308-ii');
   await page.getByRole('button', { name: 'Freins' }).click();
   await expect(page.locator('#etat')).toHaveText('Freins : 2 vidéos');
+  await expect(page.locator('#videos li').first()).toContainText('Garage, YouTube, génération à vérifier');
+  await expect(page.locator('#videos li').last()).not.toContainText('vérifier');
   await expect(page.getByText('confiez-la à un professionnel')).toBeVisible();
   expect(appels).toEqual([]);
   await page.getByRole('button', { name: /Plaquettes <b>308 II/ }).click();
