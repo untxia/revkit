@@ -102,13 +102,15 @@ const electrique = estElectrique(marque, nom, energies);
   const voiture = () => [racine.dataset.voiture, racine.dataset.precis].filter(Boolean).join(' ');
 
   function carteVideo(v: { youtube: string; titre: string }, sous: string) {
-    const b = el('button', 'group flex aspect-video w-full cursor-pointer flex-col justify-between rounded-2xl bg-ink p-4 text-left text-surface transition-colors hover:bg-primary sm:p-5');
+    const b = el('button', 'group block w-full cursor-pointer text-left');
     b.type = 'button';
     b.dataset.lire = v.youtube;
     b.dataset.titre = v.titre;
-    const rond = el('span', 'grid size-13 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-110');
+    const vue = el('img', 'absolute inset-0 size-full object-cover text-transparent');
+    Object.assign(vue, { loading: 'lazy', decoding: 'async', alt: '', src: `/api/miniature?v=${v.youtube}` });
+    const rond = el('span', 'relative grid size-13 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-110');
     rond.innerHTML = '<svg viewBox="0 0 24 24" class="ml-0.5 size-6" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
-    b.append(rond, el('span', '', el('span', 'block font-title text-xl leading-tight font-semibold', v.titre), el('span', 'mt-1 block text-sm', sous)));
+    b.append(el('span', 'relative grid aspect-video place-items-center overflow-hidden rounded-2xl bg-ink', vue, rond), el('span', 'mt-2 block font-title text-lg leading-tight font-semibold', v.titre), el('span', 'mt-1 block text-sm text-muted', sous));
     return el('li', '', b);
   }
   function cartePiece(nom: string) {

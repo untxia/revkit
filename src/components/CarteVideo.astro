@@ -3,8 +3,11 @@ interface Props { youtube: string; titre: string; chaine: string }
 const { youtube, titre, chaine } = Astro.props;
 ---
 <li>
-  <button type="button" data-lire={youtube} data-titre={titre} class="group flex aspect-video w-full cursor-pointer flex-col justify-between rounded-2xl bg-ink p-4 text-left text-surface transition-colors hover:bg-primary sm:p-5">
-    <span class="grid size-13 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-110"><svg viewBox="0 0 24 24" class="ml-0.5 size-6" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg></span>
-    <span><span class="block font-title text-xl leading-tight font-semibold">{titre}</span><span class="mt-1 block text-sm">Par {chaine}</span></span>
+  <button type="button" data-lire={youtube} data-titre={titre} class="group block w-full cursor-pointer text-left">
+    <span class="relative grid aspect-video place-items-center overflow-hidden rounded-2xl bg-ink">
+      <img src={`/api/miniature?v=${youtube}`} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover text-transparent" />
+      <span class="relative grid size-13 place-items-center rounded-full bg-surface text-ink transition-transform group-hover:scale-110"><svg viewBox="0 0 24 24" class="ml-0.5 size-6" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg></span>
+    </span>
+    <span class="mt-2 block font-title text-lg leading-tight font-semibold">{titre}</span><span class="mt-1 block text-sm text-muted">Par {chaine}</span>
   </button>
 </li>
