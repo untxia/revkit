@@ -18,6 +18,6 @@ export default defineConfig({
   webServer: {
     command: 'npm run preview -- --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: true,
     // Mémoire neuve à chaque lancement, et rien ne sort sur internet.
-    env: { DOSSIER_DONNEES: mkdtempSync(join(tmpdir(), 'revkit-')), DATABASE_URL: '', YOUTUBE_API_KEY: '', CLE_SUIVI: 'mot-de-passe-de-test' },
+    env: { DOSSIER_DONNEES: mkdtempSync(join(tmpdir(), 'revkit-')), DATABASE_URL: '', YOUTUBE_API_KEY: '', CLE_SUIVI: 'mot-de-passe-de-test', EDITEUR_ADRESSE: '1 rue de l’Essai, 00000 Essai', EDITEUR_TELEPHONE: '00 00 00 00 00' },
   },
 });

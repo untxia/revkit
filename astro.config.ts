@@ -14,9 +14,10 @@ const theme = readFileSync(new URL('./src/styles/theme.css', import.meta.url), '
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = process.env.PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : undefined);
 
-// Un site public doit dire comment joindre son éditeur : mieux vaut un échec qu'une mise en ligne incomplète.
-if (process.env.VERCEL_ENV === 'production' && !process.env.EDITEUR_CONTACT)
-  throw new Error('EDITEUR_CONTACT est vide : ajoutez l’adresse de contact affichée dans les mentions légales.');
+// La loi demande ces coordonnées sur un site public : mieux vaut un échec qu'une mise en ligne incomplète.
+const absentes = ['EDITEUR_CONTACT', 'EDITEUR_ADRESSE', 'EDITEUR_TELEPHONE'].filter((nom) => !process.env[nom]?.trim());
+if (process.env.VERCEL_ENV === 'production' && absentes.length)
+  throw new Error(`Mentions légales incomplètes, variables à ajouter chez l’hébergeur : ${absentes.join(', ')}.`);
 
 export default defineConfig({
   site,
@@ -48,8 +49,9 @@ export default defineConfig({
       DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CLE_SUIVI: envField.string({ context: 'server', access: 'secret', optional: true, min: 12 }),
       CRON_SECRET: envField.string({ context: 'server', access: 'secret', optional: true, min: 16 }),
-      EDITEUR_NOM: envField.string({ context: 'server', access: 'public', optional: true }),
       EDITEUR_CONTACT: envField.string({ context: 'server', access: 'public', optional: true }),
+      EDITEUR_ADRESSE: envField.string({ context: 'server', access: 'secret', optional: true }),
+      EDITEUR_TELEPHONE: envField.string({ context: 'server', access: 'secret', optional: true }),
       YOUTUBE_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
