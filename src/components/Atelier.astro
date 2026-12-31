@@ -20,11 +20,11 @@ const electrique = estElectrique(marque, nom, energies);
   <h2 id="atelier-titre" class="text-3xl font-bold tracking-tight sm:text-4xl">Que voulez-vous faire ?</h2>
   <form class="mt-4 flex max-w-160 gap-2">
     <input name="tache" aria-label="Ce que vous voulez faire" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Changer les freins" class="h-13 min-w-0 flex-1 rounded-full border-2 border-control bg-surface px-5 placeholder:text-muted" />
-    <button class="bouton-neon min-h-13!"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Chercher</button>
+    <button class="h-13 cursor-pointer rounded-full bg-primary px-6 font-semibold text-on-primary">Chercher</button>
   </form>
   <div id="taches" role="group" aria-label="Tâches courantes" class="mt-4 flex flex-wrap gap-2">
     {tachesPour(electrique).map((t) => (
-      <button type="button" data-tache={t.id} aria-pressed="false" class="bouton-neon"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>{t.action}</button>
+      <button type="button" data-tache={t.id} aria-pressed="false" class="min-h-11 cursor-pointer rounded-full bg-bg px-4 py-2 text-left leading-tight font-semibold hover:bg-line aria-pressed:bg-primary aria-pressed:text-on-primary">{t.action}</button>
     ))}
   </div>
   <p id="atelier-message" role="status" class="mt-3 empty:hidden"></p>
@@ -34,8 +34,7 @@ const electrique = estElectrique(marque, nom, energies);
     <p id="atelier-prudence" class="mt-2 max-w-prose">Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.</p>
     <h4 class="mt-6 font-title text-xl font-semibold">Vidéos</h4>
     <ul id="atelier-videos" class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
-    <p class="mt-3 text-sm text-muted">Tutos choisis d’après leur titre, sans relecture de leur contenu. </p>
-    <a id="atelier-plus" class="bouton-neon mt-3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Plus de vidéos pour cette voiture, sur YouTube</a>
+    <p class="mt-3 text-sm text-muted">Tutos choisis d’après leur titre, sans relecture de leur contenu. <a id="atelier-plus" class="inline-block py-1.5 text-ink underline underline-offset-2" target="_blank" rel="noopener">Plus de vidéos pour cette voiture, sur YouTube</a></p>
     <h4 class="mt-8 font-title text-xl font-semibold">Pièces</h4>
     <ul id="atelier-pieces" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"></ul>
   </div>
@@ -53,7 +52,7 @@ const electrique = estElectrique(marque, nom, energies);
     <p id="piece-verifier" class="mt-2 max-w-prose"></p>
     <h3 class="mt-6 text-xl font-semibold">Prix et vendeurs</h3>
     <p id="piece-vendeurs" class="mt-3 flex flex-wrap gap-2"></p>
-    <p class="mt-3 text-sm">Avec votre plaque : {PAR_PLAQUE.map((v) => <>{' '}<a class="bouton-neon my-1 mr-1" href={v.url} target="_blank" rel="noopener">{v.nom}</a></>)}</p>
+    <p class="mt-3 text-sm">Avec votre plaque : {PAR_PLAQUE.map((v, i) => <>{i > 0 && ', '}<a class="inline-block py-1.5 font-semibold underline underline-offset-2" href={v.url} target="_blank" rel="noopener">{v.nom}</a></>)}</p>
     <p class="mt-1 text-sm text-muted">{RAPPEL}</p>
   </dialog>
 </section>
@@ -150,7 +149,7 @@ const electrique = estElectrique(marque, nom, energies);
     $('#piece-role').textContent = p.role;
     $('#piece-types').replaceChildren(...p.types.map((t) => el('div', 'border-t border-line py-3', el('dt', 'font-semibold', t.nom), el('dd', '', t.texte))));
     $('#piece-verifier').textContent = p.verifier;
-    $('#piece-vendeurs').replaceChildren(...vendeurs(voiture(), nom).map((x) => lien(x.nom, x.url, 'bouton-neon justify-center', ` : ${nom}, nouvel onglet`)));
+    $('#piece-vendeurs').replaceChildren(...vendeurs(voiture(), nom).map((x) => lien(x.nom, x.url, 'grid min-h-12 place-items-center rounded-full bg-primary px-5 font-semibold text-on-primary', ` : ${nom}, nouvel onglet`)));
     dialogue.showModal();
     dialogue.scrollTop = 0;
   }

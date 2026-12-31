@@ -15,7 +15,7 @@ const absentes = VUES.filter(([cle]) => !trouvees[cle]);
       {presentes.map(({ titre, p }) => (
         <li>
           <button type="button" data-agrandir class="block w-full cursor-zoom-in overflow-hidden rounded-ui bg-band" aria-label={`Agrandir : ${titre}`}>
-            <img src={p.src} width={p.largeur} height={p.hauteur} loading="lazy" decoding="async" alt={`${nom}, ${titre.toLowerCase()}`} class="aspect-3/2 w-full object-cover" />
+            <img src={p.src} srcset={p.src.includes('/960px-') ? `${p.src.replace('/960px-', '/500px-')} 500w, ${p.src} 960w` : undefined} sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 46vw, 92vw" width={p.largeur} height={p.hauteur} loading="lazy" decoding="async" alt={`${nom}, ${titre.toLowerCase()}`} class="aspect-3/2 w-full object-cover" />
           </button>
           <p class="mt-2 text-lg font-semibold">{titre}</p>
           <p class="text-xs text-muted"><a class="underline underline-offset-2" href={p.page} rel="noopener">{p.auteur}</a>, {p.lienLicence ? <a class="underline underline-offset-2" href={p.lienLicence} rel="noopener">{p.licence}</a> : p.licence}, Wikimedia Commons</p>
@@ -27,7 +27,7 @@ const absentes = VUES.filter(([cle]) => !trouvees[cle]);
     <div class="mt-6">
       <p class="font-semibold">{presentes.length ? 'Il nous manque ces photos.' : 'Nous n’avons pas encore ces photos.'} Voir sur Google Images :</p>
       <ul class="mt-3 flex flex-wrap gap-2">
-        {absentes.map(([, titre, mots]) => <li><a class="bouton-neon" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${nom} ${mots}`)}`} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>{titre}</a></li>)}
+        {absentes.map(([, titre, mots]) => <li><a class="inline-flex min-h-11 items-center rounded-full bg-band px-4 font-semibold text-ink hover:bg-line" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${nom} ${mots}`)}`} target="_blank" rel="noopener">{titre}</a></li>)}
       </ul>
     </div>
   )}

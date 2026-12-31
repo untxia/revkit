@@ -35,6 +35,9 @@ export default defineConfig({
       ],
     },
   },
+  // Une page se charge dès que la souris ou le doigt arrive sur son lien.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  devToolbar: { enabled: false },
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',

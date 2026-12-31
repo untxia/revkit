@@ -49,7 +49,7 @@ const exemple = pneus[0]?.taille ?? '205/55 R16';
 const lu = lirePneu(exemple);
 const phares = r?.phares ? [r.phares] : c.phares;
 ---
-<div class="space-y-14">
+<div id="technique-complete" class="space-y-14">
   <section id="moteurs" class="scroll-mt-4" aria-labelledby="t-moteurs">
     <h2 id="t-moteurs" class="text-3xl font-bold tracking-tight sm:text-4xl">Moteurs</h2>
     {moteurs.length > 0 ? (<>
@@ -168,7 +168,7 @@ const phares = r?.phares ? [r.phares] : c.phares;
   </p>
 </div>
 <script>
-  import { kmParPlein, plage } from '../lib/caracteristiques';
+  import { kmParPlein, plage } from '../lib/calculs';
   const reservoir = document.querySelector<HTMLInputElement>('#reservoir');
   const conso = document.querySelector<HTMLInputElement>('#conso');
   function calculer() {

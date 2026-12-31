@@ -1,6 +1,8 @@
 import donnees from '../caracteristiques.json';
+import type { Plage } from './calculs';
 
-type Plage = [number, number];
+export { kmParPlein, plage } from './calculs';
+
 export type DetailMoteur = {
   norme: 'WLTP' | 'NEDC'; boites?: string[]; consoL?: Plage; consoKwh?: Plage; autonomieKm?: Plage; co2?: Plage; poidsKg?: Plage; chevauxFiscaux?: Plage; cylindreeCm3?: Plage;
 };
@@ -16,9 +18,6 @@ export type Caracteristiques = {
 };
 export const caracteristiques = (slug: string): Caracteristiques => (donnees as unknown as Record<string, Caracteristiques>)[slug] ?? {};
 
-const fr = (n: number, d = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: Math.max(d, 1) });
-/** « 4,05 m », « 1 220 à 1 495 kg ». */
-export const plage = ([a, b]: Plage, unite: string, d = 0) => (a === b ? `${fr(a, d)} ${unite}` : `${fr(a, d)} à ${fr(b, d)} ${unite}`);
 export const metres = ([a, b]: Plage) => { const m = (n: number) => (n / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return a === b || m(a) === m(b) ? `${m(a)} m` : `${m(a)} à ${m(b)} m`; };
 /** Ajoute l'unité quand le texte de Wikipédia n'en a pas : « 145 à 325 » → « 145 à 325 ch ». */
 export const avecUnite = (texte: string, unite: string) => (/^(\([^)]*\) )?(de )?[\d\s,.]+((à|-|–) [\d\s,.]+)?$/i.test(texte) ? `${texte} ${unite}` : texte);
@@ -50,8 +49,6 @@ export const enKm = (texte: string) => poserUnite(texte.replace(/\s+/g, ' ').rep
 
 /** Réservoir supposé quand on ne connaît pas le vrai. */
 export const RESERVOIR_SUPPOSE = 50;
-/** Kilomètres avec un plein, arrondis à la dizaine. La consommation la plus forte donne le plus petit chiffre. */
-export const kmParPlein = ([a, b]: Plage, litres: number): Plage => [Math.round((10 * litres) / b) * 10, Math.round((10 * litres) / a) * 10];
 /** « 5,4 - 6,5 » → [5.4, 6.5]. Rien si le texte dit autre chose, ou si le chiffre est celui d'une rechargeable. */
 export function lireConso(texte = ''): Plage | undefined {
   const m = texte.match(/^(?:de )?(\d+(?:[.,]\d+)?)(?: ?(?:à|-|–|ou) ?(\d+(?:[.,]\d+)?))?(?: ?L\/100 ?km)?$/i);

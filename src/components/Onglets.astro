@@ -1,44 +1,52 @@
 ---
-/** Boutons sous la photo : la silhouette de la voiture de la fiche, au trait lumineux. Le dessin `#forme-voiture` sert aussi aux autres boutons de la fiche. */
-import { createHash } from 'node:crypto';
-import MASQUES from '../masques.json';
-import { caracteristiques } from '../lib/caracteristiques';
-import { COFFRES } from '../lib/coffres';
-import type { Photo } from '../lib/recherche';
+/** Onglets d'une fiche : une seule partie affichée à la fois, donc une page courte. Sans script, tout reste visible à la suite. */
 import { memeMarque } from '../lib/vehicules';
-interface Props { slug: string; marque: string; lien: string; photo?: Photo; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
-const { slug, marque, lien, photo: p, scene = false, coffre = false } = Astro.props;
-const c = caracteristiques(slug);
-const sections = [
-  // En premier : la section est tout en bas de la fiche.
-  ...((await memeMarque(marque, lien)).length ? [['marque', `Autres ${marque}`]] : []),
-  ...(scene ? [['scene', 'Voiture en 3D']] : []), ['photos', 'Photos'], ['atelier', 'Vidéos et pièces'], ['essais', 'Essais et crash-tests'], ['moteurs', 'Moteurs'], ['autonomie', 'Autonomie'],
-  ...(coffre || c.coffre || COFFRES[slug] ? [['coffre', 'Coffre']] : []), ...(c.longueur || c.largeur || c.hauteur || c.poids ? [['dimensions', 'Taille']] : []),
-  ['pneus', 'Pneus'], ['phares', 'Phares'], ['accessoires', 'Accessoires'], ['attelage', 'Attelage'], ['acheter', 'Acheter'],
+interface Props { marque: string; lien: string; /** Fiches avec la voiture en 3D. */ scene?: boolean }
+const { marque, lien, scene = false } = Astro.props;
+/** Nom, puis sections montrées ; l'adresse porte la première. */
+const parties = [
+  ...(scene ? [['Voiture en 3D', 'fiche']] : []), ['Photos', 'photos'], ['Vidéos et pièces', 'atelier'], ['Essais et crash-tests', 'essais'], ['Fiche technique', 'technique-complete'],
+  ['Accessoires', 'accessoires', 'attelage'], ['Acheter', 'acheter'], ...((await memeMarque(marque, lien)).length ? [[`Autres ${marque}`, 'marque']] : []),
 ];
-// Même condition que dans Entete.astro, qui pose le masque `#silhouette`.
-const d = (MASQUES as Record<string, { photo: string; cadre: number[] }>)[slug];
-const decoupe = p && d?.photo === createHash('sha1').update(p.src).digest('hex').slice(0, 8) ? d.cadre : undefined;
-const cadre = p && decoupe ? [decoupe[0] * p.largeur, decoupe[1] * p.hauteur, (decoupe[2] - decoupe[0]) * p.largeur, (decoupe[3] - decoupe[1]) * p.hauteur] : [0, 0, 200, 66];
 ---
-<svg class="absolute size-0" aria-hidden="true">
-  <symbol id="forme-voiture" viewBox={cadre.join(' ')}>
-    {p && decoupe
-      ? <rect width={p.largeur} height={p.hauteur} fill="currentColor" mask="url(#silhouette)" />
-      : <path fill="currentColor" d="M4 50c-3-9 0-18 10-20l34-6C62 10 78 3 100 3c26 0 42 6 58 20l26 6c10 3 14 12 12 21l-14 2a18 18 0 0 0-36 0H68a18 18 0 0 0-36 0zM36 52a14 14 0 1 1 28 0 14 14 0 0 1-28 0zm114 0a14 14 0 1 1 28 0 14 14 0 0 1-28 0z" />}
-  </symbol>
-  <filter id="fil-lumineux" x="-15%" y="-25%" width="130%" height="150%">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="large" />
-    <feComposite in="large" in2="SourceAlpha" operator="out" result="trait" />
-    <feFlood class="fil-couleur" /><feComposite in2="trait" operator="in" result="fil" />
-    <feGaussianBlur in="fil" stdDeviation="3.5" result="halo" />
-    <feMerge><feMergeNode in="halo" /><feMergeNode in="halo" /><feMergeNode in="SourceGraphic" /><feMergeNode in="fil" /></feMerge>
-  </filter>
-</svg>
-<nav aria-label="Dans cette fiche" class="mt-3 bg-ink">
-  <ul class="cadre flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:flex-wrap lg:justify-center lg:gap-y-3">
-    {sections.map(([id, texte]) => (
-      <li class="shrink-0"><a href={`#${id}`} class="onglet-voiture"><svg aria-hidden="true"><use href="#forme-voiture" /></svg><span>{texte}</span></a></li>
+<nav id="onglets" aria-label="Dans cette fiche" class="cadre mt-3 scroll-mt-2">
+  <ul class="flex flex-wrap gap-2">
+    {parties.map(([nom, ...ids]) => (
+      <li><a href={`#${ids[0]}`} data-parties={ids.join(' ')} class="flex min-h-11 items-center rounded-full border-2 border-ink bg-surface px-4 font-semibold hover:bg-line aria-[current=true]:bg-ink aria-[current=true]:text-surface">{nom}</a></li>
     ))}
   </ul>
 </nav>
+<script>
+  const nav = document.querySelector<HTMLElement>('#onglets')!;
+  const liens = [...nav.querySelectorAll<HTMLAnchorElement>('[data-parties]')];
+  const sections = (a: HTMLAnchorElement) => a.dataset.parties!.split(' ').map((id) => document.getElementById(id)).filter((e) => e !== null);
+  function montrer(choisi: HTMLAnchorElement) {
+    for (const a of liens) {
+      a.setAttribute('aria-current', String(a === choisi));
+      for (const s of sections(a)) s.toggleAttribute('data-cachee', a !== choisi);
+    }
+  }
+  /** Onglet qui contient cette ancre : « #coffre » ouvre la fiche technique. */
+  function onglet(ancre: string) {
+    const cible = document.getElementById(ancre);
+    return cible ? liens.find((a) => sections(a).some((s) => s.contains(cible))) : undefined;
+  }
+  nav.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-parties]');
+    if (!a) return;
+    e.preventDefault();
+    montrer(a);
+    history.replaceState(null, '', a.hash);
+    nav.scrollIntoView();
+  });
+  addEventListener('hashchange', () => {
+    const a = onglet(location.hash.slice(1));
+    if (!a) return;
+    montrer(a);
+    document.getElementById(location.hash.slice(1))!.scrollIntoView();
+  });
+  const q = new URLSearchParams(location.search), ancre = location.hash.slice(1);
+  const demande = onglet(ancre) ?? (q.has('tache') ? onglet('atelier') : undefined);
+  montrer(demande ?? liens[0]);
+  if (onglet(ancre)) addEventListener('load', () => document.getElementById(ancre)!.scrollIntoView());
+</script>
