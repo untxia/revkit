@@ -28,7 +28,7 @@ test('de la phrase à la voiture, filtrée par moteur et par zone', async ({ pag
   await expect(page).toHaveURL(/moteur=dci-85&zone=moteur/);
 });
 
-test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo est dite', async ({ page }) => {
+test('une voiture du catalogue : photo, moteur choisi, tâche et pièces', async ({ page }) => {
   await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="6"/>' }));
   await page.goto('/#contenu');
   await page.getByLabel('Marque').selectOption('Peugeot');
@@ -53,6 +53,45 @@ test('une voiture du catalogue : photo, moteur choisi, et l’absence de vidéo 
   await expect(piece).toContainText('vérifiez la pièce avec votre plaque');
   await piece.getByRole('button', { name: 'Fermer' }).click();
   await expect(piece).toBeHidden();
+});
+
+test('atelier : vidéos cherchées en direct pour un modèle qui n’en a pas, lues dans la fiche', async ({ page }) => {
+  const appels: string[] = [], demandes: object[] = [];
+  await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ body: 'ok', contentType: 'text/html' }); });
+  await page.route('**/api/miniature*', (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }));
+  await page.route('**/api/videos', (r) => {
+    demandes.push(r.request().postDataJSON());
+    return r.fulfill({ json: { videos: [{ id: 'aaaaaaaaaaa', titre: 'Plaquettes <b>SANS</b>', chaine: 'Garage', aVerifier: true }, { id: 'bbbbbbbbbbb', titre: 'Disques', chaine: '' }] } });
+  });
+  // Un lien vers une tâche ne lance pas de recherche : elles sont comptées.
+  await page.goto('/voitures/peugeot-1007?tache=freins');
+  await expect(page.getByRole('button', { name: 'Trouver des vidéos pour mon modèle' })).toBeVisible();
+  expect(demandes).toEqual([]);
+  await page.getByRole('button', { name: 'Changer les freins' }).click();
+  await expect(page.locator('#atelier-etat')).toHaveText('2 vidéos trouvées sur YouTube pour votre modèle.');
+  await expect(page.locator('#atelier-videos li').first()).toContainText('Pour votre modèle, par Garage, génération à vérifier');
+  await expect(page.locator('#atelier-videos li').nth(1)).not.toContainText('vérifier');
+  await page.getByRole('button', { name: 'Faire la vidange' }).click();
+  await page.getByRole('button', { name: 'Changer les freins' }).click();
+  expect(demandes).toEqual([{ voiture: 'peugeot-1007', sujet: 'freins' }, { voiture: 'peugeot-1007', sujet: 'vidange' }]);
+  expect(appels).toEqual([]);
+  await page.getByRole('button', { name: /Plaquettes <b>SANS/ }).click();
+  await expect(page.locator('#lecteur iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/aaaaaaaaaaa/);
+});
+
+test('la recherche de vidéos refuse une voiture ou un sujet inconnus', async ({ request }) => {
+  const demander = (data: object) => request.post('/api/videos', { data }).then((r) => r.status());
+  expect(await demander({ voiture: 'inconnue', sujet: 'freins' })).toBe(404);
+  expect(await demander({ voiture: 'peugeot-308-ii', sujet: 'x' })).toBe(400);
+});
+
+test('une panne de la recherche laisse la méthode générale et le lien YouTube', async ({ page }) => {
+  await page.route('**/api/videos', (r) => r.fulfill({ status: 503, json: {} }));
+  await page.goto('/voitures/peugeot-1007');
+  await page.getByRole('button', { name: 'Faire la vidange' }).click();
+  await expect(page.locator('#atelier-etat')).toContainText('ne répond pas');
+  await expect(page.locator('#atelier-videos button').first()).toContainText('Méthode générale');
+  await expect(page.getByRole('link', { name: /Plus de vidéos pour cette voiture/ })).toHaveAttribute('href', /search_query=/);
 });
 
 test('fiche détaillée : moteurs à ouvrir, taille, pneus, et retour à l’accueil', async ({ page }) => {

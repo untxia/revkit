@@ -16,7 +16,7 @@ const choisies = Astro.props.videos ?? [];
 const videos = [...choisies, ...videosDe(slug).tutos.filter((v) => !choisies.some((x) => x.youtube === v.youtube))];
 const electrique = estElectrique(marque, nom, energies);
 ---
-<section id="atelier" class="scroll-mt-4" data-voiture={`${marque} ${nom}`} data-videos={JSON.stringify(videos)} aria-labelledby="atelier-titre">
+<section id="atelier" class="scroll-mt-4" data-voiture={`${marque} ${nom}`} data-slug={Astro.props.videos ? undefined : slug} data-videos={JSON.stringify(videos)} aria-labelledby="atelier-titre">
   <h2 id="atelier-titre" class="text-3xl font-bold tracking-tight sm:text-4xl">Que voulez-vous faire ?</h2>
   <form class="mt-4 flex max-w-160 gap-2">
     <input name="tache" aria-label="Ce que vous voulez faire" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Changer les freins" class="h-13 min-w-0 flex-1 rounded-full border-2 border-control bg-surface px-5 placeholder:text-muted" />
@@ -33,8 +33,10 @@ const electrique = estElectrique(marque, nom, energies);
     <h3 id="atelier-tache" class="text-2xl font-semibold sm:text-3xl"></h3>
     <p id="atelier-prudence" class="mt-2 max-w-prose">Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.</p>
     <h4 class="mt-6 font-title text-xl font-semibold">Vidéos</h4>
+    <p id="atelier-etat" role="status" class="mt-2 empty:hidden"></p>
+    <button type="button" id="atelier-chercher" hidden class="bouton-neon mt-3"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Trouver des vidéos pour mon modèle</button>
     <ul id="atelier-videos" class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
-    <p class="mt-3 text-sm text-muted">Tutos choisis d’après leur titre, sans relecture de leur contenu. </p>
+    <p class="mt-3 text-sm text-muted">Tutos choisis d’après leur titre, sans relecture de leur contenu. Les regarder, c’est accepter les <a class="underline underline-offset-2" href="https://www.youtube.com/t/terms" rel="noopener">conditions de YouTube</a>. Voir aussi notre page <a class="underline underline-offset-2" href="/confidentialite">Confidentialité</a>.</p>
     <a id="atelier-plus" class="bouton-neon mt-3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Plus de vidéos pour cette voiture, sur YouTube</a>
     <h4 class="mt-8 font-title text-xl font-semibold">Pièces</h4>
     <ul id="atelier-pieces" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"></ul>
@@ -63,6 +65,7 @@ const electrique = estElectrique(marque, nom, energies);
   import { theme } from '../lib/assistant/themes';
   import { PIECES_DETACHEES, photoPiece } from '../lib/pieces';
   import type { Photo } from '../lib/recherche';
+  import { SUJETS } from '../lib/sujets';
   import { tutosPour } from '../lib/tutos';
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -71,6 +74,8 @@ const electrique = estElectrique(marque, nom, energies);
   const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-tache]')];
   const dialogue = $<HTMLDialogElement>('#piece');
   let active: IdTache | undefined;
+  /** Vidéos cherchées en direct par le serveur, pour les tâches sans vidéo de ce modèle. */
+  const trouvees = new Map<IdTache, { youtube: string; titre: string; sous: string }[]>();
 
   function el<K extends keyof HTMLElementTagNameMap>(nom: K, classe = '', ...contenu: (Node | string)[]) {
     const e = document.createElement(nom);
@@ -128,6 +133,26 @@ const electrique = estElectrique(marque, nom, energies);
     return li;
   }
 
+  const choisies = (id: IdTache) => videos.filter((x) => x.themes.includes(id));
+  const cherchable = (id: IdTache) => !!racine.dataset.slug && !choisies(id).length && !trouvees.has(id) && SUJETS.some((s) => s.id === id);
+
+  /** Les recherches sont comptées : seulement après un clic, jamais à l'ouverture de la fiche ou d'un lien. */
+  async function chercher(id: IdTache) {
+    $('#atelier-chercher').hidden = true;
+    $('#atelier-etat').textContent = 'Recherche de vidéos pour votre modèle…';
+    let texte = '';
+    try {
+      const r = await fetch('/api/videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voiture: racine.dataset.slug, sujet: id }) });
+      if (!r.ok) throw new Error(String(r.status));
+      const recues: { id: string; titre: string; chaine: string; aVerifier?: boolean }[] = (await r.json()).videos;
+      trouvees.set(id, recues.map((v) => ({ youtube: v.id, titre: v.titre, sous: ['Pour votre modèle', v.chaine && `par ${v.chaine}`, v.aVerifier && 'génération à vérifier'].filter(Boolean).join(', ') })));
+      texte = recues.length ? `${recues.length} vidéo${recues.length > 1 ? 's' : ''} trouvée${recues.length > 1 ? 's' : ''} sur YouTube pour votre modèle.` : 'Pas de vidéo sûre pour votre modèle.';
+    } catch { texte = 'La recherche de vidéos ne répond pas. Vous pouvez la lancer sur YouTube.'; }
+    if (active !== id) return;
+    montrer(id);
+    $('#atelier-etat').textContent = texte;
+  }
+
   function montrer(id: IdTache) {
     active = id;
     const t = tache(id), v = voiture();
@@ -135,13 +160,21 @@ const electrique = estElectrique(marque, nom, energies);
     $('#atelier-tache').textContent = t.action;
     $('#atelier-prudence').hidden = !theme(id).prudence;
     $('#atelier-videos').replaceChildren(
-      ...videos.filter((x) => x.themes.includes(id)).map((x) => carteVideo(x, `Pour votre modèle${x.chaine ? `, par ${x.chaine}` : ''}`)),
-      ...tutosPour(racine.dataset.voiture!, id).filter((x) => !videos.some((v) => v.youtube === x.youtube)).map((x) => carteVideo(x, `${x.exact ? 'Pour votre modèle' : 'Méthode générale'}, par ${x.chaine}`)),
+      ...choisies(id).map((x) => carteVideo(x, `Pour votre modèle${x.chaine ? `, par ${x.chaine}` : ''}`)),
+      ...(trouvees.get(id) ?? []).map((x) => carteVideo(x, x.sous)),
+      ...tutosPour(racine.dataset.voiture!, id).filter((x) => !videos.some((v) => v.youtube === x.youtube) && !trouvees.get(id)?.some((v) => v.youtube === x.youtube)).map((x) => carteVideo(x, `${x.exact ? 'Pour votre modèle' : 'Méthode générale'}, par ${x.chaine}`)),
     );
+    $('#atelier-etat').textContent = '';
+    $('#atelier-chercher').hidden = !cherchable(id);
     $<HTMLAnchorElement>('#atelier-plus').href = rechercheVideos(v, id);
     $('#atelier-pieces').replaceChildren(...t.pieces.map(cartePiece));
     $('#atelier-resultat').hidden = false;
     dire('');
+  }
+  /** La personne a choisi cette tâche. */
+  function demander(id: IdTache) {
+    montrer(id);
+    if (cherchable(id)) void chercher(id);
   }
   function ouvrirPiece(nom: string) {
     const p = PIECES_DETACHEES[nom], ph = photoPiece(nom);
@@ -159,7 +192,8 @@ const electrique = estElectrique(marque, nom, energies);
     const cible = e.target as Element;
     const id = cible.closest<HTMLElement>('[data-tache]')?.dataset.tache;
     const piece = cible.closest<HTMLElement>('[data-piece]')?.dataset.piece;
-    if (estTache(id)) montrer(id);
+    if (estTache(id)) demander(id);
+    if (active && cible.closest('#atelier-chercher')) void chercher(active);
     if (piece) ouvrirPiece(piece);
     if (cible === dialogue || cible.closest('[data-fermer]')) dialogue.close();
   });
@@ -167,7 +201,7 @@ const electrique = estElectrique(marque, nom, energies);
     e.preventDefault();
     const id = lireTache(new FormData(e.currentTarget as HTMLFormElement).get('tache') as string);
     if (id && boutons.some((b) => b.dataset.tache === id)) {
-      montrer(id);
+      demander(id);
       $('#atelier-resultat').scrollIntoView({ block: 'nearest' });
       return;
     }
