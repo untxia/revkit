@@ -1,0 +1,6 @@
+{
+  "marque": "Jensen",
+  "modeles": [
+    {"slug":"jensen-interceptor","nom":"Interceptor","debut":1966,"fin":1992,"wikipedia":"Jensen Interceptor","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Port-Whiteman_car_run_gnangarra_109.jpg/960px-Port-Whiteman_car_run_gnangarra_109.jpg","largeur":960,"hauteur":636,"page":"https://commons.wikimedia.org/wiki/File:Port-Whiteman_car_run_gnangarra_109.jpg","auteur":"Photographs by Gnangarra...commons.wikimedia.org","licence":"CC BY 2.5 au","lienLicence":"https://creativecommons.org/licenses/by/2.5/au/deed.en"},"moteurs":[]}
+  ]
+}

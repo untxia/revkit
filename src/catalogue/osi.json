@@ -1,0 +1,6 @@
+{
+  "marque": "OSI",
+  "modeles": [
+    {"slug":"osi-ford-20m-ts-coupe","nom":"Ford 20M TS Coupé","debut":1967,"fin":1968,"wikipedia":"OSI Ford 20M TS Coupé","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/OSI_20M_TS_%28Ford_Taunus_based%29_%2825820610963%29.jpg/960px-OSI_20M_TS_%28Ford_Taunus_based%29_%2825820610963%29.jpg","largeur":960,"hauteur":717,"page":"https://commons.wikimedia.org/wiki/File:OSI_20M_TS_(Ford_Taunus_based)_(25820610963).jpg","auteur":"Andrew Bone from Weymouth, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

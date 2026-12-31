@@ -1,0 +1,6 @@
+{
+  "marque": "Daimler",
+  "modeles": [
+    {"slug":"daimler-sp250","nom":"SP250","debut":1959,"fin":1964,"wikipedia":"Daimler SP250","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Daimler_SP250_%281959%29_Classic-Gala_2022_1X7A0337_%28cropped%29.jpg/960px-Daimler_SP250_%281959%29_Classic-Gala_2022_1X7A0337_%28cropped%29.jpg","largeur":960,"hauteur":518,"page":"https://commons.wikimedia.org/wiki/File:Daimler_SP250_(1959)_Classic-Gala_2022_1X7A0337_(cropped).jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

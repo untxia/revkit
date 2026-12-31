@@ -1,0 +1,6 @@
+{
+  "marque": "Scion",
+  "modeles": [
+    {"slug":"scion-tc","nom":"tC","debut":2004,"fin":2010,"wikipedia":"Scion tC","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Scion_tC.jpg/960px-Scion_tC.jpg","largeur":960,"hauteur":300,"page":"https://commons.wikimedia.org/wiki/File:Scion_tC.jpg","auteur":"L’auteur n’a pas pu être identifié automatiquement. Il est supposé qu'il s'ag…","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

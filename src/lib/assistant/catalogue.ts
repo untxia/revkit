@@ -94,6 +94,13 @@ export function titreDeVoiture(titre: string, v: Voiture, catalogue: Voiture[]) 
   return voitures.some((x) => x.lien === v.lien) && !voitures.some((x) => codes(x.nom).some((c) => contientCode(q, c)));
 }
 
+/** Le titre peut-il aussi parler d'une autre génération ? Vrai pour « Peugeot 308 » sur la fiche de la 308 II. */
+export function generationAVerifier(titre: string, v: Voiture, catalogue: Voiture[]) {
+  if (codes(v.nom).some((c) => contientCode(mots(titre), c))) return false;
+  const generation = (x: Voiture) => decouper(x.nom).generation ?? codes(x.nom).join();
+  return chercherCatalogue(titre, catalogue).voitures.some((x) => generation(x) !== generation(v));
+}
+
 /** Nom à chercher : le code du châssis reste, « (depuis 2023) » ou « - Nissan Townstar » partent. */
 export const nomCherche = (v: Voiture) =>
   `${v.marque} ${v.nom.split(' - ')[0].replace(/\(([^)]*)\)/g, (x, dedans: string) => (codes(x).length ? dedans : ''))}`.replace(/\s+/g, ' ').trim();

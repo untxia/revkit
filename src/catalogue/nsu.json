@@ -1,0 +1,6 @@
+{
+  "marque": "NSU",
+  "modeles": [
+    {"slug":"nsu-spider","nom":"Spider","debut":1964,"fin":1967,"wikipedia":"NSU Spider","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/NSU_Sportprinz_Cabrio_red_vr_TCE.jpg/960px-NSU_Sportprinz_Cabrio_red_vr_TCE.jpg","largeur":960,"hauteur":719,"page":"https://commons.wikimedia.org/wiki/File:NSU_Sportprinz_Cabrio_red_vr_TCE.jpg","auteur":"Stahlkocher","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

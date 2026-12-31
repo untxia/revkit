@@ -1,0 +1,6 @@
+{
+  "marque": "GTA",
+  "modeles": [
+    {"slug":"gta-spano","nom":"Spano","debut":2010,"wikipedia":"GTA Spano","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/GTA_Spano_-_Flickr_-_Alexandre_Pr%C3%A9vot_%28cropped%29.jpg/960px-GTA_Spano_-_Flickr_-_Alexandre_Pr%C3%A9vot_%28cropped%29.jpg","largeur":960,"hauteur":455,"page":"https://commons.wikimedia.org/wiki/File:GTA_Spano_-_Flickr_-_Alexandre_Pr%C3%A9vot_(cropped).jpg","auteur":"Alexandre Prévot from Nancy, France","licence":"CC BY-SA 2.0","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0"},"moteurs":[]}
+  ]
+}

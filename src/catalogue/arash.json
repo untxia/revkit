@@ -1,0 +1,6 @@
+{
+  "marque": "Arash",
+  "modeles": [
+    {"slug":"arash-af10","nom":"AF10","debut":2016,"fin":2016,"wikipedia":"Arash AF10","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/2016-03-01_Geneva_Motor_Show_0775.JPG/960px-2016-03-01_Geneva_Motor_Show_0775.JPG","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:2016-03-01_Geneva_Motor_Show_0775.JPG","auteur":"Norbert Aepli, Switzerland","licence":"CC BY 4.0","lienLicence":"https://creativecommons.org/licenses/by/4.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "marque": "Pagani",
+  "modeles": [
+    {"slug":"pagani-huayra","nom":"Huayra","debut":2011,"fin":2022,"wikipedia":"Pagani Huayra","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/PaganiHuayra.jpg/960px-PaganiHuayra.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:PaganiHuayra.jpg","auteur":"Autoviva","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]},
+    {"slug":"pagani-utopia","nom":"Utopia","debut":2022,"wikipedia":"Pagani Utopia","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Pagani_Utopia_3.jpg/960px-Pagani_Utopia_3.jpg","largeur":960,"hauteur":519,"page":"https://commons.wikimedia.org/wiki/File:Pagani_Utopia_3.jpg","auteur":"Calreyn88","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"pagani-zonda","nom":"Zonda","debut":1999,"fin":2019,"wikipedia":"Pagani Zonda","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/PaganiZondaAbsolute.jpg/960px-PaganiZondaAbsolute.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:PaganiZondaAbsolute.jpg","auteur":"Axelstep","licence":"CC BY 3.0","lienLicence":"https://creativecommons.org/licenses/by/3.0"},"moteurs":[]}
+  ]
+}

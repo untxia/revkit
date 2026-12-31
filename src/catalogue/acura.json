@@ -1,0 +1,6 @@
+{
+  "marque": "Acura",
+  "modeles": [
+    {"slug":"acura-rsx","nom":"RSX","debut":2001,"fin":2006,"wikipedia":"Acura RSX","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/02-04_Acura_RSX_.jpg/960px-02-04_Acura_RSX_.jpg","largeur":960,"hauteur":489,"page":"https://commons.wikimedia.org/wiki/File:02-04_Acura_RSX_.jpg","auteur":"IFCAR","licence":"Public domain"},"moteurs":[]}
+  ]
+}

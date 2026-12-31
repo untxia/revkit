@@ -1,0 +1,6 @@
+{
+  "marque": "Aspark",
+  "modeles": [
+    {"slug":"aspark-owl","nom":"Owl","debut":2019,"wikipedia":"Aspark Owl","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Aspark_Owl%2C_Paris_Motor_Show_2018%2C_IMG_0661.jpg/960px-Aspark_Owl%2C_Paris_Motor_Show_2018%2C_IMG_0661.jpg","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Aspark_Owl,_Paris_Motor_Show_2018,_IMG_0661.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

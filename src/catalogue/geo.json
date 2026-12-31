@@ -1,0 +1,6 @@
+{
+  "marque": "Geo",
+  "modeles": [
+    {"slug":"geo-storm","nom":"Storm","debut":1990,"fin":1993,"wikipedia":"Geo Storm","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/1991_Geo_Storm_hatchback_%28base%29%2C_fL.jpg/960px-1991_Geo_Storm_hatchback_%28base%29%2C_fL.jpg","largeur":960,"hauteur":538,"page":"https://commons.wikimedia.org/wiki/File:1991_Geo_Storm_hatchback_(base),_fL.jpg","auteur":"Mr.choppers","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "marque": "Woodill",
+  "modeles": [
+    {"slug":"woodill-wildfire","nom":"Wildfire","debut":1952,"fin":1956,"wikipedia":"Woodill Wildfire","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Woodill_Wildfire_%281955%29_1X7A7941.jpg/960px-Woodill_Wildfire_%281955%29_1X7A7941.jpg","largeur":960,"hauteur":526,"page":"https://commons.wikimedia.org/wiki/File:Woodill_Wildfire_(1955)_1X7A7941.jpg","auteur":"Alexander Migl","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

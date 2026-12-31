@@ -1,0 +1,6 @@
+{
+  "marque": "Lorraine-Dietrich",
+  "modeles": [
+    {"slug":"lorraine-dietrich-b3-6","nom":"B3-6","debut":1923,"fin":1926,"wikipedia":"Lorraine-Dietrich B3-6","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/1925_Lorraine-Dietrich_B3-6_at_Goodwood_Revival_2012.jpg/960px-1925_Lorraine-Dietrich_B3-6_at_Goodwood_Revival_2012.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:1925_Lorraine-Dietrich_B3-6_at_Goodwood_Revival_2012.jpg","auteur":"David Merrett from Daventry, England","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

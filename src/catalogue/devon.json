@@ -1,0 +1,6 @@
+{
+  "marque": "Devon",
+  "modeles": [
+    {"slug":"devon-gtx","nom":"GTX","debut":2009,"fin":2009,"wikipedia":"Devon GTX","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Devon_GTX_2009_LSide_FOSSP_7April2013_%2814400422769%29.jpg/960px-Devon_GTX_2009_LSide_FOSSP_7April2013_%2814400422769%29.jpg","largeur":960,"hauteur":642,"page":"https://commons.wikimedia.org/wiki/File:Devon_GTX_2009_LSide_FOSSP_7April2013_(14400422769).jpg","auteur":"Valder137","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

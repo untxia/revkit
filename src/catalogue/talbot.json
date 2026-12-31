@@ -1,0 +1,7 @@
+{
+  "marque": "Talbot",
+  "modeles": [
+    {"slug":"talbot-samba-rallye","nom":"Samba Rallye","debut":1983,"fin":1985,"wikipedia":"Talbot Samba","version":true,"france":false,"moteurs":[]},
+    {"slug":"talbot-sunbeam-lotus","nom":"Sunbeam Lotus","debut":1979,"fin":1981,"wikipedia":"Chrysler Sunbeam","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg/960px-1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg","largeur":960,"hauteur":623,"page":"https://commons.wikimedia.org/wiki/File:1982_Talbot_Sunbeam_Lotus_2.2_Front.jpg","auteur":"Vauxford","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

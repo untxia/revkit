@@ -1,0 +1,6 @@
+{
+  "marque": "Bitter",
+  "modeles": [
+    {"slug":"bitter-sc","nom":"SC","debut":1979,"wikipedia":"Bitter SC","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Bitter_SC_registered_August_1982_2968cc.JPG/960px-Bitter_SC_registered_August_1982_2968cc.JPG","largeur":960,"hauteur":686,"page":"https://commons.wikimedia.org/wiki/File:Bitter_SC_registered_August_1982_2968cc.JPG","auteur":"Charles01","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

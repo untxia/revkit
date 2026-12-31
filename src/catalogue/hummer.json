@@ -1,6 +1,6 @@
 {
   "marque": "Hummer",
   "modeles": [
-    {"slug": "hummer-h3", "nom": "H3", "debut": 2005, "fin": 2010, "wikipedia": "Hummer H3", "france": true, "photo": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/2007_Hummer_H3_--_NHTSA.jpg/960px-2007_Hummer_H3_--_NHTSA.jpg", "largeur": 960, "hauteur": 546, "page": "https://commons.wikimedia.org/wiki/File:2007_Hummer_H3_--_NHTSA.jpg", "auteur": "U.S. National Highway Traffic Safety Administration", "licence": "Public domain"}, "moteurs": [{"id": "essence-245-ch-essence", "nom": "245 ch essence", "energie": "Essence", "puissanceCh": 245}]}
+    {"slug":"hummer-h3","nom":"H3","debut":2005,"fin":2010,"wikipedia":"Hummer H3","france":true,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/2007_Hummer_H3_--_NHTSA.jpg/960px-2007_Hummer_H3_--_NHTSA.jpg","largeur":960,"hauteur":546,"page":"https://commons.wikimedia.org/wiki/File:2007_Hummer_H3_--_NHTSA.jpg","auteur":"U.S. National Highway Traffic Safety Administration","licence":"Public domain"},"moteurs":[{"id":"essence-245-ch-essence","nom":"245 ch essence","energie":"Essence","puissanceCh":245}]}
   ]
 }

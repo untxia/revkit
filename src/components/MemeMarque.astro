@@ -1,0 +1,16 @@
+---
+/** Bas d'une fiche : d'autres voitures de la même marque, et le lien vers toutes. */
+import { slug } from '../lib/recherche';
+import { memeMarque } from '../lib/vehicules';
+import Carte from './Carte.astro';
+interface Props { marque: string; lien: string }
+const { marque, lien } = Astro.props;
+const autres = await memeMarque(marque, lien);
+---
+{autres.length > 0 && (
+  <section id="marque" class="scroll-mt-4" aria-labelledby="t-marque">
+    <h2 id="t-marque" class="text-3xl font-bold tracking-tight sm:text-4xl">Autres voitures {marque}</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 lg:gap-x-4">{autres.slice(0, 8).map((v) => <Carte v={v} />)}</ul>
+    {autres.length > 8 && <a class="bouton-neon mt-6" href={`/marques/${slug(marque)}`}><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Voir les {autres.length + 1} modèles {marque}</a>}
+  </section>
+)}

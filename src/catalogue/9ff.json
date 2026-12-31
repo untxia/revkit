@@ -1,0 +1,6 @@
+{
+  "marque": "9ff",
+  "modeles": [
+    {"slug":"9ff-gt9","nom":"GT9","debut":2007,"fin":2008,"wikipedia":"9ff GT9","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/9ff_GT9-CS_-_Front_-_RWD_Cars_-_Hockenheim_2012.png/960px-9ff_GT9-CS_-_Front_-_RWD_Cars_-_Hockenheim_2012.png","largeur":960,"hauteur":816,"page":"https://commons.wikimedia.org/wiki/File:9ff_GT9-CS_-_Front_-_RWD_Cars_-_Hockenheim_2012.png","auteur":"RWD Cars","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

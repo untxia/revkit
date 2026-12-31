@@ -1,0 +1,6 @@
+{
+  "marque": "Nio",
+  "modeles": [
+    {"slug":"nio-ep9","nom":"EP9","debut":2016,"wikipedia":"Nio EP9","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Nio_EP9.jpg/960px-Nio_EP9.jpg","largeur":960,"hauteur":482,"page":"https://commons.wikimedia.org/wiki/File:Nio_EP9.jpg","auteur":"Jengtingchen","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

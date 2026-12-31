@@ -1,0 +1,6 @@
+{
+  "marque": "Willys",
+  "modeles": [
+    {"slug":"willys-interlagos","nom":"Interlagos","debut":1962,"fin":1966,"wikipedia":"Willys Interlagos","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/1/17/Willys_Interlagos_front_left.jpg","largeur":960,"hauteur":709,"page":"https://commons.wikimedia.org/wiki/File:Willys_Interlagos_front_left.jpg","auteur":"João Carlos Munhoz Pizzinato ; cropped and lightly altered by uploader Mr.cho…","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

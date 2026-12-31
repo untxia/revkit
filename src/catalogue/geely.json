@@ -1,0 +1,8 @@
+{
+  "marque": "Geely",
+  "modeles": [
+    {"slug":"geely-e2","nom":"E2","debut":2024,"wikipedia":"en:Geely EX2","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2025_Geely_Xingyuan%2C_front_7.28.25.jpg/960px-2025_Geely_Xingyuan%2C_front_7.28.25.jpg","largeur":960,"hauteur":525,"page":"https://commons.wikimedia.org/wiki/File:2025_Geely_Xingyuan,_front_7.28.25.jpg","auteur":"Kevauto","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"geely-e5","nom":"E5","debut":2024,"wikipedia":"en:Geely EX5","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Geely_Galaxy_E5_003_%28cropped%29.jpg/960px-Geely_Galaxy_E5_003_%28cropped%29.jpg","largeur":960,"hauteur":576,"page":"https://commons.wikimedia.org/wiki/File:Geely_Galaxy_E5_003_(cropped).jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"geely-starray-em-i","nom":"Starray EM-i","debut":2024,"wikipedia":"en:Geely Galaxy Starship 7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Geely_Galaxy_Starship_7_007.jpg/960px-Geely_Galaxy_Starship_7_007.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Geely_Galaxy_Starship_7_007.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

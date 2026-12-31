@@ -1,0 +1,6 @@
+{
+  "marque": "Monteverdi",
+  "modeles": [
+    {"slug":"monteverdi-hai-450","nom":"Hai 450","debut":1970,"fin":1973,"wikipedia":"Monteverdi Hai 450","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Monteverdi_Hai_450_GTS-101.jpg/960px-Monteverdi_Hai_450_GTS-101.jpg","largeur":960,"hauteur":509,"page":"https://commons.wikimedia.org/wiki/File:Monteverdi_Hai_450_GTS-101.jpg","auteur":"Matthias v.d. Elbe","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

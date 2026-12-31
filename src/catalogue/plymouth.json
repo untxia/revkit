@@ -1,0 +1,9 @@
+{
+  "marque": "Plymouth",
+  "modeles": [
+    {"slug":"plymouth-barracuda","nom":"Barracuda","debut":1964,"fin":1974,"wikipedia":"Plymouth Barracuda","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/%2770_Plymouth_Barracuda.jpg/960px-%2770_Plymouth_Barracuda.jpg","largeur":960,"hauteur":542,"page":"https://commons.wikimedia.org/wiki/File:%2770_Plymouth_Barracuda.jpg","auteur":"Bull-Doser","licence":"Public domain"},"moteurs":[]},
+    {"slug":"plymouth-fury","nom":"Fury","debut":1957,"fin":1958,"wikipedia":"Plymouth Fury","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/1959_Plymouth_Sport_Fury_photo-13.JPG/960px-1959_Plymouth_Sport_Fury_photo-13.JPG","largeur":960,"hauteur":721,"page":"https://commons.wikimedia.org/wiki/File:1959_Plymouth_Sport_Fury_photo-13.JPG","auteur":"AlfvanBeem","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"plymouth-gtx","nom":"GTX","debut":1967,"fin":1971,"wikipedia":"Plymouth GTX","version":true,"france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/1967_Plymouth_Belvedere_GTX_HCC23.jpg/960px-1967_Plymouth_Belvedere_GTX_HCC23.jpg","largeur":960,"hauteur":536,"page":"https://commons.wikimedia.org/wiki/File:1967_Plymouth_Belvedere_GTX_HCC23.jpg","auteur":"MrWalkr","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"plymouth-road-runner","nom":"Road Runner","debut":1968,"fin":1980,"wikipedia":"Plymouth Road Runner","version":true,"france":false,"moteurs":[]}
+  ]
+}

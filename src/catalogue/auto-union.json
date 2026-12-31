@@ -1,0 +1,6 @@
+{
+  "marque": "Auto Union",
+  "modeles": [
+    {"slug":"auto-union-1000-sp","nom":"1000 SP","debut":1957,"fin":1965,"wikipedia":"Auto Union 1000 SP","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Auto_Union_1000_SP_%282014-09-13_Sp_5_ret%29.JPG/960px-Auto_Union_1000_SP_%282014-09-13_Sp_5_ret%29.JPG","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:Auto_Union_1000_SP_(2014-09-13_Sp_5_ret).JPG","auteur":"Spurzem - Lothar Spurzem","licence":"CC BY-SA 2.0 de","lienLicence":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"},"moteurs":[]}
+  ]
+}

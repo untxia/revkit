@@ -1,0 +1,6 @@
+{
+  "marque": "iCaur",
+  "modeles": [
+    {"slug":"icaur-v27","nom":"V27","debut":2026,"wikipedia":"en:ICar V27","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/ICar_V27_003.jpg/960px-ICar_V27_003.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:ICar_V27_003.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

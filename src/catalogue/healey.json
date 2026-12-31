@@ -1,0 +1,6 @@
+{
+  "marque": "Healey",
+  "modeles": [
+    {"slug":"healey-silverstone","nom":"Silverstone","debut":1949,"fin":1950,"wikipedia":"Healey Silverstone","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/HealeySilverstone.jpg/960px-HealeySilverstone.jpg","largeur":960,"hauteur":686,"page":"https://commons.wikimedia.org/wiki/File:HealeySilverstone.jpg","auteur":"Brian Snelson","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

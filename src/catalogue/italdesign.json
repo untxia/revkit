@@ -1,0 +1,6 @@
+{
+  "marque": "Italdesign",
+  "modeles": [
+    {"slug":"italdesign-zerouno","nom":"Zerouno","debut":2017,"wikipedia":"Italdesign Zerouno","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/2017-03-07_Geneva_Motor_Show_0818.JPG/960px-2017-03-07_Geneva_Motor_Show_0818.JPG","largeur":960,"hauteur":640,"page":"https://commons.wikimedia.org/wiki/File:2017-03-07_Geneva_Motor_Show_0818.JPG","auteur":"Norbert Aepli, Switzerland","licence":"CC BY 4.0","lienLicence":"https://creativecommons.org/licenses/by/4.0"},"moteurs":[]}
+  ]
+}

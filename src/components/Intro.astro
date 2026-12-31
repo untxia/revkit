@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+/** Entrée du site : une voiture dans l'ombre fait un appel de phares, puis éblouit l'écran au clic. Une fois par visite (public/intro.js). */
+const voiture = { src: '/intro/voiture.webp', width: 1490, height: 870, alt: '' };
+---
+<div class="intro" id="intro" role="region" aria-label="Entrée du site">
+  <a class="intro-entree" href="#contenu">
+    <span class="intro-nom"><Logo /></span>
+    <span class="intro-voiture" aria-hidden="true">
+      <img class="reflet" {...voiture} />
+      <img class="ombre" {...voiture} fetchpriority="high" />
+      <span class="feux">
+        <img class="lueur" {...voiture} />
+        <img class="phares" {...voiture} />
+        <span class="halo halo-gauche"></span><span class="halo halo-droit"></span>
+      </span>
+    </span>
+    <span class="intro-invite"><span class="sr-only">, </span>Touchez la voiture pour entrer</span>
+  </a>
+  <p class="intro-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_(5488843474).jpg">Autoviva</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, voiture découpée et assombrie<button type="button" class="intro-pause" hidden>Arrêter les phares</button></p>
+  <div class="eblouissement"></div>
+</div>
+<script>
+  const intro = document.getElementById('intro')!;
+  // Clic avant l'arrivée de ce script : le lien a déjà mené à l'accueil.
+  if ('entre' in document.documentElement.dataset || location.hash) intro.remove();
+  else {
+    const reste = [...document.body.children].filter((e): e is HTMLElement => e !== intro && e instanceof HTMLElement);
+    reste.forEach((e) => (e.inert = true));
+    const pause = intro.querySelector<HTMLButtonElement>('.intro-pause')!;
+    pause.hidden = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pause.addEventListener('click', () => { pause.textContent = intro.toggleAttribute('data-pause') ? 'Rallumer les phares' : 'Arrêter les phares'; });
+    const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    intro.querySelector('.intro-entree')!.addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (intro.dataset.etat) return;
+      try { sessionStorage.setItem('entre', '1'); } catch { /* mémoire bloquée : l'entrée reviendra */ }
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      intro.dataset.etat = 'appel';
+      if (!calme) await attendre(1350);
+      intro.dataset.etat = 'arrivee';
+      document.documentElement.dataset.entre = '';
+      reste.forEach((x) => (x.inert = false));
+      const contenu = document.getElementById('contenu')!;
+      contenu.tabIndex = -1;
+      contenu.focus({ preventScroll: true });
+      if (!calme) await attendre(900);
+      intro.remove();
+    });
+  }
+</script>

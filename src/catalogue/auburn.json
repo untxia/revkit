@@ -1,0 +1,6 @@
+{
+  "marque": "Auburn",
+  "modeles": [
+    {"slug":"auburn-speedster","nom":"Speedster","debut":1925,"fin":1937,"wikipedia":"Auburn Speedster","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Den_Haag_Louwman_Museum_208.jpg/960px-Den_Haag_Louwman_Museum_208.jpg","largeur":960,"hauteur":563,"page":"https://commons.wikimedia.org/wiki/File:Den_Haag_Louwman_Museum_208.jpg","auteur":"Zairon","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

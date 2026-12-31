@@ -1,0 +1,9 @@
+{
+  "marque": "Hongqi",
+  "modeles": [
+    {"slug":"hongqi-e-hs9","nom":"E-HS9","debut":2020,"wikipedia":"en:Hongqi E-HS9","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg/960px-Hongqi_E-HS9_IMG_0753_%28cropped%29.jpg","largeur":960,"hauteur":525,"page":"https://commons.wikimedia.org/wiki/File:Hongqi_E-HS9_IMG_0753_(cropped).jpg","auteur":"Alexander-93","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]},
+    {"slug":"hongqi-eh7","nom":"EH7","debut":2023,"wikipedia":"Hongqi EH7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Hongqi_EH7_001.jpg/960px-Hongqi_EH7_001.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Hongqi_EH7_001.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"hongqi-ehs5","nom":"EHS5","debut":2025,"wikipedia":"en:Hongqi Tiangong 06","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Hongqi_Tiangong_06_003.jpg/960px-Hongqi_Tiangong_06_003.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Hongqi_Tiangong_06_003.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]},
+    {"slug":"hongqi-ehs7","nom":"EHS7","debut":2024,"wikipedia":"Hongqi EHS7","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Hongqi_EHS7_001.jpg/960px-Hongqi_EHS7_001.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Hongqi_EHS7_001.jpg","auteur":"JustAnotherCarDesigner","licence":"CC0","lienLicence":"https://creativecommons.org/publicdomain/zero/1.0/deed.en"},"moteurs":[]}
+  ]
+}

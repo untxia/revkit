@@ -1,0 +1,6 @@
+{
+  "marque": "RML",
+  "modeles": [
+    {"slug":"rml-short-wheelbase","nom":"Short Wheelbase","debut":2021,"wikipedia":"RML Short Wheelbase","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/RML_SWB_P35_front.jpg/960px-RML_SWB_P35_front.jpg","largeur":960,"hauteur":696,"page":"https://commons.wikimedia.org/wiki/File:RML_SWB_P35_front.jpg","auteur":"kitmasterbloke","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}

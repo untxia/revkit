@@ -4,6 +4,7 @@
 @layer base {
   h1, h2, h3 { text-wrap: balance; }
   body { transition: background-color 0.5s; }
+  body[data-zone] { --rk-muted: var(--rk-ink); }
   body[data-zone="moteur"] { background: var(--color-zone-moteur); }
   body[data-zone="freins"] { background: var(--color-zone-freins); }
   body[data-zone="pneus"] { background: var(--color-zone-pneus); }

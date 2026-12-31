@@ -1,0 +1,50 @@
+---
+/** Vidéo ou voiture 3D en grand, sans quitter RevKit. S'ouvre depuis tout bouton `data-lire` (YouTube) ou `data-3d` (Sketchfab). Rien ne se charge avant. */
+---
+<dialog id="lecteur" aria-labelledby="lecteur-titre" class="m-auto w-[min(72rem,100vw)] max-w-none bg-ink p-4 text-surface backdrop:bg-ink/80 sm:rounded-ui sm:p-6">
+  <div class="mb-3 flex items-center justify-between gap-4">
+    <h2 id="lecteur-titre" class="text-xl font-semibold sm:text-2xl"></h2>
+    <button type="button" data-fermer class="min-h-11 shrink-0 cursor-pointer rounded-full bg-surface px-5 font-semibold text-ink">Fermer</button>
+  </div>
+  <div id="lecteur-cadre" class="aspect-video max-h-[65svh] w-full overflow-hidden rounded-xl"></div>
+  <p id="lecteur-aide" role="status" class="mt-3 font-semibold empty:hidden"></p>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm"><p id="lecteur-source"></p><a id="lecteur-lien" class="flex min-h-11 items-center rounded-full border-2 border-surface px-5 text-base font-semibold hover:bg-surface hover:text-ink" target="_blank" rel="noopener"></a></div>
+</dialog>
+<script>
+  const boite = document.querySelector<HTMLDialogElement>('#lecteur')!;
+  const cadre = boite.querySelector('#lecteur-cadre')!, aide = boite.querySelector('#lecteur-aide')!;
+  let attente = 0;
+  // Certains navigateurs intégrés à un logiciel (VS Code) laissent un écran noir : on le dit au bout de dix secondes.
+  function surveiller(f: HTMLIFrameElement) {
+    f.addEventListener('load', () => f.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', 'https://www.youtube-nocookie.com'));
+    attente = window.setTimeout(() => { aide.textContent = 'La vidéo ne démarre pas ? Appuyez sur lecture. Si l’écran reste noir, ouvrez RevKit dans Edge, Chrome, Firefox ou Safari : le navigateur intégré à un logiciel ne lit pas toujours les vidéos.'; }, 10000);
+  }
+  function arreter() { clearTimeout(attente); aide.textContent = ''; }
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.youtube-nocookie.com' || typeof e.data !== 'string') return;
+    try { const i = JSON.parse(e.data).info; if (i === 1 || i?.playerState === 1) arreter(); } catch { /* autre message */ }
+  });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-lire], [data-3d]');
+    if (!b) return;
+    const modele = b.getAttribute('data-3d');
+    const f = document.createElement('iframe');
+    f.src = modele ? `https://sketchfab.com/models/${modele}/embed?autostart=1&dnt=1&ui_theme=dark` : `https://www.youtube-nocookie.com/embed/${b.dataset.lire}?autoplay=1&hl=fr&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    f.title = b.dataset.titre!;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; xr-spatial-tracking';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.className = 'size-full';
+    arreter();
+    if (!modele) surveiller(f);
+    cadre.replaceChildren(f);
+    boite.querySelector('#lecteur-titre')!.textContent = b.dataset.titre!;
+    const site = modele ? 'Sketchfab' : 'YouTube', lien = boite.querySelector<HTMLAnchorElement>('#lecteur-lien')!;
+    boite.querySelector('#lecteur-source')!.textContent = modele ? 'Tournez la voiture avec le doigt ou la souris. 3D hébergée par Sketchfab.' : 'Vidéo hébergée par YouTube.';
+    lien.href = modele ? b.dataset.page! : `https://www.youtube.com/watch?v=${b.dataset.lire}`;
+    lien.textContent = `Aller sur ${site}`;
+    boite.showModal();
+  });
+  // Bouton, ou clic à côté de la vidéo.
+  boite.addEventListener('click', (e) => { if (e.target === boite || (e.target as Element).closest('[data-fermer]')) boite.close(); });
+  boite.addEventListener('close', () => { arreter(); cadre.replaceChildren(); });
+</script>

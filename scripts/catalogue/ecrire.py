@@ -24,11 +24,14 @@ def photo(url):
     if u: r['lienLicence']=('https:'+u) if u.startswith('//') else u.replace('http://','https://')
     return r
 MODELES=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/content/modeles/')
+# Photos choisies à la main, quand celle de Wikipédia n'est pas belle : adresse de la fiche -> photo
+CHOISIES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'photos_choisies.json'),encoding='utf-8'))
 C=collections.defaultdict(list);pris=set();MAN={}
 def ajouter(mar,nom,**k):
     s=slugifie(mar+' '+nom)
     if s in pris: s+='-'+str(k['debut'])
     if s in pris: return
+    if s in CHOISIES: k['photo']=CHOISIES[s]
     pris.add(s);C[mar].append({kk:v for kk,v in dict(slug=s,nom=nom,**k).items() if v is not None})
 for a in sorted(K,key=lambda a:a['titre']):
     ph=photo(a['img']) or photo(a['img2'])

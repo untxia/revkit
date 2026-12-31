@@ -1,9 +1,22 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Page from '../../layouts/Page.astro';
-import Photo from '../../components/Photo.astro';
+import Achat from '../../components/Achat.astro';
+import Atelier from '../../components/Atelier.astro';
+import Accessoires from '../../components/Accessoires.astro';
+import Caracteristiques from '../../components/Caracteristiques.astro';
+import Entete from '../../components/Entete.astro';
+import MemeMarque from '../../components/MemeMarque.astro';
+import Photos from '../../components/Photos.astro';
+import Voir3d from '../../components/Voir3d.astro';
+import Essais from '../../components/Essais.astro';
+import Onglets from '../../components/Onglets.astro';
+import { estElectrique } from '../../lib/atelier';
+import { autonomie } from '../../lib/autonomie';
+import { caracteristiques } from '../../lib/caracteristiques';
+import { coffreCourt } from '../../lib/coffres';
+import { energiesVitrine } from '../../lib/vitrine';
 import { periode, slug } from '../../lib/recherche';
-import { SUJETS } from '../../lib/sujets';
 
 export const prerender = true;
 type Marque = CollectionEntry<'catalogue'>['data'];
@@ -14,129 +27,56 @@ export async function getStaticPaths() {
 interface Props { marque: string; m: Marque['modeles'][number] }
 const { marque, m } = Astro.props;
 const nom = `${marque} ${m.nom}`;
-const recherche = (sujet: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${nom} ${sujet}`)}`;
+const c = caracteristiques(m.slug);
+const energies = m.moteurs.map((x) => x.energie);
+const electrique = estElectrique(marque, m.nom, energies);
+const auto = autonomie(m.slug, c, m.moteurs, electrique);
+const branchee = [...energies, ...energiesVitrine(marque, m.nom)].some((e) => e === 'Hybride rechargeable' || e === 'Électrique') || electrique;
 ---
-<Page voiture={nom} titre={`${nom} : vidéos, moteurs et fiche | RevKit`} description={`${nom} (${periode(m)}) : ${m.photo ? 'photo, ' : ''}années et motorisations.`}>
-  <div id="fiche" data-slug={m.slug} data-nom={nom} data-debut={m.debut} data-fin={m.fin} class="mx-auto grid w-full max-w-350 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_26.25rem] lg:px-6">
-    <section class="px-5 pt-2 lg:px-2" aria-label="La voiture">
-      <p class="font-semibold">{marque}</p>
-      <h1 class="text-[clamp(2.75rem,13vw,5.25rem)] leading-[.95]! font-bold tracking-[-.04em] wrap-anywhere">{m.nom}</h1>
-      <p id="sous-titre" class="mt-1.5 mb-5 first-letter:uppercase">{periode(m)}</p>
-      {m.photo ? <Photo photo={m.photo} nom={nom} prioritaire /> : <p class="rounded-ui bg-surface p-6">Pas encore de photo réutilisable pour cette voiture.</p>}
-    </section>
+<Page fond="surface" fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: marque, lien: `/marques/${slug(marque)}` }]} titre={`${nom} : moteurs, dimensions et fiche | RevKit`} description={`${nom} (${periode(m)}) : ${m.photo ? 'photo, ' : ''}moteurs, autonomie, coffre, pneus, tutos, pièces et accessoires.`}>
+  <div id="fiche" data-debut={m.debut} data-fin={m.fin}>
+    <Entete slug={m.slug} marque={marque} nom={m.nom} periode={periode(m)} photo={m.photo} autonomie={auto.court} coffre={coffreCourt(m.slug, c.coffre)} idPeriode="sous-titre" />
 
-    <section class="self-start rounded-t-ui bg-surface px-5 py-6 lg:mt-4 lg:rounded-ui lg:px-7" aria-label="Vidéos et moteurs">
-      <h2 class="text-2xl font-bold tracking-tight">Vidéos</h2>
-      <p class="mt-1 text-muted">Choisissez un sujet : RevKit cherche des vidéos pour cette voiture sur YouTube.</p>
-      <ul id="recherches" class="mt-3 flex flex-wrap gap-2">
-        {SUJETS.map(({ id, nom: texte, recherche: sujet }) => (
-          <li><a href={recherche(sujet)} data-id={id} data-sujet={sujet} target="_blank" rel="noopener" class="flex min-h-11.5 items-center rounded-full border-2 border-ink px-4.5 font-title text-[1.0625rem] font-semibold hover:bg-ink hover:text-surface aria-[current=true]:bg-ink aria-[current=true]:text-surface">{texte}<span class="sr-only"> sur YouTube, nouvel onglet</span></a></li>
-        ))}
-      </ul>
-      <div id="resultats" hidden class="mt-5">
-        <p id="etat" role="status" class="font-semibold"></p>
-        <ul id="videos" class="mt-2"></ul>
-        <p id="prudence" hidden class="mt-3 text-sm">Cette intervention touche à la sécurité : si vous n’avez pas l’habitude, confiez-la à un professionnel.</p>
-        <a id="plus" target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11.5 items-center gap-2.5 rounded-full bg-ink px-5 font-semibold text-surface">
-          <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
-          Chercher sur YouTube<span class="sr-only">, nouvel onglet</span>
-        </a>
-        <p class="mt-3 text-sm text-muted">Vidéos trouvées par les services de YouTube et triées d’après leur titre : RevKit ne les a pas vérifiées. Les utiliser, c’est accepter les <a class="underline underline-offset-2" href="https://www.youtube.com/t/terms" rel="noopener">conditions de YouTube</a>. Voir aussi notre page <a class="underline underline-offset-2" href="/confidentialite">Confidentialité</a>.</p>
+    <Voir3d slug={m.slug} nom={nom} />
+    <Onglets slug={m.slug} photo={m.photo} marque={marque} lien={`/voitures/${m.slug}`} />
+
+    <div class="cadre space-y-14 pt-8">
+      <Photos slug={m.slug} nom={nom} />
+      <Atelier slug={m.slug} marque={marque} nom={m.nom} energies={energies} />
+      <Essais marque={marque} nom={m.nom} lien={`/voitures/${m.slug}`} />
+      <Caracteristiques slug={m.slug} moteurs={m.moteurs} electrique={electrique} />
+      <Accessoires marque={marque} nom={m.nom} branchee={branchee} />
+      <Achat marque={marque} nom={m.nom} debut={m.debut} fin={m.fin} />
+      <MemeMarque marque={marque} lien={`/voitures/${m.slug}`} />
+      <div class="space-y-3 text-sm text-muted">
+        {m.version && <p>Cette fiche décrit une version sportive ; la taille et le poids viennent de l’article Wikipédia du modèle entier et peuvent être un peu différents.{m.finIncertaine && ' La dernière année est celle du modèle : celle de cette version n’est pas confirmée.'}</p>}
+        {m.moteurs.length > 0 && <p>Liste des moteurs relevée dans les fichiers officiels français (2001 à 2015, et ADEME). Il peut en manquer, ou y avoir un moteur d’une génération voisine.</p>}
+        {!m.wikipedia && <p>Années relevées dans les fichiers officiels, toutes générations confondues : la voiture a pu être vendue avant ou après.</p>}
+        {!m.france && m.debut >= 2001 && <p>Ce modèle n’est pas dans les fichiers officiels français que nous avons (2001 à 2015, et ADEME) : sa vente en France n’est pas confirmée.</p>}
       </div>
-      <template id="modele-video">
-        <li class="border-t border-line py-2.5">
-          <button type="button" aria-expanded="false" class="group flex min-h-13 w-full cursor-pointer items-center gap-3.5 text-left">
-            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-surface transition-transform group-hover:scale-110">
-              <svg viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-            </span>
-            <span class="min-w-0"><span data-titre-video class="block font-semibold leading-tight wrap-anywhere"></span><span data-chaine class="text-sm text-muted"></span></span>
-          </button>
-        </li>
-      </template>
-
-      <h2 class="mt-8 text-2xl font-bold tracking-tight">Moteurs</h2>
-      {m.moteurs.length > 0 ? (<>
-        <p class="mt-1 text-sm text-muted">Relevés dans les fichiers officiels français (2001 à 2015, et ADEME). Il peut en manquer, ou y avoir un moteur d’une génération voisine.</p>
-        <ul id="moteurs" class="mt-2">
-          {m.moteurs.map((x) => (
-            <li data-moteur={x.id} class="border-t border-line py-2.5 aria-[current=true]:border-l-8 aria-[current=true]:border-l-primary aria-[current=true]:pl-3"><span class="font-semibold">{x.nom}</span><span class="block text-sm text-muted">{x.energie}</span></li>
-          ))}
-        </ul>
-      </>) : <p class="mt-1 text-muted">Pas encore de moteur renseigné pour cette voiture.</p>}
-
-      {!m.wikipedia && <p class="mt-6 text-sm text-muted">Années relevées dans les fichiers officiels, toutes générations confondues : la voiture a pu être vendue avant ou après.</p>}
-      {!m.france && <p class="mt-6 text-sm text-muted">Ce modèle n’est pas dans les fichiers officiels français que nous avons (2001 à 2015, et ADEME) : sa vente en France n’est pas confirmée.</p>}
-      <p class="mt-4 text-sm text-muted">
-        Sources : {m.wikipedia && <><a class="underline underline-offset-2" href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(m.wikipedia.replaceAll(' ', '_'))}`} rel="noopener">Wikipédia</a> (années)</>}{m.wikipedia && m.france && ' ; '}{m.france && <><a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france" rel="noopener">data.gouv.fr</a> et <a class="underline underline-offset-2" href="https://www.data.gouv.fr/datasets/ademe-car-labelling" rel="noopener">ADEME</a> ({m.wikipedia ? 'moteurs' : 'années et moteurs'}), Licence Ouverte</>}
-      </p>
-      <p class="mt-4"><a class="flex min-h-11 items-center font-semibold underline underline-offset-4" href={`/marques/${slug(marque)}`}>Tous les modèles {marque}</a></p>
-    </section>
+    </div>
   </div>
 </Page>
 <script>
-  import { basculer } from '../../scripts/lecteur';
-
-  // Reprend l'année et le moteur choisis dans la phrase, et précise les recherches YouTube.
-  const { nom, slug, debut, fin } = document.querySelector<HTMLElement>('#fiche')!.dataset;
+  // Reprend l'année et le moteur choisis dans la phrase, et précise les recherches.
+  const { debut, fin } = document.querySelector<HTMLElement>('#fiche')!.dataset;
   const q = new URLSearchParams(location.search);
   const annee = Number(q.get('annee'));
   const valide = Number.isInteger(annee) && annee >= Number(debut) && annee <= (fin ? Number(fin) : new Date().getFullYear());
-  const li = [...document.querySelectorAll<HTMLElement>('#moteurs li')].find((x) => x.dataset.moteur === q.get('moteur'));
-  const moteur = li?.querySelector('span')?.textContent ?? '';
-  li?.setAttribute('aria-current', 'true');
-  if (li) li.parentElement!.prepend(li);
-  const choisis = [valide ? String(annee) : '', moteur].filter(Boolean);
-  if (choisis.length) {
-    document.querySelector('#sous-titre')!.textContent = choisis.join(', ');
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('#recherches a'))
-      a.href = `https://www.youtube.com/results?search_query=${encodeURIComponent([nom, ...choisis, a.dataset.sujet].join(' '))}`;
+  const sousTitre = document.querySelector('#sous-titre')!;
+  const periode = sousTitre.textContent!;
+  const atelier = document.querySelector<HTMLElement>('#atelier')!;
+  const moteurs = [...document.querySelectorAll<HTMLDetailsElement>('#moteurs details')];
+  function preciser() {
+    const choisis = [valide ? String(annee) : '', moteurs.find((d) => d.open)?.dataset.nom ?? ''].filter(Boolean);
+    sousTitre.textContent = choisis.join(', ') || periode;
+    // Les années sont déjà écrites en géant : la ligne ne se montre que pour une année ou un moteur choisi.
+    if (sousTitre.hasAttribute('data-discret')) sousTitre.classList.toggle('sr-only', !choisis.length);
+    atelier.dataset.precis = choisis.join(' ');
+    atelier.dispatchEvent(new Event('precis'));
   }
-
-  // Sans JavaScript, chaque sujet reste un lien vers YouTube.
-  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-  const liste = $('#videos');
-  const sujets = [...document.querySelectorAll<HTMLAnchorElement>('#recherches a')];
-  let tour = 0;
-  async function montrer(a: HTMLAnchorElement) {
-    const moi = ++tour;
-    for (const x of sujets) x.toggleAttribute('aria-current', x === a);
-    a.setAttribute('aria-current', 'true');
-    const sujet = a.firstChild!.textContent!;
-    liste.replaceChildren();
-    $('#resultats').hidden = false;
-    $('#prudence').hidden = !['freins', 'batterie'].includes(a.dataset.id!);
-    $<HTMLAnchorElement>('#plus').href = a.href;
-    $('#etat').textContent = `${sujet} : recherche en cours…`;
-    let videos: { id: string; titre: string; chaine: string }[] = [];
-    let panne = false;
-    try {
-      const r = await fetch('/api/videos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voiture: slug, sujet: a.dataset.id }) });
-      if (!r.ok) throw new Error(String(r.status));
-      ({ videos } = await r.json());
-    } catch { panne = true; }
-    if (moi !== tour) return;
-    $('#etat').textContent = panne ? `${sujet} : la recherche ne répond pas. Vous pouvez la lancer sur YouTube.`
-      : videos.length ? `${sujet} : ${videos.length} vidéo${videos.length > 1 ? 's' : ''}` : `${sujet} : pas de vidéo sûre pour cette voiture. Vous pouvez chercher sur YouTube.`;
-    for (const v of videos) {
-      const li = $<HTMLTemplateElement>('#modele-video').content.cloneNode(true) as DocumentFragment;
-      const b = li.querySelector('button')!;
-      b.dataset.lire = v.id;
-      b.dataset.titre = v.titre;
-      li.querySelector('[data-titre-video]')!.textContent = v.titre;
-      li.querySelector('[data-chaine]')!.textContent = [v.chaine, 'YouTube'].filter(Boolean).join(', ');
-      b.addEventListener('click', () => basculer(b, liste.children));
-      liste.append(li);
-    }
-  }
-  for (const a of sujets) {
-    a.setAttribute('role', 'button');
-    a.querySelector('.sr-only')?.remove();
-    a.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      void montrer(a);
-    });
-    // Un bouton répond aussi à la barre d'espace, pas un lien.
-    a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); a.click(); } });
-  }
+  const choisi = moteurs.find((d) => d.dataset.moteur === q.get('moteur'));
+  if (choisi) choisi.open = true;
+  preciser();
+  for (const d of moteurs) d.addEventListener('toggle', preciser);
 </script>

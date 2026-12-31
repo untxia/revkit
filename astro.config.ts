@@ -28,7 +28,7 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data: https://upload.wikimedia.org",
         "font-src 'self' data:",
-        'frame-src https://www.youtube-nocookie.com',
+        'frame-src https://www.youtube-nocookie.com https://sketchfab.com',
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
@@ -36,6 +36,9 @@ export default defineConfig({
       ],
     },
   },
+  // Une page se charge dès que la souris ou le doigt arrive sur son lien.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  devToolbar: { enabled: false },
   // Chaque page est statique (`prerender = true`) ; seul /api tourne sur le serveur.
   // Avec `output: 'static'` et un adaptateur, le mode hors ligne serait écrit au mauvais endroit.
   output: 'server',
@@ -76,12 +79,12 @@ export default defineConfig({
       },
       includeManifestIcons: false,
       workbox: {
-        globPatterns: ['**/*.{html,js,css,woff2,png,svg}'],
+        globPatterns: ['**/*.{html,js,css,woff2,png,svg}', 'intro/*.webp'],
         // Le catalogue complet est trop gros pour être téléchargé d'avance : gardé au fil des visites.
         // La page 404 répond avec un statut 404, ce qui ferait échouer l'installation hors ligne.
         globIgnores: ['voitures/**', 'marques/**', 'suivi/**', '404.html'],
         // Une fiche s'ouvre avec ?moteur=…&annee=… : même page en cache.
-        ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/],
+        ignoreURLParametersMatching: [/^moteur$/, /^annee$/, /^zone$/, /^tache$/],
         navigateFallback: null,
         runtimeCaching: [
           {

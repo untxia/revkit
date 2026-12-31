@@ -1,0 +1,6 @@
+{
+  "marque": "Lagonda",
+  "modeles": [
+    {"slug":"lagonda-rapide","nom":"Rapide","debut":1961,"fin":1964,"wikipedia":"Lagonda Rapide","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/0/0b/Rapide_02.jpg","largeur":960,"hauteur":585,"page":"https://commons.wikimedia.org/wiki/File:Rapide_02.jpg","auteur":"Michael Schäfer","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0/"},"moteurs":[]}
+  ]
+}

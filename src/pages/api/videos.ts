@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { YOUTUBE_API_KEY } from 'astro:env/server';
 import { z } from 'astro/zod';
-import { slugVoiture } from '../../lib/assistant/catalogue';
+import { generationAVerifier, slugVoiture } from '../../lib/assistant/catalogue';
 import { chercherVideosVoiture } from '../../lib/assistant/internet';
 import { creerLimite } from '../../lib/assistant/limite';
 import { lireCatalogue, lireJson, memoire, rechercheLimitee, refus } from '../../lib/assistant/serveur';
@@ -23,7 +23,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!v) return refus(404, 'Voiture inconnue.');
   try {
     const videos = await videosPour(memoire(), voiture, sujet, rechercheLimitee(clientAddress, YOUTUBE_API_KEY, (cle) => chercherVideosVoiture(v, sujet, cle, catalogue)));
-    return Response.json({ videos: videos.map(({ titre, chaine, url }) => ({ titre, chaine, id: new URL(url).searchParams.get('v') })) }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ videos: videos.map(({ titre, chaine, url }) => ({ titre, chaine, id: new URL(url).searchParams.get('v'), aVerifier: generationAVerifier(titre, v, catalogue) })) }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     console.error('Vidéos :', (e as Error).message);
     return refus(503, 'La recherche de vidéos ne répond pas.');

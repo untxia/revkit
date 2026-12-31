@@ -1,0 +1,6 @@
+{
+  "marque": "Neta",
+  "modeles": [
+    {"slug":"neta-gt","nom":"GT","debut":2023,"wikipedia":"Neta GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Neta_GT_005.jpg/960px-Neta_GT_005.jpg","largeur":960,"hauteur":720,"page":"https://commons.wikimedia.org/wiki/File:Neta_GT_005.jpg","auteur":"JustAnotherCarDesigner","licence":"CC BY-SA 4.0","lienLicence":"https://creativecommons.org/licenses/by-sa/4.0"},"moteurs":[]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "marque": "Bizzarrini",
+  "modeles": [
+    {"slug":"bizzarrini-5300-gt","nom":"5300 GT","debut":1965,"fin":1968,"wikipedia":"Bizzarrini 5300 GT","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Bizzarrini_5300GT_Strada_000_000_1964-1968_1966_frontright_2012-04-01_A_ji.jpg/960px-Bizzarrini_5300GT_Strada_000_000_1964-1968_1966_frontright_2012-04-01_A_ji.jpg","largeur":960,"hauteur":638,"page":"https://commons.wikimedia.org/wiki/File:Bizzarrini_5300GT_Strada_000_000_1964-1968_1966_frontright_2012-04-01_A_ji.jpg","auteur":"Detectandpreserve","licence":"CC BY-SA 3.0","lienLicence":"https://creativecommons.org/licenses/by-sa/3.0"},"moteurs":[]}
+  ]
+}

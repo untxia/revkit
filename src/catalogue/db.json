@@ -1,0 +1,6 @@
+{
+  "marque": "DB",
+  "modeles": [
+    {"slug":"db-coach","nom":"coach","debut":1952,"fin":1959,"wikipedia":"DB coach","france":false,"photo":{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/1959_Deutsch_Bonnet_HBR5_-_fvr2_%284637760636%29.jpg/960px-1959_Deutsch_Bonnet_HBR5_-_fvr2_%284637760636%29.jpg","largeur":960,"hauteur":600,"page":"https://commons.wikimedia.org/wiki/File:1959_Deutsch_Bonnet_HBR5_-_fvr2_(4637760636).jpg","auteur":"Rex Gray from Southern California","licence":"CC BY 2.0","lienLicence":"https://creativecommons.org/licenses/by/2.0"},"moteurs":[]}
+  ]
+}
