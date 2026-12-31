@@ -27,8 +27,8 @@ const plus = [
       {essais.map((v) => <CarteVideo {...v} />)}
     </ul>
   )}
-  {crash && <p class="mt-3"><a class="inline-block py-1.5 font-semibold underline underline-offset-2" href={crash.page} target="_blank" rel="noopener">Résultats du crash-test chez Euro NCAP</a></p>}
+  {crash && <p class="mt-3"><a class="bouton-neon" href={crash.page} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>Résultats du crash-test chez Euro NCAP</a></p>}
   <p class="mt-3 text-sm text-muted">{essais.length > 0 ? 'Essais choisis d’après leur titre, sans relecture de leur contenu.' : 'Pas encore d’essai choisi pour cette voiture.'}</p>
   <p class="mt-3 font-semibold">Chercher sur YouTube pour la {voiture}</p>
-  <ul class="mt-2 flex flex-wrap gap-2">{plus.map((x) => <li><a class="flex min-h-11 items-center rounded-full border-2 border-control px-5 font-semibold hover:border-ink" href={x.url} target="_blank" rel="noopener">{x.texte}</a></li>)}</ul>
+  <ul class="mt-2 flex flex-wrap gap-2">{plus.map((x) => <li><a class="bouton-neon" href={x.url} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>{x.texte}</a></li>)}</ul>
 </section>

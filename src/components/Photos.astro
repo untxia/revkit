@@ -27,7 +27,7 @@ const absentes = VUES.filter(([cle]) => !trouvees[cle]);
     <div class="mt-6">
       <p class="font-semibold">{presentes.length ? 'Il nous manque ces photos.' : 'Nous n’avons pas encore ces photos.'} Voir sur Google Images :</p>
       <ul class="mt-3 flex flex-wrap gap-2">
-        {absentes.map(([, titre, mots]) => <li><a class="inline-flex min-h-11 items-center rounded-full bg-band px-4 font-semibold text-ink hover:bg-line" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${nom} ${mots}`)}`} target="_blank" rel="noopener">{titre}</a></li>)}
+        {absentes.map(([, titre, mots]) => <li><a class="bouton-neon" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${nom} ${mots}`)}`} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>{titre}</a></li>)}
       </ul>
     </div>
   )}

@@ -7,7 +7,7 @@ const m = (MODELES as Record<string, { uid: string; nom: string; auteur: string;
 ---
 {m && (
   <div class="cadre mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-    <button type="button" data-3d={m.uid} data-titre={`${nom} en 3D`} data-page={m.page} class="inline-flex min-h-13 cursor-pointer items-center gap-3 rounded-full bg-primary px-6 text-lg font-semibold text-on-primary transition-transform hover:scale-103">
+    <button type="button" data-3d={m.uid} data-titre={`${nom} en 3D`} data-page={m.page} class="bouton-neon text-lg">
       <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" /></svg>
       Voir la voiture en 3D
     </button>
