@@ -33,12 +33,12 @@ const electrique = estElectrique(marque, m.nom, energies);
 const auto = autonomie(m.slug, c, m.moteurs, electrique);
 const branchee = [...energies, ...energiesVitrine(marque, m.nom)].some((e) => e === 'Hybride rechargeable' || e === 'Électrique') || electrique;
 ---
-<Page fond="surface" fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: marque, lien: `/marques/${slug(marque)}` }]} titre={`${nom} : moteurs, dimensions et fiche | RevKit`} description={`${nom} (${periode(m)}) : ${m.photo ? 'photo, ' : ''}moteurs, autonomie, coffre, pneus, tutos, pièces et accessoires.`}>
+<Page sombre fond="surface" fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: marque, lien: `/marques/${slug(marque)}` }]} titre={`${nom} : moteurs, dimensions et fiche | RevKit`} description={`${nom} (${periode(m)}) : ${m.photo ? 'photo, ' : ''}moteurs, autonomie, coffre, pneus, tutos, pièces et accessoires.`}>
   <div id="fiche" data-debut={m.debut} data-fin={m.fin}>
     <Entete slug={m.slug} marque={marque} nom={m.nom} periode={periode(m)} photo={m.photo} autonomie={auto.court} coffre={coffreCourt(m.slug, c.coffre)} idPeriode="sous-titre" />
 
     <Voir3d slug={m.slug} nom={nom} />
-    <Onglets slug={m.slug} marque={marque} lien={`/voitures/${m.slug}`} />
+    <Onglets slug={m.slug} photo={m.photo} marque={marque} lien={`/voitures/${m.slug}`} />
 
     <div class="cadre space-y-14 pt-8">
       <Photos slug={m.slug} nom={nom} />

@@ -97,6 +97,27 @@
     .pied-3d { position: absolute; inset: auto 0 0; padding: 0 2.5rem 1.1rem; }
     .pied-3d dl { display: flex; justify-content: space-between; margin-top: .25rem; }
   }
+  /* Haut des pages : le logo se fond vers le bas ; sur les fiches, tout le haut rejoint le décor de la voiture. */
+  .logo-fondu { padding: .04em .3em; margin-inline: calc(.6rem - .3em - 1.25rem) -.3em; mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .22) 88%); }
+  @media (width >= 64rem) { .logo-fondu { margin-left: calc(.9rem - .3em - 2rem); } }
+  .haut-sombre { background: #0C0E13; color: #FFFFFF; --rk-focus: #FFFFFF; }
+  .haut-sombre .logo-revkit { filter: drop-shadow(0 0 .09em var(--fil)); }
+  .haut-sombre + main .decor { mask-image: linear-gradient(180deg, transparent, #000 9rem); background: none; }
+  .haut-sombre + main .entete-3d { background: #0C0E13; }
+  .haut-sombre + main .entete::before { background: linear-gradient(180deg, #0C0E13, rgb(12 14 19 / .3) 8rem, rgb(17 17 20 / .1)); }
+  /* Boutons lumineux des fiches : la couleur suit celle de la voiture (`--teinte-fiche`, posée par Entete.astro), bleu-vert sinon. Toujours sur fond sombre. */
+  /* Le rouge n'est vif qu'un peu plus sombre que le jaune ou le bleu-vert. */
+  :root { --clarte: calc(.8 - .1 * cos((var(--teinte-fiche, 185) - 20) * 1deg)); --fil: oklch(var(--clarte) .21 var(--teinte-fiche, 185)); --fil-halo: oklch(var(--clarte) .21 var(--teinte-fiche, 185) / .55); }
+  .fil-couleur { flood-color: var(--fil); }
+  .onglet-voiture { display: grid; justify-items: center; align-content: start; gap: .35rem; width: 10rem; padding: .5rem .25rem; border-radius: 1rem; color: var(--fil); font: 700 1.125rem/1.2 var(--font-title); text-align: center; text-shadow: 0 0 .7em var(--fil-halo); --rk-focus: #FFFFFF; }
+  .onglet-voiture svg { width: 8.5rem; height: 4.5rem; overflow: visible; color: oklch(.3 .06 var(--teinte-fiche, 185)); filter: url(#fil-lumineux); transition: color .2s, scale .2s; }
+  .onglet-voiture:is(:hover, :focus-visible, :active) svg { color: var(--fil); scale: 1.06; }
+  .bouton-neon { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .5rem 1.15rem; border: 2px solid var(--fil); border-radius: 1.5rem; background: var(--rk-ink); color: var(--fil); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: left; box-shadow: 0 0 .6rem var(--fil-halo); cursor: pointer; transition: background-color .2s, color .2s; }
+  .bouton-neon svg { flex: none; width: 2.5rem; height: 1.4rem; }
+  .site-neon { width: 100%; gap: 1.1rem; padding: .9rem 1.25rem; }
+  .site-neon svg { width: 4.5rem; height: 2.5rem; }
+  .site-neon:not(:hover) .site-detail { color: #FFFFFF; }
+  .bouton-neon:is(:hover, [aria-pressed=true]) { background: var(--fil); color: var(--rk-ink); }
   .ombre-texte { text-shadow: 0 1px 1px rgb(17 17 20 / .9), 0 4px 10px rgb(17 17 20 / .75), 0 14px 38px rgb(17 17 20 / .7); }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

@@ -1,9 +1,13 @@
 ---
+/** Boutons sous la photo : la silhouette de la voiture de la fiche, au trait lumineux. Le dessin `#forme-voiture` sert aussi aux autres boutons de la fiche. */
+import { createHash } from 'node:crypto';
+import MASQUES from '../masques.json';
 import { caracteristiques } from '../lib/caracteristiques';
 import { COFFRES } from '../lib/coffres';
+import type { Photo } from '../lib/recherche';
 import { memeMarque } from '../lib/vehicules';
-interface Props { slug: string; marque: string; lien: string; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
-const { slug, marque, lien, scene = false, coffre = false } = Astro.props;
+interface Props { slug: string; marque: string; lien: string; photo?: Photo; /** Fiches avec la voiture en 3D. */ scene?: boolean; coffre?: boolean }
+const { slug, marque, lien, photo: p, scene = false, coffre = false } = Astro.props;
 const c = caracteristiques(slug);
 const sections = [
   // En premier : la section est tout en bas de la fiche.
@@ -12,7 +16,29 @@ const sections = [
   ...(coffre || c.coffre || COFFRES[slug] ? [['coffre', 'Coffre']] : []), ...(c.longueur || c.largeur || c.hauteur || c.poids ? [['dimensions', 'Taille']] : []),
   ['pneus', 'Pneus'], ['phares', 'Phares'], ['accessoires', 'Accessoires'], ['attelage', 'Attelage'], ['acheter', 'Acheter'],
 ];
+// Même condition que dans Entete.astro, qui pose le masque `#silhouette`.
+const d = (MASQUES as Record<string, { photo: string; cadre: number[] }>)[slug];
+const decoupe = p && d?.photo === createHash('sha1').update(p.src).digest('hex').slice(0, 8) ? d.cadre : undefined;
+const cadre = p && decoupe ? [decoupe[0] * p.largeur, decoupe[1] * p.hauteur, (decoupe[2] - decoupe[0]) * p.largeur, (decoupe[3] - decoupe[1]) * p.hauteur] : [0, 0, 200, 66];
 ---
-<nav aria-label="Dans cette fiche" class="cadre mt-2 flex gap-6 overflow-x-auto [scrollbar-width:none]">
-  {sections.map(([id, texte]) => <a href={`#${id}`} class="flex min-h-11 shrink-0 items-center font-semibold underline decoration-primary decoration-3 underline-offset-8 -outline-offset-3!">{texte}</a>)}
+<svg class="absolute size-0" aria-hidden="true">
+  <symbol id="forme-voiture" viewBox={cadre.join(' ')}>
+    {p && decoupe
+      ? <rect width={p.largeur} height={p.hauteur} fill="currentColor" mask="url(#silhouette)" />
+      : <path fill="currentColor" d="M4 50c-3-9 0-18 10-20l34-6C62 10 78 3 100 3c26 0 42 6 58 20l26 6c10 3 14 12 12 21l-14 2a18 18 0 0 0-36 0H68a18 18 0 0 0-36 0zM36 52a14 14 0 1 1 28 0 14 14 0 0 1-28 0zm114 0a14 14 0 1 1 28 0 14 14 0 0 1-28 0z" />}
+  </symbol>
+  <filter id="fil-lumineux" x="-15%" y="-25%" width="130%" height="150%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="large" />
+    <feComposite in="large" in2="SourceAlpha" operator="out" result="trait" />
+    <feFlood class="fil-couleur" /><feComposite in2="trait" operator="in" result="fil" />
+    <feGaussianBlur in="fil" stdDeviation="3.5" result="halo" />
+    <feMerge><feMergeNode in="halo" /><feMergeNode in="halo" /><feMergeNode in="SourceGraphic" /><feMergeNode in="fil" /></feMerge>
+  </filter>
+</svg>
+<nav aria-label="Dans cette fiche" class="mt-3 bg-ink">
+  <ul class="cadre flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:flex-wrap lg:justify-center lg:gap-y-3">
+    {sections.map(([id, texte]) => (
+      <li class="shrink-0"><a href={`#${id}`} class="onglet-voiture"><svg aria-hidden="true"><use href="#forme-voiture" /></svg><span>{texte}</span></a></li>
+    ))}
+  </ul>
 </nav>

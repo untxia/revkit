@@ -34,10 +34,10 @@ const branchee = energies.some((e) => e === 'Électrique' || e === 'Hybride rech
 const TYPES = { essai: 'Essai', entretien: 'Entretien', reparation: 'Réparation' };
 const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.id === id)!.nom).join(', ');
 ---
-<Page fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: m.marque, lien: `/marques/${slug(m.marque)}` }]} titre={`${nom} : essais, tutos et fiche | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : tutos d’entretien et de réparation, essais en vidéo, ${m.moteurs.length} motorisations et dimensions.`}>
+<Page sombre fil={[{ nom: 'Marques', lien: '/modeles' }, { nom: m.marque, lien: `/marques/${slug(m.marque)}` }]} titre={`${nom} : essais, tutos et fiche | RevKit`} description={`${nom} (${m.debut} à ${m.fin}) : tutos d’entretien et de réparation, essais en vidéo, ${m.moteurs.length} motorisations et dimensions.`}>
   <Entete slug={id} marque={m.marque} nom={court} periode={`${m.debut} à ${m.fin}`} photo={m.photo} autonomie={auto.court} coffre={coffreCourt(id, undefined, m.dimensions.coffreL)} />
   <Voir3d slug={id} nom={`${m.marque} ${court}`} />
-  <Onglets slug={id} marque={m.marque} lien={`/modeles/${id}`} scene coffre={!!m.dimensions.coffreL} />
+  <Onglets slug={id} photo={m.photo} marque={m.marque} lien={`/modeles/${id}`} scene coffre={!!m.dimensions.coffreL} />
   <div id="fiche" data-nom={court} data-complet={nom} data-debut={m.debut} data-fin={m.fin} class="mx-auto mt-4 grid w-full max-w-350 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_26.25rem]">
     <section id="scene" class="relative h-[54svh] min-h-80 lg:sticky lg:top-0 lg:h-[calc(100svh-4rem)]" aria-label="Voiture en 3D">
       <canvas tabindex="0" role="application" aria-label="Voiture transparente en 3D. Flèches gauche et droite pour la tourner." class="absolute inset-0 size-full cursor-grab touch-pan-y active:cursor-grabbing"></canvas>
@@ -60,7 +60,7 @@ const nomsMoteurs = (ids: string[]) => ids.map((id) => m.moteurs.find((x) => x.i
       <h2 class="mb-2 px-5 text-2xl font-bold tracking-tight lg:px-7">Toutes les vidéos</h2>
       <div id="zones" role="group" aria-label="Partie de la voiture" class="flex gap-2 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] lg:flex-wrap lg:px-7">
         {Object.entries(ZONES).map(([z, { nom: n }]) => (
-          <button type="button" data-zone={z} aria-pressed={z === 'voiture' ? 'true' : 'false'} class="min-h-11.5 shrink-0 cursor-pointer rounded-full border-2 border-ink px-4.5 font-title text-[1.0625rem] font-semibold aria-pressed:bg-ink aria-pressed:text-surface">{n}</button>
+          <button type="button" data-zone={z} aria-pressed={z === 'voiture' ? 'true' : 'false'} class="bouton-neon shrink-0"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>{n}</button>
         ))}
       </div>
       <label class="mx-5 mb-2 flex items-center gap-3 lg:mx-7">

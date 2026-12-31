@@ -87,7 +87,7 @@ const chiffres = ([
   const entete = document.querySelector<HTMLElement>('#entete')!;
 
   // La couleur la plus présente dans la photo donne sa teinte au texte, toujours assez claire pour être lue.
-  const colorer = (teinte: string) => { entete.style.setProperty('--teinte', teinte); entete.dataset.coloree = ''; };
+  const colorer = (teinte: string) => { entete.style.setProperty('--teinte', teinte); document.documentElement.style.setProperty('--teinte-fiche', teinte); entete.dataset.coloree = ''; };
   if (entete.dataset.teinte) colorer(entete.dataset.teinte);
   if (entete.dataset.photo) {
     const i = new Image();

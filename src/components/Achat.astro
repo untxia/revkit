@@ -12,10 +12,9 @@ const groupes = [{ titre: 'Neuve', liens: neuve }, { titre: 'D’occasion', lien
     {groupes.map((g) => (
       <div>
         <h3 class="text-xl font-bold">{g.titre}</h3>
-        <ul class="mt-2">{g.liens.map((l) => (
-          <li class="border-b border-line"><a href={l.url} target="_blank" rel="noopener" class="group flex min-h-16 items-center justify-between gap-4 py-2">
-            <span><span class="block text-lg font-semibold group-hover:underline">{l.nom}</span><span class="block text-sm text-muted">{l.quoi}</span></span>
-            <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19" /></svg>
+        <ul class="mt-3 grid gap-3">{g.liens.map((l) => (
+          <li><a href={l.url} target="_blank" rel="noopener" class="bouton-neon site-neon"><svg aria-hidden="true"><use href="#forme-voiture" /></svg>
+            <span><span class="block font-title text-2xl leading-tight font-bold sm:text-3xl">{l.nom}</span><span class="site-detail mt-1 block text-base font-medium">{l.quoi}</span></span>
           </a></li>))}</ul>
       </div>
     ))}
