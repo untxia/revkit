@@ -1,5 +1,9 @@
 # RevKit
 
+## 👉 [Ouvrir le site RevKit](https://revkit-liard.vercel.app)
+
+Gratuit et sans compte, sur téléphone et ordinateur : https://revkit-liard.vercel.app
+
 On décrit sa voiture dans une phrase et RevKit montre sa fiche. Quatre modèles ont déjà des vidéos et une voiture en 3D à toucher ; les autres ont leur photo réelle, leurs moteurs et une recherche de vidéos YouTube. Site pensé d'abord pour le mobile et installable comme une appli.
 
 ## Lancer le projet
